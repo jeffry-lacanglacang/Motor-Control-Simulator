@@ -40,24 +40,6 @@ Projects can be saved and restored via browser auto-save, exported or imported a
 
 ---
 
-## Keyboard Shortcuts
-
-| Action | Shortcut |
-| :--- | :--- |
-| Select & Marquee Box | `V` / Drag |
-| Add / Remove from Selection | `Shift + Click` |
-| Draw Wire Tool | `W` |
-| Pan Canvas | `Space + Drag` |
-| Zoom In / Out | `Scroll Wheel` |
-| Cancel Wire / Deselect | `Esc` |
-| Rotate Selected 90° | `R` |
-| Duplicate Selected | `Ctrl + D` |
-| Delete Selected | `Del` / `Backspace` |
-| Undo / Redo | `Ctrl + Z` / `Ctrl + Y` |
-| Toggle Shortcuts Help | `?` |
-
----
-
 ## Getting Started
 
 1. Open [https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/](https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/) in a modern desktop or mobile browser.
