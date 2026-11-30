@@ -44,9 +44,15 @@ Projects can be saved and restored via browser auto-save, exported or imported a
 
 1. Open [https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/](https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/) in a modern desktop or mobile browser.
 2. Click **Launch Workspace** for a blank canvas or **Launch with DOL Starter Template** to start with a pre-wired three-phase circuit.
-3. Place symbols onto the grid, connect terminals with the **Wire ( <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-</svg> )** tool, and configure tags and voltage ratings in the **Properties Inspector** (click **Apply Changes** to commit edits).
+3. Place symbols onto the grid, connect terminals with the **Wire ( ```html
+<button id="tool-wire" type="button" title="Draw Wire (W)" class="hdr-btn px-1 sm:px-2 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white">
+    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+    </svg>
+    <span class="hidden lg:inline"><span class="hidden xl:inline">Draw </span>Wire</span>
+</button>
+```
+ )** tool, and configure tags and voltage ratings in the **Properties Inspector** (click **Apply Changes** to commit edits).
 4. Click **Simulate** to energize the circuit, operate push buttons or switches, and hover over conductors to inspect live voltage readings.
 
 ---
