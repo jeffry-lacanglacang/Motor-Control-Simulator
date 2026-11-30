@@ -2,7 +2,7 @@
 
 A browser-based industrial electrical CAD and real-time circuit simulator designed for drafting, testing, and troubleshooting motor control schematics using IEC 60617 conventions.
 
-**Live Demo:** [https://jeffry-lacanglacang.github.io/Tester/](https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/)
+**Live Demo:** [https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/](https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/)
 
 ---
 
@@ -60,7 +60,7 @@ Projects can be saved and restored via browser auto-save, exported or imported a
 
 ## Getting Started
 
-1. Open [https://jeffry-lacanglacang.github.io/Tester/](https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/) in a modern desktop or mobile browser.
+1. Open [https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/](https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/) in a modern desktop or mobile browser.
 2. Click **Launch Workspace** for a blank canvas or **Launch with DOL Starter Template** to start with a pre-wired three-phase circuit.
 3. Place symbols onto the grid, connect terminals with the **Wire (`W`)** tool, and configure tags and voltage ratings in the **Properties Inspector** (click **Apply Changes** to commit edits).
 4. Click **Simulate** to energize the circuit, operate push buttons or switches, and hover over conductors to inspect live voltage readings.
