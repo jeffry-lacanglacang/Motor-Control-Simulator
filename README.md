@@ -44,8 +44,7 @@ Projects can be saved and restored via browser auto-save, exported or imported a
 
 1. Open [https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/](https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/) in a modern desktop or mobile browser.
 2. Click **Launch Workspace** for a blank canvas or **Launch with DOL Starter Template** to start with a pre-wired three-phase circuit.
-3. Place symbols onto the grid, connect terminals with the **Wire (<img src="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2318264E'/%3E%3Cpath d='M53 16 L27 54 H50 L47 84 L73 46 H50 Z' fill='none' stroke='%235B9BFF' stroke-width='6.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E" alt="App Logo" width="80" height="80" />
-)** tool, and configure tags and voltage ratings in the **Properties Inspector** (click **Apply Changes** to commit edits).
+3. Place symbols onto the grid, connect terminals with the **Wire ()** tool, and configure tags and voltage ratings in the **Properties Inspector** (click **Apply Changes** to commit edits).
 4. Click **Simulate** to energize the circuit, operate push buttons or switches, and hover over conductors to inspect live voltage readings.
 
 ---
