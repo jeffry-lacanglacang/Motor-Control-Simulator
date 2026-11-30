@@ -2,7 +2,7 @@
 
 A browser-based industrial electrical CAD and real-time circuit simulator designed for drafting, testing, and troubleshooting motor control schematics using IEC 60617 conventions.
 
-**Live Demo:** [https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/](https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/)
+**Live Demo:** [Motor Control Simulator by JeffryLacanglacang](https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/)
 
 ---
 
