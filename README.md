@@ -1,92 +1,72 @@
-# Motor Control Simulator
+# Motor Control Simulator — IEC 60617 CAD & Live Physics Engine
 
-**Electromechanical & Ladder Logic CAD Simulator** — A browser-based interactive schematic editor and real-time electrical circuit simulator designed around **IEC 60617** industrial control standards.
+A browser-based industrial electrical CAD and real-time circuit simulator designed for drafting, testing, and troubleshooting motor control schematics using IEC 60617 conventions.
 
-🔗 **Live Demo:** [https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/](https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/)
-
----
-
-## ✨ Features
-
-### ⚡ Interactive CAD Schematic Editor
-* **IEC 60617 Symbol Library:** Searchable component palette organized into 7 categories:
-  * **Sources:** 3-Phase + N + PE Supply (`L1/L2/L3/N/PE`), 1-Phase Supply (`L1/N`), DC Power Supply (`+24V/0V`), and Protective Earth (`PE`).
-  * **Protections:** 1-Pole, 2-Pole, and 3-Pole Circuit Breakers (`MCB`), Fuse Links, and Thermal Overload Relays (`95-96 / 97-98`).
-  * **Switches & Buttons:** Momentary Start (`NO`) and Stop (`NC`) Push Buttons, Dual `NO+NC` Buttons, Mushroom Emergency Stop (`E-Stop`), Maintained Selector Switches, and Limit/Roller Switches.
-  * **Contactors:** 3-Pole & 4-Pole Power Contactors, Contactor Coils (`A1-A2`), and Auxiliary Contacts (`NO`, `NC`, `CO`).
-  * **Coils & Timers:** Standard Coils, On-Delay Timer Coils (`TON`), Off-Delay Timer Coils (`TOF`), Flasher/Pulse Relays, and Impulse Latching Relays.
-  * **Auxiliary & Timer Contacts:** Standard Relay Contacts (`NO`, `NC`, `SPDT CO`) and Delay-On Timer Contacts.
-  * **Motors & Signaling:** 3-Phase Induction Motors, 3-Phase Star-Delta Motors (6-Pin), 1-Phase AC Motors, DC Permanent Magnet Motors, Pilot Indicator Lamps (customizable colors), Acoustic Buzzers/Horns, Freewheeling Diodes, and Text Annotations.
-* **Smart Orthogonal Wiring:** Color-coded conductor potentials (`L1`, `L2`, `L3`, `N`, `PE`, `C1`, `DC+`, `DC-`) with automatic junction dots, vertex/segment dragging, and terminal attachment tracking when rotating or moving components.
-* **Properties Inspector:** Customize device tags (linking coils to contacts/poles automatically), timer delays, indicator lamp colors, terminal pin markings, rotation angles (`0°`, `90°`, `180°`, `270°`), and labels.
-* **Project Persistence:** Export and import complete schematics as JSON files, with full Undo/Redo history support.
-
-### 🎛️ Real-Time Electrical Simulation Engine
-* **Live Circuit Solving:** Graph-based electrical potential propagation with real-time wire energization highlighting.
-* **Motor Direction & Configuration Detection:**
-  * Detects **CW / CCW** phase rotation (`L1-L2-L3` vs. reversed phase sequence) on 3-phase motors.
-  * Supports **Star (`Y`)** and **Delta (`Δ`)** winding configurations on 6-pin 3-phase motors.
-  * Simulates DC motor polarity reversal (`CW` / `CCW`).
-* **Short-Circuit Protection & Alerts:** Automatically detects and halts simulation on Phase-to-Phase (`L1 ↔ L2`), Phase-to-Neutral/Earth, or DC `+24V` to `0V/PE` short circuits.
-* **Interactive Controls & Audio Feedback:** Operate push buttons (momentary press-and-hold), toggle breakers, or trip thermal overloads live during simulation, complete with synthesized mechanical click and buzzer audio effects via Tone.js.
-
-### 📱 Responsive & Touch-Friendly Design
-* Built with **HTML5 Canvas**, **Tailwind CSS**, and **Vanilla JavaScript** with zero build steps required.
-* Supports desktop mouse/keyboard workflows as well as mobile/tablet touch gestures (pinch-to-zoom, two-finger/background panning, and bottom-sheet property inspection).
-* Includes Dark Mode and Light Mode themes.
+**Live Demo:** [https://jeffry-lacanglacang.github.io/Tester/](https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/)
 
 ---
 
-## 🚀 Getting Started
+## Overview
 
-### Running Online
-Visit the hosted web application directly at:
-**[https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/](https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/)**
-
-### Running Locally
-Because the simulator is self-contained in a single `index.html` file:
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/jeffry-lacanglacang/Motor-Control-Simulator.git
-   ```
-2. Open `index.html` in any modern web browser (Chrome, Edge, Firefox, Safari).
+Motor Control Simulator combines an interactive schematic editor with a live electrical potential and fault-detection engine. Users can build circuits from scratch on a grid canvas or load standard industrial starter templates, configure component electrical ratings and device tags, and run live simulations with real-time voltage probing and protective trip behavior.
 
 ---
 
-## 🛠️ Usage Guide
+## Key Features
 
-1. **Place Components:** Open the **Resources Palette** (top-left menu icon) and click/tap any IEC symbol to place it onto the grid.
-2. **Assign Device Tags:** Select a component and open the **Inspector** (top-right). Assign matching tags (e.g., `KM1`) to link a contactor coil with its main power poles and auxiliary contacts.
-3. **Draw Wires:** Switch to the **Wire Tool (`W`)** or click directly on any component terminal pin. Select the desired wire potential (`L1`, `L2`, `L3`, `N`, `C1`, etc.) from the top toolbar and click another terminal or double-click to finish a conductor run.
-4. **Simulate:** Click **Simulate** in the top toolbar to energize the circuit. Click or hold switches, push buttons, breakers, and overload relays on the canvas to test your control logic.
+### Schematic Drafting & CAD Workspace
+The workspace supports grid-based component placement, marquee multi-selection, rotation, duplication, undo/redo history, and pan/zoom canvas navigation. Color-coded wire potentials follow standard phase, neutral, protective earth, control, and DC conventions (`L1` Brown, `L2` Black, `L3` Grey, `N` Blue, `PE` Green/Yellow, `C1` Red Control, `DC+` Red/Rose, and `DC-` Cyan/Blue).
+
+### Built-In Industrial Starter Templates
+Four ready-to-run motor control circuits are accessible directly from the File menu and launch screen:
+1. **Direct-On-Line (DOL) `3~`** — Basic three-phase motor starter circuit.
+2. **Forward / Reverse Interlock** — Bidirectional three-phase motor control with interlocking protection.
+3. **Star-Delta (Y-Δ) Auto `KT1`** — Reduced-voltage starting circuit with timed transition.
+4. **2-Speed Motor Control `LOW/HIGH`** — Multi-speed motor switching arrangement.
+
+### Live Electrical Simulation & Voltage Probing
+Switching into **Simulate** mode energizes the schematic and lets users actuate switches and control devices interactively. Hovering over any wire or node displays live voltage and potential status (`Open / Floating` or energized potential) in the Live Probe readout. Contacts and power poles linked by matching **Device Tags** actuate together with their corresponding contactor or relay coil.
+
+### Component Properties & Protection Modeling
+Selecting any component or wire opens the **Properties Inspector**, where parameters can be edited and applied:
+1. **Device Tag / Designation** — Links coils to auxiliary contacts and main power poles.
+2. **Industrial Supply Standards & Ratings** — Supports Line-to-Line and Phase-Neutral voltage presets, `AC / DC (Universal)`, `AC Only (~)`, and `DC Only (=)` modes, and rated voltages from `12 V` up to `480 V` (`Auto / Any V`, `12 V`, `24 V`, `48 V`, `110 V`, `120 V`, `208 V`, `220 V`, `230 V`, `240 V`, `380 V`, `400 V`, `415 V`, `440 V`, `480 V`).
+3. **Thermal Overload Protection** — Monitors assigned three-phase motors with configurable trip delay and automatic tripping on single-phasing or winding faults.
+4. **Step-Down Transformers & Timers** — Configurable primary/secondary AC voltages for control transformers, delay intervals (in seconds) for timers/pulse relays, indicator lamp colors, terminal markings, orientation (`0°`, `90°`, `180°`, `270°`), and labels/comments.
+5. **Fault Halting** — Automatically halts simulation and alerts the user when a short circuit or electrical fault condition occurs.
+
+### Session Persistence & File Export
+Projects can be saved and restored via browser auto-save, exported or imported as `.json` schematic files (including drag-and-drop onto the canvas), or exported as `.png` schematic images.
 
 ---
 
-## ⌨️ Keyboard Shortcuts
+## Keyboard Shortcuts
 
-| Shortcut | Action |
+| Action | Shortcut |
 | :--- | :--- |
-| `V` | Switch to Select & Move tool |
-| `W` | Switch to Draw Wire tool |
-| `R` | Rotate selected component `90°` |
-| `Ctrl + D` / `Cmd + D` | Duplicate selected component |
-| `Delete` / `Backspace` | Delete selected component or wire |
-| `Ctrl + Z` / `Cmd + Z` | Undo last action |
-| `Ctrl + Y` / `Cmd + Y` | Redo action |
-| `Space + Drag` | Pan across the canvas |
-| `Mouse Wheel` | Zoom in / out |
-| `Esc` / `Right-Click` | Cancel active wire drawing or clear selection |
+| Select & Marquee Box | `V` / Drag |
+| Add / Remove from Selection | `Shift + Click` |
+| Draw Wire Tool | `W` |
+| Pan Canvas | `Space + Drag` |
+| Zoom In / Out | `Scroll Wheel` |
+| Cancel Wire / Deselect | `Esc` |
+| Rotate Selected 90° | `R` |
+| Duplicate Selected | `Ctrl + D` |
+| Delete Selected | `Del` / `Backspace` |
+| Undo / Redo | `Ctrl + Z` / `Ctrl + Y` |
+| Toggle Shortcuts Help | `?` |
 
 ---
 
-## 📄 License
+## Getting Started
 
-[LICENSE](LICENSE)
+1. Open [https://jeffry-lacanglacang.github.io/Tester/](https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/) in a modern desktop or mobile browser.
+2. Click **Launch Workspace** for a blank canvas or **Launch with DOL Starter Template** to start with a pre-wired three-phase circuit.
+3. Place symbols onto the grid, connect terminals with the **Wire (`W`)** tool, and configure tags and voltage ratings in the **Properties Inspector** (click **Apply Changes** to commit edits).
+4. Click **Simulate** to energize the circuit, operate push buttons or switches, and hover over conductors to inspect live voltage readings.
 
 ---
 
-## 📬 Contact
+## Author
 
-**Developer:** Jeffry Lacanglacang  
-**Email:** [jeffrylacanglacang@gmail.com](mailto:jeffrylacanglacang@gmail.com)  
-**Project Page:** [https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/](https://jeffry-lacanglacang.github.io/Motor-Control-Simulator/)
+**Jeffry Lacanglacang** — © 2026
