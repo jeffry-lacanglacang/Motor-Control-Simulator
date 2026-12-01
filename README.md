@@ -73,7 +73,7 @@ If you wish to run or modify the project locally:
    * Click **Launch Workspace** to start from a blank canvas, or select **Launch with DOL Starter Template** (or choose another circuit under **File → Starter Circuit Templates**).
 2. **Place & Wire Components:**
    * Tap a symbol from the palette to place it on the grid.
-   * Switch to **Draw Wire** &#x26A1;&#xFE0E;
+   * Switch to **Draw Wire** ( &#x26A1;&#xFE0E; )
 , select your conductor potential (`L1`, `L2`, `L3`, `N`, `C1`, etc.), and connect component terminals.
 3. **Configure Properties:**
    * Click any component to open the **Properties Inspector**. Assign matching **Device Tags** (e.g., `KM1`, `KT1`, `F1`) to link coils with their auxiliary contacts and power poles, set voltage ratings, or adjust timer delays. Click **Apply Changes**.
