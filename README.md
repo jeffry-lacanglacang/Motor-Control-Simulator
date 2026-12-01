@@ -90,6 +90,6 @@ If you wish to run or modify the project locally:
 
 ---
 
-## 📄 License
+## 📄 [License](./LICENSE)
 
 Copyright © 2026 Jeffry Lacanglacang. All rights reserved.
