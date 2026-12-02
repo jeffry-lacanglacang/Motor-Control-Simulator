@@ -92,8 +92,8 @@
         }
         header {
             padding-top: env(safe-area-inset-top, 0px);
-            padding-left: max(4px, env(safe-area-inset-left, 4px));
-            padding-right: max(4px, env(safe-area-inset-right, 4px));
+            padding-left: env(safe-area-inset-left, 0px);
+            padding-right: env(safe-area-inset-right, 0px);
         }
         footer {
             padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -105,8 +105,8 @@
             min-width: 44px;
         }
         .hdr-btn {
-            min-height: 32px;
-            min-width: 24px;
+            min-height: 38px;
+            min-width: 0;
         }
         @media (min-width: 768px) {
             header {
@@ -198,32 +198,32 @@
     </div>
 
     <!-- TOP TOOLBAR -->
-    <header class="min-h-[38px] sm:min-h-[44px] bg-white dark:bg-cad-panelDark border-b border-slate-200 dark:border-cad-borderDark flex flex-nowrap items-center justify-start md:justify-between gap-0 sm:gap-1 py-0.5 sm:py-1 z-30 shadow-sm shrink-0 overflow-x-auto md:overflow-visible no-scrollbar">
-        <div class="flex items-center gap-0 sm:gap-1 shrink-0">
-            <button id="btn-toggle-sidebar" type="button" title="Toggle Resources Palette" class="hdr-btn px-1 sm:px-1.5 flex items-center justify-center rounded-lg sm:rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 transition active:scale-95">
-                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <header class="min-h-[38px] sm:min-h-[44px] bg-white dark:bg-cad-panelDark border-b border-slate-200 dark:border-cad-borderDark flex flex-nowrap items-stretch sm:items-center justify-between gap-0 sm:gap-1 py-0 sm:py-1 z-30 shadow-sm shrink-0 overflow-hidden sm:overflow-visible no-scrollbar">
+        <div class="flex flex-[2] sm:flex-none items-stretch sm:items-center gap-0 sm:gap-1 shrink-0">
+            <button id="btn-toggle-sidebar" type="button" title="Toggle Resources Palette" class="hdr-btn flex-1 sm:flex-none px-0 sm:px-1.5 flex items-center justify-center rounded-none sm:rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 transition active:scale-95">
+                <svg class="w-5 h-5 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
-            <button id="btn-sim-toggle" type="button" title="Run / Stop Simulation" class="hdr-btn flex items-center justify-center gap-1 px-1.5 sm:px-3 rounded-lg sm:rounded-xl font-bold text-[11px] sm:text-xs bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-all active:scale-95 shrink-0">
-                <svg id="icon-play" class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
-                <svg id="icon-stop" class="w-3.5 h-3.5 sm:w-4 sm:h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><rect x="5" y="5" width="10" height="10" rx="1.5"/></svg>
+            <button id="btn-sim-toggle" type="button" title="Run / Stop Simulation" class="hdr-btn flex-1 sm:flex-none flex items-center justify-center gap-1 px-0 sm:px-3 rounded-none sm:rounded-xl font-bold text-[11px] sm:text-xs bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-all active:scale-95 shrink-0">
+                <svg id="icon-play" class="w-5 h-5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                <svg id="icon-stop" class="w-5 h-5 sm:w-4 sm:h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><rect x="5" y="5" width="10" height="10" rx="1.5"/></svg>
                 <span id="text-sim-toggle" class="hidden sm:inline">Simulate</span>
             </button>
         </div>
 
-        <div class="flex flex-nowrap items-center gap-0 sm:gap-1 shrink-0">
-            <div class="flex bg-slate-100 dark:bg-slate-800 p-0 sm:p-0.5 rounded-lg sm:rounded-xl border border-slate-200 dark:border-slate-700 shrink-0">
-                <button id="tool-select" type="button" title="Select &amp; Move (V)" class="hdr-btn px-1 sm:px-2 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 bg-white dark:bg-slate-700 shadow-sm text-blue-600 dark:text-blue-400">
-                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
+        <div class="flex flex-[3.4] sm:flex-none flex-nowrap items-stretch sm:items-center gap-0 sm:gap-1 shrink-0">
+            <div class="flex flex-[2] sm:flex-none bg-slate-100 dark:bg-slate-800 p-0 sm:p-0.5 rounded-none sm:rounded-xl border-0 sm:border border-slate-200 dark:border-slate-700 shrink-0">
+                <button id="tool-select" type="button" title="Select &amp; Move (V)" class="hdr-btn flex-1 sm:flex-none px-0 sm:px-2 rounded-none sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 bg-white dark:bg-slate-700 shadow-sm text-blue-600 dark:text-blue-400">
+                    <svg class="w-4 h-4 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
                     <span class="hidden lg:inline">Select<span class="hidden xl:inline"> &amp; Move</span></span>
                 </button>
-                <button id="tool-wire" type="button" title="Draw Wire (W)" class="hdr-btn px-1 sm:px-2 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white">
-                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <button id="tool-wire" type="button" title="Draw Wire (W)" class="hdr-btn flex-1 sm:flex-none px-0 sm:px-2 rounded-none sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white">
+                    <svg class="w-4 h-4 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                     <span class="hidden lg:inline"><span class="hidden xl:inline">Draw </span>Wire</span>
                 </button>
             </div>
 
-            <div class="relative flex items-center shrink-0" title="Active Wire Potential / Color">
-                <select id="wire-color-select" class="hdr-btn w-[48px] sm:w-auto max-w-[52px] sm:max-w-none text-[10px] sm:text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-lg sm:rounded-xl px-1 sm:px-2 pr-0.5 sm:pr-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <div class="relative flex flex-[1.4] sm:flex-none items-stretch sm:items-center shrink-0" title="Active Wire Potential / Color">
+                <select id="wire-color-select" class="hdr-btn w-full sm:w-auto text-[11px] sm:text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border-0 border-x sm:border border-slate-200 dark:border-slate-700 rounded-none sm:rounded-xl px-1 sm:px-2 pr-0.5 sm:pr-4 text-center sm:text-left focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <option value="L1">L1 (Brown)</option>
                     <option value="L2">L2 (Black)</option>
                     <option value="L3">L3 (Grey)</option>
@@ -235,7 +235,7 @@
                 </select>
             </div>
 
-            <div class="flex items-center bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg sm:rounded-xl overflow-hidden shrink-0" title="Zoom Controls">
+            <div class="hidden sm:flex items-center bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg sm:rounded-xl overflow-hidden shrink-0" title="Zoom Controls">
                 <button id="btn-zoom-out" type="button" title="Zoom Out" class="hdr-btn px-0.5 sm:px-1.5 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-sm sm:text-base">−</button>
                 <span id="zoom-level-label" class="px-0.5 sm:px-1.5 text-[10px] sm:text-xs font-mono font-semibold text-slate-800 dark:text-slate-100 min-w-[28px] sm:min-w-[40px] text-center">100%</span>
                 <button id="btn-zoom-in" type="button" title="Zoom In" class="hdr-btn px-0.5 sm:px-1.5 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-sm sm:text-base">+</button>
@@ -258,10 +258,10 @@
             </div>
         </div>
 
-        <div class="flex items-center gap-0 sm:gap-1 shrink-0 md:ml-auto">
-            <div class="relative">
-                <button id="btn-file-menu" type="button" title="File, Templates &amp; Export" class="hdr-btn flex items-center justify-center gap-1 px-1 sm:px-2.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-700 transition active:scale-95">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/></svg>
+        <div class="flex flex-[5] sm:flex-none items-stretch sm:items-center gap-0 sm:gap-1 shrink-0 md:ml-auto">
+            <div class="relative flex-1 sm:flex-none flex">
+                <button id="btn-file-menu" type="button" title="File, Templates &amp; Export" class="hdr-btn w-full sm:w-auto flex items-center justify-center gap-1 px-0 sm:px-2.5 rounded-none sm:rounded-xl text-[11px] sm:text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border-0 sm:border border-slate-300 dark:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-700 transition active:scale-95">
+                    <svg class="w-5 h-5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/></svg>
                     <span class="hidden lg:inline">File</span>
                 </button>
                 <div id="menu-file" class="hidden fixed md:absolute right-2 md:right-0 top-[44px] md:top-auto md:mt-1.5 w-64 max-h-[82dvh] overflow-y-auto bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 p-2 z-50 space-y-1">
@@ -309,25 +309,25 @@
                 </div>
             </div>
 
-            <button id="btn-grid-toggle" type="button" title="Toggle Snap-to-Grid" class="flex hdr-btn px-0.5 sm:px-1.5 items-center justify-center rounded-lg sm:rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            <button id="btn-grid-toggle" type="button" title="Toggle Snap-to-Grid" class="flex flex-1 sm:flex-none hdr-btn px-0 sm:px-1.5 items-center justify-center rounded-none sm:rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400">
+                <svg class="w-5 h-5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
             </button>
-            <button id="btn-fit-view" type="button" title="Fit Schematic to Screen" class="flex hdr-btn px-0.5 sm:px-1.5 items-center justify-center rounded-lg sm:rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+            <button id="btn-fit-view" type="button" title="Fit Schematic to Screen" class="flex flex-1 sm:flex-none hdr-btn px-0 sm:px-1.5 items-center justify-center rounded-none sm:rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">
+                <svg class="w-5 h-5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
             </button>
 
-            <button id="btn-sound-toggle" type="button" title="Toggle Audio Effects" class="flex hdr-btn px-0.5 sm:px-1.5 items-center justify-center rounded-lg sm:rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">
+            <button id="btn-sound-toggle" type="button" title="Toggle Audio Effects" class="hidden sm:flex hdr-btn px-0.5 sm:px-1.5 items-center justify-center rounded-lg sm:rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">
                 <svg id="icon-sound-on" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
                 <svg id="icon-sound-off" class="w-4 h-4 hidden text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
             </button>
 
-            <button id="btn-theme-toggle" type="button" title="Toggle Dark/Light Theme" class="hdr-btn px-0.5 sm:px-1.5 flex items-center justify-center rounded-lg sm:rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">
-                <svg id="icon-sun" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                <svg id="icon-moon" class="w-4 h-4 hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <button id="btn-theme-toggle" type="button" title="Toggle Dark/Light Theme" class="hdr-btn flex-1 sm:flex-none px-0 sm:px-1.5 flex items-center justify-center rounded-none sm:rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">
+                <svg id="icon-sun" class="w-5 h-5 sm:w-4 sm:h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                <svg id="icon-moon" class="w-5 h-5 sm:w-4 sm:h-4 hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
             </button>
 
-            <button id="btn-toggle-inspector" type="button" title="Toggle Properties Inspector" class="hdr-btn flex items-center justify-center gap-1 px-1 sm:px-2.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-700 transition active:scale-95">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+            <button id="btn-toggle-inspector" type="button" title="Toggle Properties Inspector" class="hdr-btn flex-1 sm:flex-none flex items-center justify-center gap-1 px-0 sm:px-2.5 rounded-none sm:rounded-xl text-[11px] sm:text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border-0 sm:border border-slate-300 dark:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-700 transition active:scale-95">
+                <svg class="w-5 h-5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
                 <span class="hidden lg:inline">Inspector</span>
             </button>
         </div>
@@ -348,7 +348,7 @@
             <div id="palette-container" class="flex-1 overflow-y-auto p-2.5 space-y-3"></div>
 
             <div class="p-2.5 border-t border-slate-200 dark:border-cad-borderDark bg-slate-50 dark:bg-slate-900/70 text-[11px] text-slate-600 dark:text-slate-300 space-y-0.5">
-                <div class="flex justify-between"><span>Tap symbol</span><span class="font-mono font-semibold">Place on Grid</span></div>
+                <div class="flex justify-between"><span>Click or Drag symbol</span><span class="font-mono font-semibold">Place on Grid</span></div>
                 <div class="flex justify-between"><span>Drag empty</span><span class="font-mono font-semibold">Box Multi-Select</span></div>
                 <div class="flex justify-between"><span>Hover in Sim</span><span class="font-mono font-semibold">Live Voltage Probe</span></div>
             </div>
@@ -411,22 +411,8 @@
                 </button>
             </div>
 
-            <!-- DELETE CONFIRMATION MODAL (CENTERED ON CANVAS) -->
-            <div id="delete-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="delete-confirm-title" class="hidden absolute inset-0 z-50 flex items-center justify-center bg-slate-950/45 backdrop-blur-xs p-4">
-                <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border-2 border-red-500/70 shadow-2xl p-5 space-y-4 text-center">
-                    <div class="mx-auto w-12 h-12 rounded-full bg-red-100 dark:bg-red-950/80 text-red-600 dark:text-red-400 flex items-center justify-center">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                    </div>
-                    <div class="space-y-1">
-                        <h3 id="delete-confirm-title" class="text-base font-bold text-slate-900 dark:text-white">Confirm Deletion</h3>
-                        <p id="delete-confirm-message" class="text-xs text-slate-600 dark:text-slate-300">Are you sure you want to delete the selected item(s)?</p>
-                    </div>
-                    <div class="flex gap-2.5 pt-1">
-                        <button id="btn-confirm-delete-cancel" type="button" class="touch-target flex-1 py-2.5 px-4 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-xs font-bold transition active:scale-95">Cancel</button>
-                        <button id="btn-confirm-delete-yes" type="button" class="touch-target flex-1 py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold shadow-md transition active:scale-95">Yes, Delete</button>
-                    </div>
-                </div>
-            </div>
+            <!-- DESKTOP RIGHT-CLICK CONTEXT MENU -->
+            <div id="canvas-context-menu" class="hidden fixed z-50 min-w-[205px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl p-1.5 text-xs text-slate-800 dark:text-slate-100 select-none"></div>
 
             <div class="flex absolute bottom-3 right-3 z-20 items-center bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-slate-200 dark:border-slate-700 rounded-xl shadow-md overflow-hidden">
                 <button id="btn-mob-undo" type="button" title="Undo last action (Ctrl+Z)" aria-label="Undo last action" class="touch-target flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 disabled:opacity-40">
@@ -439,12 +425,11 @@
             </div>
         </main>
 
-        <!-- DRAGGABLE FLOATING PROPERTIES INSPECTOR -->
+        <!-- FIXED FLOATING PROPERTIES INSPECTOR -->
         <aside id="properties-panel" class="hidden fixed right-2 sm:right-4 top-[46px] sm:top-[56px] w-[min(320px,92vw)] max-h-[calc(100dvh-86px)] bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-600 rounded-2xl flex-col z-40 shrink-0 shadow-2xl overflow-hidden">
-            <div id="properties-drag-handle" title="Drag to move Properties Inspector" class="p-3.5 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/80 flex items-center justify-between gap-2 cursor-move touch-none select-none">
+            <div class="p-3.5 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/80 flex items-center justify-between gap-2 select-none">
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-2">
-                        <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M7 4a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm0 6a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm0 6a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm9-12a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm0 6a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm0 6a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg>
                         <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-blue-300">Properties Inspector</h3>
                         <span id="prop-dirty-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-slate-950">UNAPPLIED</span>
                     </div>
@@ -772,6 +757,15 @@ const CATALOG = {
         terminals: [
             { id: '1', label: '1', x: 0, y: -40 },
             { id: '2', label: '2', x: 0, y: 40 }
+        ]
+    },
+    'overload_3p': {
+        cat: 'protections', name: '3-Pole Thermal Overload Relay', defaultTag: 'F3', width: 80, height: 80,
+        isOverload3P: true, defaultClosed: false, defaultLinkedMotor: 'M1', defaultTripDelay: 2.5,
+        terminals: [
+            { id: '1', label: '1', x: -20, y: -40 }, { id: '2', label: '2', x: -20, y: 40 },
+            { id: '3', label: '3', x: 0,   y: -40 }, { id: '4', label: '4', x: 0,   y: 40 },
+            { id: '5', label: '5', x: 20,  y: -40 }, { id: '6', label: '6', x: 20,  y: 40 }
         ]
     },
     'overload_relay': {
@@ -1118,6 +1112,7 @@ const state = {
     drawingWire: null,
     draggingComp: null,
     draggingWire: null,
+    draggingPaletteItem: null,
     marqueeSelection: null,
     panning: null,
     spacePressed: false,
@@ -1127,6 +1122,7 @@ const state = {
     hoveredTerminal: null,
     hoveredWirePoint: null,
     hoveredWire: null,
+    lastPointerType: null,
     inspectorDraft: null,
     inspectorDirty: false,
     needsSimRender: true,
@@ -1801,30 +1797,6 @@ function playClickSound() {
     } catch (e) {}
 }
 
-function playWarningSound() {
-    if (!state.soundEnabled) return;
-    try {
-        const ctx = getNativeAudioCtx();
-        if (ctx) {
-            const now = ctx.currentTime;
-            [520, 390].forEach((freq, idx) => {
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(freq, now + idx * 0.09);
-                gain.gain.setValueAtTime(0.16, now + idx * 0.09);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.085);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start(now + idx * 0.09);
-                osc.stop(now + idx * 0.09 + 0.09);
-            });
-            return;
-        }
-    } catch (e) {}
-    playClickSound();
-}
-
 function setBuzzerSound(active) {
     if (!state.soundEnabled) active = false;
     if (buzzerSynth) {
@@ -1989,15 +1961,23 @@ function findWireTapTargetAt(wx, wy, tolerance = getHitTolerance(11, 18), exclud
     return bestHit;
 }
 
+function getLabelBubbleSize(comp) {
+    const def = CATALOG[comp.type];
+    const text = comp.comment || comp.tag || 'SECTION TITLE';
+    const estWidth = Math.max(def.width, text.length * 7.5 + 28);
+    return { width: estWidth, height: def.height };
+}
+
 function findComponentAt(wx, wy) {
     for (let i = state.components.length - 1; i >= 0; i--) {
         const comp = state.components[i];
         const def = CATALOG[comp.type];
         if (!def) continue;
+        const size = def.isLabel ? getLabelBubbleSize(comp) : def;
         const rot = ((comp.rotation || 0) % 180 + 180) % 180;
         const pad = isTouchDevice() ? 14 : 8;
-        const hw = (rot === 0 ? def.width : def.height) / 2 + pad;
-        const hh = (rot === 0 ? def.height : def.width) / 2 + pad;
+        const hw = (rot === 0 ? size.width : size.height) / 2 + pad;
+        const hh = (rot === 0 ? size.height : size.width) / 2 + pad;
         if (Math.abs(wx - comp.x) <= hw && Math.abs(wy - comp.y) <= hh) {
             return comp;
         }
@@ -2421,6 +2401,10 @@ function buildElectricalGraph() {
             const tripped = !!comp.closed;
             if (!tripped) addCondEdge(tMap['95'], tMap['96']);
             else addCondEdge(tMap['97'], tMap['98']);
+        } else if (def.isOverload3P) {
+            addCondEdge(tMap['1'], tMap['2']);
+            addCondEdge(tMap['3'], tMap['4']);
+            addCondEdge(tMap['5'], tMap['6']);
         } else if (def.isContact) {
             const tag = (comp.tag || '').trim().toUpperCase();
             const actuated = tag ? !!state.simRuntime.coilActive[tag] : false;
@@ -3096,6 +3080,66 @@ function stepSimulation(dt) {
 
     for (const comp of state.components) {
         const def = CATALOG[comp.type];
+        if (!def || !def.isOverload3P || comp.closed) continue;
+        const tMap = graph.compTermKeys.get(comp.id);
+        const tripDelay = Math.max(0.5, Number(comp.tripDelay ?? def.defaultTripDelay ?? 2.5));
+        const targetMotorTag = (comp.linkedMotor || def.defaultLinkedMotor || 'M1').trim().toUpperCase();
+        const mState = motorStatesByTag[targetMotorTag];
+
+        let faultReason = null;
+        if (tMap) {
+            const getPh = s => s ? (s.has('L1') ? 'L1' : s.has('L2') ? 'L2' : s.has('L3') ? 'L3' : null) : null;
+            const r1 = graph.find(tMap['1']);
+            const r3 = graph.find(tMap['3']);
+            const r5 = graph.find(tMap['5']);
+            const pots = [graph.nodePotentials[r1], graph.nodePotentials[r3], graph.nodePotentials[r5]];
+            const phases = pots.map(getPh);
+            const presentPhases = phases.filter(Boolean);
+            const hasInvalidPot = pots.some(s => s && (s.has('DC+') || s.has('DC-') || s.has('SEC_L') || s.has('N') || s.has('PE')));
+
+            if (hasInvalidPot) {
+                faultReason = 'FAULTY WIRING';
+            } else if (presentPhases.length === 1 || presentPhases.length === 2) {
+                faultReason = 'PHASE LOSS / FAULTY WIRING';
+            } else if (presentPhases.length === 3 && new Set(presentPhases).size < 3) {
+                faultReason = 'DUPLICATE PHASE WIRING';
+            } else if (mState && mState.fault) {
+                faultReason = `${mState.fault} on ${targetMotorTag}`;
+            } else {
+                const outRoots = [graph.find(tMap['2']), graph.find(tMap['4']), graph.find(tMap['6'])];
+                for (const mc of state.components) {
+                    const mDef = CATALOG[mc.type];
+                    if (!mDef || !mDef.isMotor) continue;
+                    const ms = motorStates[mc.id];
+                    if (!ms || !ms.fault) continue;
+                    const mtMap = graph.compTermKeys.get(mc.id);
+                    if (!mtMap) continue;
+                    const mInRoots = Object.values(mtMap).map(k => graph.find(k));
+                    if (outRoots.some(or => or && mInRoots.includes(or))) {
+                        faultReason = `${ms.fault} on ${mc.tag || mDef.defaultTag}`;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (faultReason) {
+            anyActiveTimer = true;
+            state.simRuntime.overloadTimers[comp.id] = (state.simRuntime.overloadTimers[comp.id] || 0) + safeDt;
+            if (state.simRuntime.overloadTimers[comp.id] >= tripDelay) {
+                comp.closed = true;
+                syncOverloadRelayState(comp);
+                state.needsSimRender = true;
+                playClickSound();
+                showToast(`3P Thermal Overload ${comp.tag} tripped (${faultReason})`, true);
+            }
+        } else {
+            state.simRuntime.overloadTimers[comp.id] = Math.max(0, (state.simRuntime.overloadTimers[comp.id] || 0) - safeDt * 0.5);
+        }
+    }
+
+    for (const comp of state.components) {
+        const def = CATALOG[comp.type];
         if (!def || !def.isOverload || comp.closed) continue;
         const targetMotorTag = (comp.linkedMotor || def.defaultLinkedMotor || 'M1').trim().toUpperCase();
         const mState = motorStatesByTag[targetMotorTag];
@@ -3106,6 +3150,7 @@ function stepSimulation(dt) {
             state.simRuntime.overloadTimers[comp.id] = (state.simRuntime.overloadTimers[comp.id] || 0) + safeDt;
             if (state.simRuntime.overloadTimers[comp.id] >= tripDelay) {
                 comp.closed = true;
+                syncOverloadRelayState(comp);
                 state.needsSimRender = true;
                 playClickSound();
                 showToast(`Thermal Overload ${comp.tag} tripped (${mState.fault} on ${targetMotorTag})`, true);
@@ -3178,6 +3223,24 @@ function triggerShortCircuit(message) {
     if (banner) banner.classList.remove('hidden');
 }
 
+function syncOverloadRelayState(sourceComp) {
+    if (!sourceComp) return;
+    const tagUpper = (sourceComp.tag || '').trim().toUpperCase();
+    if (!tagUpper) return;
+    const tripped = !!sourceComp.closed;
+    for (const c of state.components) {
+        if (c.id === sourceComp.id) continue;
+        const d = CATALOG[c.type];
+        if (!d || (!d.isOverload && !d.isOverload3P)) continue;
+        if ((c.tag || '').trim().toUpperCase() === tagUpper) {
+            c.closed = tripped;
+            if (!tripped) {
+                state.simRuntime.overloadTimers[c.id] = 0;
+            }
+        }
+    }
+}
+
 function startSimulation() {
     ensureAudioReady();
     state.isSimulating = true;
@@ -3185,6 +3248,7 @@ function startSimulation() {
     state.drawingWire = null;
     state.draggingComp = null;
     state.draggingWire = null;
+    state.draggingPaletteItem = null;
     state.marqueeSelection = null;
     state.needsSimRender = true;
 
@@ -3209,7 +3273,7 @@ function startSimulation() {
     for (const comp of state.components) {
         const def = CATALOG[comp.type];
         if (!def) continue;
-        if (def.isSwitch || def.isOverload) {
+        if (def.isSwitch || def.isOverload || def.isOverload3P) {
             comp.closed = !!def.defaultClosed;
             if (def.switchType === 'twostep_nonc') {
                 comp.step = 0;
@@ -3243,7 +3307,7 @@ function stopSimulation() {
     for (const comp of state.components) {
         const def = CATALOG[comp.type];
         if (!def) continue;
-        if (def.isSwitch || def.isOverload) {
+        if (def.isSwitch || def.isOverload || def.isOverload3P) {
             comp.closed = !!def.defaultClosed;
             if (def.switchType === 'twostep_nonc') {
                 comp.step = 0;
@@ -3315,7 +3379,7 @@ function getComponentTagAnchorX(comp, def) {
     } else if (def.isBuzzer || def.isDiode) {
         bodyHalfSpanX = 14;
         bodyHalfSpanY = 14;
-    } else if (def.isSwitch || def.isOverload || def.isContact) {
+    } else if (def.isSwitch || def.isOverload || def.isOverload3P || def.isContact) {
         const termXs = (def.terminals || []).map(t => Math.abs(t.x));
         const maxTermX = termXs.length > 0 ? Math.max(...termXs) : 0;
         bodyHalfSpanX = Math.max(14, maxTermX + 6);
@@ -3340,9 +3404,10 @@ function drawComponent(ctx, comp, isSelected) {
     ctx.translate(comp.x, comp.y);
 
     if (isSelected && !state.isSimulating) {
+        const size = def.isLabel ? getLabelBubbleSize(comp) : def;
         const rot = ((comp.rotation || 0) % 180 + 180) % 180;
-        const bw = (rot === 0 ? def.width : def.height) + 12;
-        const bh = (rot === 0 ? def.height : def.width) + 12;
+        const bw = (rot === 0 ? size.width : size.height) + 12;
+        const bh = (rot === 0 ? size.height : size.width) + 12;
         ctx.save();
         ctx.strokeStyle = '#3b82f6';
         ctx.lineWidth = 1.5;
@@ -3609,6 +3674,29 @@ function drawComponent(ctx, comp, isSelected) {
         ctx.strokeStyle = tripped ? '#ef4444' : strokeMuted;
         ctx.beginPath();
         ctx.moveTo(-34, -8); ctx.lineTo(-28, -8); ctx.lineTo(-28, 8); ctx.lineTo(-34, 8);
+        ctx.stroke();
+        ctx.restore();
+    } else if (def.isOverload3P) {
+        const tripped = isClosed;
+        const heating = state.isSimulating && !tripped && (state.simRuntime.overloadTimers[comp.id] || 0) > 0.05;
+        ctx.save();
+        if (tripped) ctx.strokeStyle = '#ef4444';
+        else if (heating) ctx.strokeStyle = '#f59e0b';
+        [-20, 0, 20].forEach(px => {
+            ctx.beginPath();
+            ctx.moveTo(px, -40); ctx.lineTo(px, -7);
+            ctx.lineTo(px - 6, -7); ctx.lineTo(px - 6, 7); ctx.lineTo(px, 7);
+            ctx.lineTo(px, 40);
+            ctx.stroke();
+        });
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = tripped ? '#ef4444' : strokeMuted;
+        ctx.beginPath();
+        ctx.moveTo(-34, 0); ctx.lineTo(20, 0);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(-34, -8); ctx.lineTo(-38, -8); ctx.lineTo(-38, 8); ctx.lineTo(-34, 8);
         ctx.stroke();
         ctx.restore();
     } else if (def.isCoil) {
@@ -3899,11 +3987,22 @@ function drawComponent(ctx, comp, isSelected) {
         ctx.closePath();
         ctx.fill();
     } else if (def.isLabel) {
+        const labelText = comp.comment || comp.tag || 'SECTION TITLE';
         ctx.font = 'bold 12px "Inter", sans-serif';
+        const measuredW = ctx.measureText(labelText).width;
+        const bubbleW = Math.max(def.width, measuredW + 24);
+        const bubbleH = 30;
+        ctx.fillStyle = isDark ? 'rgba(30, 58, 138, 0.25)' : 'rgba(219, 234, 254, 0.75)';
+        ctx.strokeStyle = isDark ? 'rgba(96, 165, 250, 0.45)' : 'rgba(59, 130, 246, 0.45)';
+        ctx.lineWidth = 1.25;
+        roundRectPath(ctx, -bubbleW / 2, -bubbleH / 2, bubbleW, bubbleH, 10);
+        ctx.fill();
+        ctx.stroke();
+
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = isDark ? '#93c5fd' : '#1d4ed8';
-        ctx.fillText(comp.comment || comp.tag || 'SECTION TITLE', 0, 0);
+        ctx.fillText(labelText, 0, 0);
     }
 
     ctx.restore();
@@ -3940,6 +4039,32 @@ function drawComponent(ctx, comp, isSelected) {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(badgeLabel, 0, -50.5);
+    }
+
+    if (state.isSimulating && def.isOverload3P) {
+        const tripped = !!comp.closed;
+        const elapsed = Number(state.simRuntime.overloadTimers[comp.id] || 0);
+        if (tripped) {
+            ctx.fillStyle = '#dc2626';
+            roundRectPath(ctx, -28, -32, 56, 15, 4);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 8px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('TRIPPED', 0, -24.5);
+        } else if (elapsed > 0.05) {
+            const tripDelay = Math.max(0.5, Number(comp.tripDelay ?? def.defaultTripDelay ?? 2.5));
+            const rem = Math.max(0, tripDelay - elapsed);
+            ctx.fillStyle = '#d97706';
+            roundRectPath(ctx, -30, -32, 60, 15, 4);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 8px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`TRIP ${rem.toFixed(1)}s`, 0, -24.5);
+        }
     }
 
     if (state.isSimulating && def.isCoil && (def.coilType === 'ton' || def.coilType === 'tof')) {
@@ -4172,6 +4297,28 @@ function render() {
         drawComponent(ctx, comp, state.selectedIds.has(comp.id));
     }
 
+    // Ghost preview when dragging a component from palette onto canvas (desktop)
+    if (state.draggingPaletteItem && !state.isSimulating) {
+        const { type, x, y } = state.draggingPaletteItem;
+        const def = CATALOG[type];
+        if (def) {
+            ctx.save();
+            ctx.globalAlpha = 0.65;
+            drawComponent(ctx, {
+                id: '__ghost__',
+                type,
+                tag: def.defaultTag,
+                x: snapVal(x),
+                y: snapVal(y),
+                rotation: 0,
+                closed: !!def.defaultClosed,
+                color: def.defaultColor || '#22c55e',
+                comment: def.isLabel ? 'SECTION TITLE' : ''
+            }, true);
+            ctx.restore();
+        }
+    }
+
     if (state.marqueeSelection && !state.isSimulating) {
         const ms = state.marqueeSelection;
         const rx = Math.min(ms.startX, ms.currX);
@@ -4303,7 +4450,7 @@ function closeInspectorPanel() {
     }
 }
 
-function performDeleteSelected() {
+function deleteSelected() {
     if (state.isSimulating || state.selectedIds.size === 0) return;
     state.components = state.components.filter(c => !state.selectedIds.has(c.id));
     state.wires = state.wires.filter(w => !state.selectedIds.has(w.id));
@@ -4316,30 +4463,10 @@ function performDeleteSelected() {
     showToast('Deleted selected item(s)');
 }
 
-function deleteSelected() {
-    if (state.isSimulating || state.selectedIds.size === 0) return;
-    ensureAudioReady();
-    playWarningSound();
-    const modal = document.getElementById('delete-confirm-modal');
-    const msg = document.getElementById('delete-confirm-message');
-    if (!modal) {
-        performDeleteSelected();
-        return;
-    }
-    const count = state.selectedIds.size;
-    if (msg) {
-        msg.textContent = count === 1
-            ? 'Are you sure you want to delete the selected item?'
-            : `Are you sure you want to delete ${count} selected items?`;
-    }
-    modal.classList.remove('hidden');
-    const cancelBtn = document.getElementById('btn-confirm-delete-cancel');
-    const yesBtn = document.getElementById('btn-confirm-delete-yes');
-    if (cancelBtn) cancelBtn.classList.remove('menu-item-active');
-    if (yesBtn) {
-        yesBtn.classList.add('menu-item-active');
-        yesBtn.focus();
-    }
+function isDesktopMode() {
+    const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (!coarse) return true;
+    return state.lastPointerType === 'mouse';
 }
 
 function updateFloatingActions() {
@@ -4347,11 +4474,114 @@ function updateFloatingActions() {
     if (!bar) return;
     const panel = document.getElementById('properties-panel');
     const isInspectorOpen = panel && !panel.classList.contains('hidden');
-    if (!state.isSimulating && !isInspectorOpen && state.selectedIds.size > 0) {
+    const sidebar = document.getElementById('left-sidebar');
+    const isComponentsOpen = sidebar && !sidebar.classList.contains('hidden');
+    if (!state.isSimulating && !isInspectorOpen && !isComponentsOpen && state.selectedIds.size > 0 && !isDesktopMode()) {
         bar.classList.remove('hidden');
     } else {
         bar.classList.add('hidden');
     }
+}
+
+function closeCanvasContextMenu() {
+    const menu = document.getElementById('canvas-context-menu');
+    if (menu) {
+        menu.classList.add('hidden');
+        menu.innerHTML = '';
+    }
+}
+
+function openCanvasContextMenu(clientX, clientY) {
+    const menu = document.getElementById('canvas-context-menu');
+    if (!menu || state.isSimulating) return;
+    menu.innerHTML = '';
+
+    const addItem = (label, shortcut, iconSvg, onClick, { danger = false, disabled = false } = {}) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = disabled;
+        btn.className = `w-full flex items-center justify-between gap-4 px-2.5 py-2 rounded-lg text-left font-medium transition ${
+            disabled
+                ? 'opacity-40 cursor-not-allowed text-slate-400 dark:text-slate-500'
+                : danger
+                    ? 'text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/60'
+                    : 'text-slate-800 dark:text-slate-100 hover:bg-blue-50 dark:hover:bg-slate-800'
+        }`;
+        btn.innerHTML = `
+            <span class="flex items-center gap-2">
+                ${iconSvg}
+                <span>${label}</span>
+            </span>
+            ${shortcut ? `<span class="font-mono text-[10px] text-slate-400 dark:text-slate-500">${shortcut}</span>` : ''}
+        `;
+        if (!disabled) {
+            btn.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                closeCanvasContextMenu();
+                onClick();
+            });
+        }
+        menu.appendChild(btn);
+    };
+
+    const addSeparator = () => {
+        const sep = document.createElement('div');
+        sep.className = 'my-1 border-t border-slate-200 dark:border-slate-700/80';
+        menu.appendChild(sep);
+    };
+
+    const iconProps = '<svg class="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>';
+    const iconRotate = '<svg class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>';
+    const iconDup = '<svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>';
+    const iconDel = '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>';
+    const iconSelect = '<svg class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>';
+    const iconWire = '<svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>';
+    const iconUndo = '<svg class="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>';
+    const iconRedo = '<svg class="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 10h-10a8 8 0 00-8 8v2M21 10l-6 6m6-6l-6-6"/></svg>';
+    const iconFit = '<svg class="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>';
+
+    if (state.selectedIds.size > 0) {
+        const hasComp = state.components.some(c => state.selectedIds.has(c.id));
+        if (state.selectedIds.size === 1) {
+            addItem('Properties...', '', iconProps, () => {
+                const panel = document.getElementById('properties-panel');
+                if (panel && panel.classList.contains('hidden')) {
+                    panel.classList.remove('hidden');
+                    panel.classList.add('flex');
+                }
+                populateInspector();
+                updateFloatingActions();
+                resizeCanvas();
+            });
+        }
+        if (hasComp) {
+            addItem('Rotate 90°', 'R', iconRotate, rotateSelected);
+            addItem('Duplicate', 'Ctrl+D', iconDup, duplicateSelected);
+        }
+        addItem('Delete', 'Del', iconDel, deleteSelected, { danger: true });
+        addSeparator();
+        addItem('Deselect', 'Esc', '<span class="w-4 h-4 inline-block"></span>', () => {
+            state.selectedIds.clear();
+            updateFloatingActions();
+            refreshInspectorIfOpen();
+            render();
+        });
+    } else {
+        addItem('Select & Move', 'V', iconSelect, () => setTool('select'));
+        addItem('Draw Wire', 'W', iconWire, () => setTool('wire'));
+        addSeparator();
+        addItem('Undo', 'Ctrl+Z', iconUndo, undo, { disabled: state.historyIndex <= 0 });
+        addItem('Redo', 'Ctrl+Y', iconRedo, redo, { disabled: state.historyIndex >= state.history.length - 1 });
+        addSeparator();
+        addItem('Fit to Screen', '', iconFit, fitSchematicToScreen);
+    }
+
+    menu.classList.remove('hidden');
+    const rect = menu.getBoundingClientRect();
+    const left = Math.max(8, Math.min(clientX, window.innerWidth - rect.width - 8));
+    const top = Math.max(8, Math.min(clientY, window.innerHeight - rect.height - 8));
+    menu.style.left = `${left}px`;
+    menu.style.top = `${top}px`;
 }
 
 function setInspectorDirty(dirty) {
@@ -4533,7 +4763,7 @@ function populateInspector() {
             ratingGrp.classList.add('hidden');
         }
 
-        if (def && def.isOverload) {
+        if (def && (def.isOverload || def.isOverload3P)) {
             ovlGrp.classList.remove('hidden');
             document.getElementById('prop-linked-motor').value = state.inspectorDraft.linkedMotor;
             document.getElementById('prop-trip-delay').value = state.inspectorDraft.tripDelay;
@@ -4563,7 +4793,7 @@ function populateInspector() {
             colorGrp.classList.add('hidden');
         }
 
-        if (def && (def.isSwitch || def.isOverload)) {
+        if (def && (def.isSwitch || def.isOverload || def.isOverload3P)) {
             stateGrp.classList.remove('hidden');
             document.getElementById('prop-latched').checked = state.inspectorDraft.closed;
         } else {
@@ -4642,7 +4872,7 @@ function applyInspectorChanges() {
             comp.supplyMode = document.getElementById('prop-supply-mode').value || 'ANY';
             comp.ratedV = parseInt(document.getElementById('prop-rated-v').value, 10) || 0;
         }
-        if (def && def.isOverload) {
+        if (def && (def.isOverload || def.isOverload3P)) {
             comp.linkedMotor = document.getElementById('prop-linked-motor').value.trim() || 'M1';
             const rawTrip = parseFloat(document.getElementById('prop-trip-delay').value);
             comp.tripDelay = Math.max(0.5, isNaN(rawTrip) ? 2.5 : rawTrip);
@@ -4660,7 +4890,7 @@ function applyInspectorChanges() {
         if (def && def.isLamp) {
             comp.color = state.inspectorDraft.color;
         }
-        if (def && (def.isSwitch || def.isOverload)) {
+        if (def && (def.isSwitch || def.isOverload || def.isOverload3P)) {
             comp.closed = document.getElementById('prop-latched').checked;
             if (def.switchType === 'twostep_nonc') {
                 comp.step = comp.closed ? 2 : 0;
@@ -4689,11 +4919,11 @@ function setTool(toolName) {
     const btnSel = document.getElementById('tool-select');
     const btnWire = document.getElementById('tool-wire');
     if (toolName === 'select') {
-        btnSel.className = 'hdr-btn px-2 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 bg-white dark:bg-slate-700 shadow-sm text-blue-600 dark:text-blue-400';
-        btnWire.className = 'hdr-btn px-2 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white';
+        btnSel.className = 'hdr-btn flex-1 sm:flex-none px-0 sm:px-2 rounded-none sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 bg-white dark:bg-slate-700 shadow-sm text-blue-600 dark:text-blue-400';
+        btnWire.className = 'hdr-btn flex-1 sm:flex-none px-0 sm:px-2 rounded-none sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white';
     } else {
-        btnWire.className = 'hdr-btn px-2 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 bg-white dark:bg-slate-700 shadow-sm text-blue-600 dark:text-blue-400';
-        btnSel.className = 'hdr-btn px-2 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white';
+        btnWire.className = 'hdr-btn flex-1 sm:flex-none px-0 sm:px-2 rounded-none sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 bg-white dark:bg-slate-700 shadow-sm text-blue-600 dark:text-blue-400';
+        btnSel.className = 'hdr-btn flex-1 sm:flex-none px-0 sm:px-2 rounded-none sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white';
     }
     render();
 }
@@ -4748,6 +4978,47 @@ function fitSchematicToScreen() {
     render();
 }
 
+let editingAnnotationCompId = null;
+
+function openAnnotationEditor(comp) {
+    if (!comp || state.isSimulating) return;
+    const def = CATALOG[comp.type];
+    if (!def || !def.isLabel) return;
+    const modal = document.getElementById('text-annotation-modal');
+    const input = document.getElementById('annotation-edit-input');
+    if (!modal || !input) return;
+    editingAnnotationCompId = comp.id;
+    input.value = comp.comment || (comp.tag && comp.tag !== 'NOTE' ? comp.tag : '') || '';
+    modal.classList.remove('hidden');
+    setTimeout(() => {
+        input.focus();
+        input.select();
+    }, 20);
+}
+
+function closeAnnotationEditor() {
+    const modal = document.getElementById('text-annotation-modal');
+    if (modal) modal.classList.add('hidden');
+    editingAnnotationCompId = null;
+}
+
+function saveAnnotationEditor() {
+    if (!editingAnnotationCompId) {
+        closeAnnotationEditor();
+        return;
+    }
+    const comp = state.components.find(c => c.id === editingAnnotationCompId);
+    const input = document.getElementById('annotation-edit-input');
+    if (comp && input) {
+        comp.comment = input.value.trim();
+        pushHistory();
+        refreshInspectorIfOpen();
+        render();
+        showToast('Annotation updated');
+    }
+    closeAnnotationEditor();
+}
+
 function setupCanvasInteractions() {
     const canvas = document.getElementById('cad-canvas');
     const wrapper = document.getElementById('canvas-wrapper');
@@ -4755,7 +5026,13 @@ function setupCanvasInteractions() {
     let dragFileCounter = 0;
 
     wrapper.addEventListener('dragenter', (e) => {
-        if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+        if (!e.dataTransfer) return;
+        const types = Array.from(e.dataTransfer.types || []);
+        if (types.includes('application/x-mcs-component') || state.draggingPaletteItem) {
+            e.preventDefault();
+            return;
+        }
+        if (types.includes('Files')) {
             e.preventDefault();
             dragFileCounter++;
             if (dropOverlay) dropOverlay.classList.remove('hidden');
@@ -4763,14 +5040,36 @@ function setupCanvasInteractions() {
     });
 
     wrapper.addEventListener('dragover', (e) => {
-        if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+        if (!e.dataTransfer) return;
+        const types = Array.from(e.dataTransfer.types || []);
+        if (types.includes('application/x-mcs-component') || state.draggingPaletteItem) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'copy';
+            const world = screenToWorld(e.clientX, e.clientY);
+            const compType = state.draggingPaletteItem ? state.draggingPaletteItem.type : null;
+            if (compType && CATALOG[compType]) {
+                state.draggingPaletteItem = { type: compType, x: world.x, y: world.y };
+                render();
+            }
+            return;
+        }
+        if (types.includes('Files')) {
             e.preventDefault();
             e.dataTransfer.dropEffect = 'copy';
         }
     });
 
     wrapper.addEventListener('dragleave', (e) => {
-        if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+        if (!e.dataTransfer) return;
+        const types = Array.from(e.dataTransfer.types || []);
+        if (types.includes('application/x-mcs-component') || state.draggingPaletteItem) {
+            if (!wrapper.contains(e.relatedTarget)) {
+                state.draggingPaletteItem = null;
+                render();
+            }
+            return;
+        }
+        if (types.includes('Files')) {
             dragFileCounter = Math.max(0, dragFileCounter - 1);
             if (dragFileCounter === 0 && dropOverlay) {
                 dropOverlay.classList.add('hidden');
@@ -4779,7 +5078,21 @@ function setupCanvasInteractions() {
     });
 
     wrapper.addEventListener('drop', (e) => {
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        if (!e.dataTransfer) return;
+        const compType = e.dataTransfer.getData('application/x-mcs-component') || (state.draggingPaletteItem && state.draggingPaletteItem.type);
+        if (compType && CATALOG[compType]) {
+            e.preventDefault();
+            state.draggingPaletteItem = null;
+            const world = screenToWorld(e.clientX, e.clientY);
+            if (state.isSimulating) {
+                showToast('Stop simulation before placing components', true);
+                render();
+                return;
+            }
+            addComponentAt(compType, world.x, world.y);
+            return;
+        }
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
             e.preventDefault();
             dragFileCounter = 0;
             if (dropOverlay) dropOverlay.classList.add('hidden');
@@ -4815,10 +5128,53 @@ function setupCanvasInteractions() {
         if (state.drawingWire) {
             state.drawingWire = null;
             render();
+            return;
         }
+        if (state.isSimulating) {
+            closeCanvasContextMenu();
+            return;
+        }
+        state.lastPointerType = 'mouse';
+        const world = screenToWorld(e.clientX, e.clientY);
+        const hitComp = findComponentAt(world.x, world.y);
+        if (hitComp) {
+            if (!state.selectedIds.has(hitComp.id)) {
+                state.selectedIds.clear();
+                state.selectedIds.add(hitComp.id);
+                updateFloatingActions();
+                refreshInspectorIfOpen();
+                render();
+            }
+        } else {
+            const wireHit = findWireHitDetails(world.x, world.y, getHitTolerance(11, 19, false));
+            if (wireHit) {
+                if (!state.selectedIds.has(wireHit.wire.id)) {
+                    state.selectedIds.clear();
+                    state.selectedIds.add(wireHit.wire.id);
+                    updateFloatingActions();
+                    refreshInspectorIfOpen();
+                    render();
+                }
+            } else if (state.selectedIds.size > 0) {
+                state.selectedIds.clear();
+                updateFloatingActions();
+                refreshInspectorIfOpen();
+                render();
+            }
+        }
+        openCanvasContextMenu(e.clientX, e.clientY);
     });
 
     canvas.addEventListener('pointerdown', (e) => {
+        closeCanvasContextMenu();
+        state.lastPointerType = e.pointerType || 'mouse';
+        if (e.button === 2) {
+            if (state.drawingWire) {
+                state.drawingWire = null;
+                render();
+            }
+            return;
+        }
         try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
         state.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
@@ -4878,10 +5234,14 @@ function setupCanvasInteractions() {
                     stepSimulation(0.016);
                     render();
                     return;
-                } else if (def && def.isOverload) {
+                } else if (def && (def.isOverload || def.isOverload3P)) {
                     ensureAudioReady();
                     playClickSound();
                     comp.closed = !comp.closed;
+                    if (!comp.closed) {
+                        state.simRuntime.overloadTimers[comp.id] = 0;
+                    }
+                    syncOverloadRelayState(comp);
                     state.simRuntime.lastTick = performance.now();
                     state.needsSimRender = true;
                     stepSimulation(0.016);
@@ -5376,7 +5736,9 @@ function setupCanvasInteractions() {
         }
 
         if (state.draggingComp) {
-            if (state.draggingComp.moved) {
+            const releasedComp = state.draggingComp.comp;
+            const wasMoved = state.draggingComp.moved;
+            if (wasMoved) {
                 for (const att of state.draggingComp.attachments) {
                     const w = state.wires.find(item => item.id === att.wireId);
                     if (w) w.points = simplifyWirePoints(w.points);
@@ -5385,6 +5747,13 @@ function setupCanvasInteractions() {
             }
             state.draggingComp = null;
             render();
+
+            if (!wasMoved && !state.isSimulating && (e.pointerType === 'touch' || isTouchDevice())) {
+                const def = releasedComp ? CATALOG[releasedComp.type] : null;
+                if (def && def.isLabel) {
+                    openAnnotationEditor(releasedComp);
+                }
+            }
         }
 
         if (state.draggingWire) {
@@ -5405,7 +5774,8 @@ function setupCanvasInteractions() {
     canvas.addEventListener('pointerup', handlePointerRelease);
     canvas.addEventListener('pointercancel', handlePointerRelease);
 
-    canvas.addEventListener('dblclick', () => {
+    canvas.addEventListener('dblclick', (e) => {
+        if (e.button !== 0) return;
         if (state.drawingWire && state.drawingWire.points.length >= 2) {
             const cleanPts = simplifyWirePoints(state.drawingWire.points);
             if (cleanPts.length >= 2) {
@@ -5425,10 +5795,36 @@ function setupCanvasInteractions() {
             }
             state.drawingWire = null;
             render();
+            return;
+        }
+        if (!state.isSimulating) {
+            const world = screenToWorld(e.clientX, e.clientY);
+            const hitComp = findComponentAt(world.x, world.y);
+            if (hitComp) {
+                const def = CATALOG[hitComp.type];
+                state.selectedIds.clear();
+                state.selectedIds.add(hitComp.id);
+                if (def && def.isLabel) {
+                    updateFloatingActions();
+                    refreshInspectorIfOpen();
+                    render();
+                    openAnnotationEditor(hitComp);
+                } else {
+                    const panel = document.getElementById('properties-panel');
+                    if (panel && panel.classList.contains('hidden')) {
+                        panel.classList.remove('hidden');
+                        panel.classList.add('flex');
+                    }
+                    populateInspector();
+                    updateFloatingActions();
+                    resizeCanvas();
+                }
+            }
         }
     });
 
     canvas.addEventListener('wheel', (e) => {
+        closeCanvasContextMenu();
         e.preventDefault();
         const rect = canvas.getBoundingClientRect();
         const sx = e.clientX - rect.left;
@@ -5451,6 +5847,9 @@ function getSymbolMiniIcon(type) {
     }
     if (type.startsWith('supply') || type === 'terminal_pe') {
         return `<svg class="w-6 h-6 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`;
+    }
+    if (type === 'overload_3p') {
+        return `<svg class="w-6 h-6 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="1.8"><path d="M6 2v5H4v6h2v9M12 2v5h-2v6h2v9M18 2v5h-2v6h2v9"/><path d="M2 10h16" stroke-dasharray="2 2"/></svg>`;
     }
     if (type.startsWith('mcb') || type.startsWith('fuse') || type === 'overload_relay') {
         return `<svg class="w-6 h-6 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2"><path d="M12 2v6m0 14v-6m0 0l-5-7"/></svg>`;
@@ -5502,11 +5901,38 @@ function renderPalette(filterText = '') {
         for (const [typeKey, def] of items) {
             const card = document.createElement('button');
             card.type = 'button';
-            card.className = 'min-h-[68px] flex flex-col items-center justify-center p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 hover:bg-blue-50 dark:hover:bg-blue-950/60 border border-slate-200/80 dark:border-slate-700/80 text-center transition active:scale-95';
+            card.draggable = true;
+            card.className = 'min-h-[68px] flex flex-col items-center justify-center p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 hover:bg-blue-50 dark:hover:bg-blue-950/60 border border-slate-200/80 dark:border-slate-700/80 text-center transition active:scale-95 cursor-grab active:cursor-grabbing';
             card.innerHTML = `
                 ${getSymbolMiniIcon(typeKey)}
                 <span class="mt-1.5 text-[11px] font-medium leading-tight text-slate-800 dark:text-slate-100 line-clamp-2">${def.name}</span>
             `;
+
+            card.addEventListener('dragstart', (e) => {
+                if (!isDesktopMode()) {
+                    e.preventDefault();
+                    return;
+                }
+                if (state.isSimulating) {
+                    e.preventDefault();
+                    showToast('Stop simulation before adding components', true);
+                    return;
+                }
+                state.draggingPaletteItem = { type: typeKey, x: state.mouseWorld.x, y: state.mouseWorld.y };
+                if (e.dataTransfer) {
+                    e.dataTransfer.effectAllowed = 'copy';
+                    e.dataTransfer.setData('application/x-mcs-component', typeKey);
+                    e.dataTransfer.setData('text/plain', def.name);
+                }
+            });
+
+            card.addEventListener('dragend', () => {
+                if (state.draggingPaletteItem) {
+                    state.draggingPaletteItem = null;
+                    render();
+                }
+            });
+
             card.addEventListener('click', () => {
                 const canvas = document.getElementById('cad-canvas');
                 const dpr = window.devicePixelRatio || 1;
@@ -5539,6 +5965,7 @@ function showResourcesDrawer() {
     if (sidebar) {
         sidebar.classList.remove('hidden');
         sidebar.classList.add('flex');
+        updateFloatingActions();
         resizeCanvas();
     }
 }
@@ -5548,6 +5975,7 @@ function hideResourcesDrawer() {
     if (sidebar && !sidebar.classList.contains('hidden')) {
         sidebar.classList.add('hidden');
         sidebar.classList.remove('flex');
+        updateFloatingActions();
         resizeCanvas();
     }
 }
@@ -5595,25 +6023,8 @@ window.addEventListener('load', () => {
 
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
-    function clampInspectorToViewport() {
-        const panel = document.getElementById('properties-panel');
-        if (!panel || panel.classList.contains('hidden')) return;
-        if (panel.style.left && panel.style.left !== 'auto') {
-            const rect = panel.getBoundingClientRect();
-            const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
-            const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-            const maxLeft = Math.max(8, vw - rect.width - 8);
-            const maxTop = Math.max(8, vh - 60);
-            panel.style.left = `${Math.min(maxLeft, Math.max(8, rect.left))}px`;
-            panel.style.top = `${Math.min(maxTop, Math.max(8, rect.top))}px`;
-        }
-    }
-    window.addEventListener('resize', clampInspectorToViewport);
     if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', () => {
-            resizeCanvas();
-            clampInspectorToViewport();
-        });
+        window.visualViewport.addEventListener('resize', resizeCanvas);
     }
 
     document.getElementById('btn-toggle-sidebar').addEventListener('click', (e) => {
@@ -5628,7 +6039,31 @@ window.addEventListener('load', () => {
 
     document.getElementById('btn-close-props').addEventListener('click', closeInspectorPanel);
 
+    const annModal = document.getElementById('text-annotation-modal');
+    const annInput = document.getElementById('annotation-edit-input');
+    document.getElementById('btn-close-annotation-modal').addEventListener('click', closeAnnotationEditor);
+    document.getElementById('btn-cancel-annotation').addEventListener('click', closeAnnotationEditor);
+    document.getElementById('btn-save-annotation').addEventListener('click', saveAnnotationEditor);
+    annModal.addEventListener('click', (e) => {
+        if (e.target === annModal) closeAnnotationEditor();
+    });
+    annInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            e.stopPropagation();
+            saveAnnotationEditor();
+        } else if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            closeAnnotationEditor();
+        }
+    });
+
     document.addEventListener('pointerdown', (e) => {
+        const ctxMenu = document.getElementById('canvas-context-menu');
+        if (ctxMenu && !ctxMenu.classList.contains('hidden') && !ctxMenu.contains(e.target)) {
+            closeCanvasContextMenu();
+        }
         const sidebar = document.getElementById('left-sidebar');
         const toggleBtn = document.getElementById('btn-toggle-sidebar');
         if (window.innerWidth < 768 && sidebar && !sidebar.classList.contains('hidden')) {
@@ -5641,6 +6076,14 @@ window.addEventListener('load', () => {
         if (fileMenu && !fileMenu.classList.contains('hidden')) {
             if (!fileMenu.contains(e.target) && (!fileBtn || !fileBtn.contains(e.target))) {
                 fileMenu.classList.add('hidden');
+            }
+        }
+        const inspPanel = document.getElementById('properties-panel');
+        const inspToggleBtn = document.getElementById('btn-toggle-inspector');
+        if (inspPanel && !inspPanel.classList.contains('hidden')) {
+            if (!inspPanel.contains(e.target) && (!inspToggleBtn || !inspToggleBtn.contains(e.target))) {
+                clearMenuActive(inspPanel);
+                closeInspectorPanel();
             }
         }
     });
@@ -5694,13 +6137,6 @@ window.addEventListener('load', () => {
     });
 
     document.getElementById('btn-fit-view').addEventListener('click', fitSchematicToScreen);
-    document.getElementById('btn-confirm-delete-yes').addEventListener('click', () => {
-        document.getElementById('delete-confirm-modal').classList.add('hidden');
-        performDeleteSelected();
-    });
-    document.getElementById('btn-confirm-delete-cancel').addEventListener('click', () => {
-        document.getElementById('delete-confirm-modal').classList.add('hidden');
-    });
 
     document.getElementById('btn-zoom-in').addEventListener('click', () => {
         const canvas = document.getElementById('cad-canvas');
@@ -5876,52 +6312,6 @@ window.addEventListener('load', () => {
         });
     });
 
-    (function setupDraggableInspector() {
-        const panel = document.getElementById('properties-panel');
-        const handle = document.getElementById('properties-drag-handle');
-        const closeBtn = document.getElementById('btn-close-props');
-        if (!panel || !handle) return;
-        let dragState = null;
-
-        if (closeBtn) {
-            closeBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
-        }
-
-        handle.addEventListener('pointerdown', (e) => {
-            if (e.button !== 0 && e.pointerType === 'mouse') return;
-            const rect = panel.getBoundingClientRect();
-            panel.style.right = 'auto';
-            panel.style.bottom = 'auto';
-            panel.style.left = `${rect.left}px`;
-            panel.style.top = `${rect.top}px`;
-            dragState = {
-                offsetX: e.clientX - rect.left,
-                offsetY: e.clientY - rect.top
-            };
-            try { handle.setPointerCapture(e.pointerId); } catch (err) {}
-            e.preventDefault();
-        });
-
-        handle.addEventListener('pointermove', (e) => {
-            if (!dragState) return;
-            const rect = panel.getBoundingClientRect();
-            const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
-            const maxTop = Math.max(8, window.innerHeight - 60);
-            const nextLeft = Math.min(maxLeft, Math.max(8, e.clientX - dragState.offsetX));
-            const nextTop = Math.min(maxTop, Math.max(8, e.clientY - dragState.offsetY));
-            panel.style.left = `${nextLeft}px`;
-            panel.style.top = `${nextTop}px`;
-        });
-
-        const stopDrag = (e) => {
-            if (!dragState) return;
-            dragState = null;
-            try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
-        };
-        handle.addEventListener('pointerup', stopDrag);
-        handle.addEventListener('pointercancel', stopDrag);
-    })();
-
     ['prop-rated-v', 'prop-supply-mode'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -6048,42 +6438,7 @@ window.addEventListener('load', () => {
             return;
         }
 
-        // 2. Delete Confirmation Modal
-        const delModal = document.getElementById('delete-confirm-modal');
-        if (delModal && !delModal.classList.contains('hidden')) {
-            const delBtns = [
-                document.getElementById('btn-confirm-delete-cancel'),
-                document.getElementById('btn-confirm-delete-yes')
-            ].filter(Boolean);
-            let curIdx = delBtns.findIndex(b => b.classList.contains('menu-item-active'));
-            if (curIdx < 0) curIdx = delBtns.findIndex(b => b === document.activeElement);
-            if (curIdx < 0) curIdx = 1;
-
-            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-                e.preventDefault();
-                e.stopPropagation();
-                const nextIdx = (curIdx + 1) % delBtns.length;
-                delBtns.forEach(b => b.classList.remove('menu-item-active'));
-                delBtns[nextIdx].classList.add('menu-item-active');
-                delBtns[nextIdx].focus();
-                return;
-            }
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                e.stopPropagation();
-                if (delBtns[curIdx]) delBtns[curIdx].click();
-                return;
-            }
-            if (e.key === 'Escape') {
-                e.preventDefault();
-                e.stopPropagation();
-                delModal.classList.add('hidden');
-                return;
-            }
-            return;
-        }
-
-        // 3. File / Templates / Export Popup Menu
+        // 2. File / Templates / Export Popup Menu
         const fileMenu = document.getElementById('menu-file');
         if (fileMenu && !fileMenu.classList.contains('hidden')) {
             if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
@@ -6117,7 +6472,7 @@ window.addEventListener('load', () => {
             }
         }
 
-        // 4. Resources Palette Drawer
+        // 3. Resources Palette Drawer
         const leftSidebar = document.getElementById('left-sidebar');
         if (leftSidebar && !leftSidebar.classList.contains('hidden')) {
             const searchEl = document.getElementById('palette-search');
@@ -6168,7 +6523,7 @@ window.addEventListener('load', () => {
             }
         }
 
-        // 5. Properties Inspector Popup Panel
+        // 4. Properties Inspector Popup Panel
         const inspPanel = document.getElementById('properties-panel');
         if (inspPanel && !inspPanel.classList.contains('hidden')) {
             const activeEl = document.activeElement;
@@ -6278,6 +6633,7 @@ window.addEventListener('load', () => {
         } else if (e.key.toLowerCase() === 'w') {
             setTool('wire');
         } else if (e.key === 'Escape') {
+            closeCanvasContextMenu();
             const fileMenu = document.getElementById('menu-file');
             if (fileMenu) fileMenu.classList.add('hidden');
             state.drawingWire = null;
@@ -6311,5 +6667,20 @@ window.addEventListener('load', () => {
     requestAnimationFrame(mainLoop);
 });
 </script>
+    <!-- TEXT ANNOTATION EDITOR MODAL -->
+    <div id="text-annotation-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-start sm:items-center justify-center pt-16 sm:pt-0 p-4">
+        <div id="text-annotation-card" class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Edit Text Annotation</h3>
+                <button id="btn-close-annotation-modal" type="button" class="touch-target flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold">✕</button>
+            </div>
+            <input id="annotation-edit-input" type="text" placeholder="Enter annotation text..." class="touch-target w-full px-3 py-2.5 text-sm font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <button id="btn-cancel-annotation" type="button" class="touch-target px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition">Cancel</button>
+                <button id="btn-save-annotation" type="button" class="touch-target px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition">Save</button>
+            </div>
+        </div>
+    </div>
+
 </body>
-    </html>
+</html>
