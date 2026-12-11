@@ -6307,6 +6307,15 @@ window.addEventListener('load', () => {
             if (e.key === 'Enter') {
                 e.preventDefault();
                 e.stopPropagation();
+                if ((id === 'prop-comment' || id === 'prop-tag') && state.inspectorDraft && state.inspectorDraft.kind === 'comp') {
+                    const c = state.components.find(item => item.id === state.inspectorDraft.id);
+                    if (c && CATALOG[c.type] && CATALOG[c.type].isLabel) {
+                        const inspPanel = document.getElementById('properties-panel');
+                        if (inspPanel) clearMenuActive(inspPanel);
+                        applyInspectorChanges();
+                        return;
+                    }
+                }
                 el.blur();
             }
         });
@@ -6438,6 +6447,24 @@ window.addEventListener('load', () => {
             return;
         }
 
+        // 1b. Text Annotation Editor Modal
+        const annModalEl = document.getElementById('text-annotation-modal');
+        if (annModalEl && !annModalEl.classList.contains('hidden')) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                e.stopPropagation();
+                saveAnnotationEditor();
+                return;
+            }
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                e.stopPropagation();
+                closeAnnotationEditor();
+                return;
+            }
+            return;
+        }
+
         // 2. File / Templates / Export Popup Menu
         const fileMenu = document.getElementById('menu-file');
         if (fileMenu && !fileMenu.classList.contains('hidden')) {
@@ -6557,6 +6584,15 @@ window.addEventListener('load', () => {
                 if (inTextOrSelect) {
                     e.preventDefault();
                     e.stopPropagation();
+                    if ((activeEl.id === 'prop-comment' || activeEl.id === 'prop-tag') && state.inspectorDraft && state.inspectorDraft.kind === 'comp') {
+                        const c = state.components.find(item => item.id === state.inspectorDraft.id);
+                        if (c && CATALOG[c.type] && CATALOG[c.type].isLabel) {
+                            clearMenuActive(inspPanel);
+                            inspectorHighlightIndex = -1;
+                            applyInspectorChanges();
+                            return;
+                        }
+                    }
                     activeEl.blur();
                     const curIdx = items.indexOf(activeEl);
                     if (curIdx >= 0) updateInspectorHighlight(curIdx);
