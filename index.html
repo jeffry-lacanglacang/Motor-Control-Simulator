@@ -7,6 +7,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0b0f19">
+    <meta name="author" content="Jeffry Lacanglacang">
+    <meta name="app-signature-digest" content="7539ecb857a016a3695ac6f7c3d02a2f37238bddc5a6caf90da822731cdd48af">
+    <!-- Signature: Jeffry Lacanglacang | Digest: sha256:7539ecb857a016a3695ac6f7c3d02a2f37238bddc5a6caf90da822731cdd48af -->
     <title>Motor Control Simulator by Jeffry Lacanglacang</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
@@ -192,6 +195,12 @@
                 </button>
                 <button id="btn-launch-dol" type="button" class="touch-target w-full py-2.5 px-5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-600 font-semibold text-xs transition active:scale-95">
                     Launch with DOL Starter Template
+                </button>
+            </div>
+            <div class="pt-1">
+                <button id="btn-launch-verify" type="button" style="background:transparent;border:none;" class="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                    <svg width="14" height="14" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    <span>Verify Ownership</span>
                 </button>
             </div>
         </div>
@@ -621,10 +630,15 @@
             <span class="hidden sm:inline">|</span>
             <span id="status-counts" class="hidden sm:inline">Components: 0 · Wires: 0</span>
         </div>
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3">
             <span id="status-coords">X: 0, Y: 0</span>
             <span class="hidden md:inline">|</span>
             <span class="hidden md:inline text-blue-600 dark:text-blue-400">IEC 60617 Engine Ready</span>
+            <span class="text-slate-300 dark:text-slate-700">|</span>
+            <button id="btn-verify-ownership" type="button" title="App Signature & Ownership Verification" style="background:transparent;border:none;color:inherit;padding:0;display:inline-flex;align-items:center;gap:4px;" class="inline-flex items-center gap-1 opacity-75 hover:opacity-100 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                <svg id="footer-sig-icon" width="12" height="12" class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                <span id="footer-sig-label">JL &copy; 2026</span>
+            </button>
         </div>
     </footer>
 
@@ -6440,6 +6454,24 @@ window.addEventListener('load', () => {
     if (launchBtnInit) launchBtnInit.classList.add('menu-item-active');
 
     window.addEventListener('keydown', (e) => {
+        // 0. Ownership Verification Modal
+        const ownerModalEl = document.getElementById('ownership-verify-modal');
+        if (ownerModalEl && !ownerModalEl.classList.contains('hidden')) {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                e.stopPropagation();
+                closeOwnershipModal();
+                return;
+            }
+            if (e.key === 'Enter' && document.activeElement && document.activeElement.id === 'ownership-key-input') {
+                e.preventDefault();
+                e.stopPropagation();
+                verifyOwnershipKey();
+                return;
+            }
+            return;
+        }
+
         // 1. Launch Screen overlay
         const launchScreen = document.getElementById('launch-screen');
         if (launchScreen && !launchScreen.classList.contains('hidden')) {
@@ -6727,8 +6759,183 @@ window.addEventListener('load', () => {
         loadTemplate('dol');
     });
 
+    initOwnershipVerification();
     requestAnimationFrame(mainLoop);
 });
+
+const OWNER_SIGNATURE_DIGEST = '7539ecb857a016a3695ac6f7c3d02a2f37238bddc5a6caf90da822731cdd48af';
+const OWNERSHIP_SESSION_KEY = 'mcs_owner_verified_v1';
+
+function sha256Hex(str) {
+    const utf8 = unescape(encodeURIComponent(str));
+    const words = [];
+    for (let i = 0; i < utf8.length; i++) {
+        words[i >> 2] |= utf8.charCodeAt(i) << ((3 - (i % 4)) * 8);
+    }
+    const bitLen = utf8.length * 8;
+    words[bitLen >> 5] |= 0x80 << (24 - (bitLen % 32));
+    words[(((bitLen + 64) >> 9) << 4) + 15] = bitLen;
+
+    const K = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    let H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    const rr = (n, x) => (x >>> n) | (x << (32 - n));
+
+    for (let i = 0; i < words.length; i += 16) {
+        const W = new Array(64);
+        for (let t = 0; t < 16; t++) W[t] = words[i + t] | 0;
+        for (let t = 16; t < 64; t++) {
+            const s0 = rr(7, W[t - 15]) ^ rr(18, W[t - 15]) ^ (W[t - 15] >>> 3);
+            const s1 = rr(17, W[t - 2]) ^ rr(19, W[t - 2]) ^ (W[t - 2] >>> 10);
+            W[t] = (W[t - 16] + s0 + W[t - 7] + s1) | 0;
+        }
+        let [a, b, c, d, e, f, g, h] = H;
+        for (let t = 0; t < 64; t++) {
+            const S1 = rr(6, e) ^ rr(11, e) ^ rr(25, e);
+            const ch = (e & f) ^ ((~e) & g);
+            const temp1 = (h + S1 + ch + K[t] + W[t]) | 0;
+            const S0 = rr(2, a) ^ rr(13, a) ^ rr(22, a);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) | 0;
+            h = g; g = f; f = e; e = (d + temp1) | 0;
+            d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+        }
+        H = [
+            (H[0] + a) | 0, (H[1] + b) | 0, (H[2] + c) | 0, (H[3] + d) | 0,
+            (H[4] + e) | 0, (H[5] + f) | 0, (H[6] + g) | 0, (H[7] + h) | 0
+        ];
+    }
+    return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+}
+
+function updateOwnershipBadge(verified) {
+    const label = document.getElementById('footer-sig-label');
+    const icon = document.getElementById('footer-sig-icon');
+    const btn = document.getElementById('btn-verify-ownership');
+    if (label) label.textContent = verified ? 'JL · Verified' : 'JL © 2026';
+    if (icon) {
+        icon.classList.toggle('text-emerald-500', verified);
+        icon.classList.toggle('dark:text-emerald-400', verified);
+    }
+    if (btn) {
+        btn.classList.toggle('text-emerald-600', verified);
+        btn.classList.toggle('dark:text-emerald-400', verified);
+    }
+}
+
+function renderOwnershipStatus(status, maskedKey = '') {
+    const box = document.getElementById('ownership-verify-result');
+    const resetBtn = document.getElementById('btn-reset-ownership');
+    if (!box) return;
+    if (status === 'verified') {
+        box.className = 'p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 text-xs space-y-1';
+        box.innerHTML = `
+            <div class="flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-300">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <span>Ownership Verified</span>
+            </div>
+            <div class="text-slate-700 dark:text-slate-200 font-medium">Owner: <span class="font-bold">Jeffry Lacanglacang</span></div>
+            <div class="text-[11px] font-mono text-slate-600 dark:text-slate-300">Key: ${maskedKey || 'JL-CSE-2026-••••-7B2D'}</div>
+            <div class="text-[10px] font-mono text-emerald-700 dark:text-emerald-400">SHA-256 Digest Match Confirmed</div>
+        `;
+        box.classList.remove('hidden');
+        if (resetBtn) resetBtn.classList.remove('hidden');
+    } else if (status === 'invalid') {
+        box.className = 'p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-700 text-xs font-semibold text-red-700 dark:text-red-300';
+        box.textContent = 'Invalid ownership key — signature digest mismatch.';
+        box.classList.remove('hidden');
+    } else {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        if (resetBtn) resetBtn.classList.add('hidden');
+    }
+}
+
+function openOwnershipModal() {
+    const modal = document.getElementById('ownership-verify-modal');
+    const input = document.getElementById('ownership-key-input');
+    if (!modal || !input) return;
+    let isVerified = false;
+    try { isVerified = sessionStorage.getItem(OWNERSHIP_SESSION_KEY) === '1'; } catch (e) {}
+    if (isVerified) {
+        renderOwnershipStatus('verified');
+    } else {
+        renderOwnershipStatus('none');
+    }
+    input.value = '';
+    modal.classList.remove('hidden');
+    setTimeout(() => { input.focus(); }, 20);
+}
+
+function closeOwnershipModal() {
+    const modal = document.getElementById('ownership-verify-modal');
+    if (modal) modal.classList.add('hidden');
+}
+
+function verifyOwnershipKey() {
+    const input = document.getElementById('ownership-key-input');
+    if (!input) return;
+    const candidate = input.value.trim().toUpperCase();
+    if (!candidate) {
+        renderOwnershipStatus('invalid');
+        return;
+    }
+    const digest = sha256Hex(candidate);
+    if (digest === OWNER_SIGNATURE_DIGEST) {
+        const parts = candidate.split('-');
+        const masked = parts.length >= 5
+            ? `${parts[0]}-${parts[1]}-${parts[2]}-••••-••••-${parts[parts.length - 1]}`
+            : 'JL-CSE-2026-••••-7B2D';
+        try { sessionStorage.setItem(OWNERSHIP_SESSION_KEY, '1'); } catch (e) {}
+        updateOwnershipBadge(true);
+        renderOwnershipStatus('verified', masked);
+        showToast('Ownership verified: Jeffry Lacanglacang');
+    } else {
+        renderOwnershipStatus('invalid');
+    }
+}
+
+function initOwnershipVerification() {
+    let isVerified = false;
+    try { isVerified = sessionStorage.getItem(OWNERSHIP_SESSION_KEY) === '1'; } catch (e) {}
+    updateOwnershipBadge(isVerified);
+
+    const btnFooter = document.getElementById('btn-verify-ownership');
+    const btnLaunch = document.getElementById('btn-launch-verify');
+    const modal = document.getElementById('ownership-verify-modal');
+    const btnClose = document.getElementById('btn-close-ownership-modal');
+    const btnCancel = document.getElementById('btn-cancel-ownership');
+    const btnSubmit = document.getElementById('btn-verify-key-submit');
+    const btnReset = document.getElementById('btn-reset-ownership');
+
+    if (btnFooter) btnFooter.addEventListener('click', openOwnershipModal);
+    if (btnLaunch) btnLaunch.addEventListener('click', openOwnershipModal);
+    if (btnClose) btnClose.addEventListener('click', closeOwnershipModal);
+    if (btnCancel) btnCancel.addEventListener('click', closeOwnershipModal);
+    if (btnSubmit) btnSubmit.addEventListener('click', verifyOwnershipKey);
+    if (btnReset) {
+        btnReset.addEventListener('click', () => {
+            try { sessionStorage.removeItem(OWNERSHIP_SESSION_KEY); } catch (e) {}
+            updateOwnershipBadge(false);
+            renderOwnershipStatus('none');
+            const input = document.getElementById('ownership-key-input');
+            if (input) { input.value = ''; input.focus(); }
+        });
+    }
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeOwnershipModal();
+        });
+    }
+}
 </script>
     <!-- TEXT ANNOTATION EDITOR MODAL -->
     <div id="text-annotation-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-start sm:items-center justify-center pt-16 sm:pt-0 p-4">
@@ -6745,5 +6952,31 @@ window.addEventListener('load', () => {
         </div>
     </div>
 
+    <!-- DISCREET OWNERSHIP VERIFICATION MODAL -->
+    <div id="ownership-verify-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/60 backdrop-blur-xs flex items-start sm:items-center justify-center pt-16 sm:pt-0 p-4">
+        <div class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    <h3 class="text-sm font-bold text-slate-900 dark:text-white">App Signature &amp; Ownership</h3>
+                </div>
+                <button id="btn-close-ownership-modal" type="button" class="touch-target flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold">✕</button>
+            </div>
+            <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3 py-2 space-y-0.5">
+                <div>Author: <span class="text-slate-800 dark:text-slate-200 font-semibold">Jeffry Lacanglacang</span></div>
+                <div>Digest: <span class="text-slate-700 dark:text-slate-300">sha256:7539ecb8…1cdd48af</span></div>
+            </div>
+            <input id="ownership-key-input" type="text" placeholder="Enter ownership key..." autocomplete="off" spellcheck="false" class="touch-target w-full px-3 py-2.5 text-xs font-mono font-semibold uppercase tracking-wider bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <div id="ownership-verify-result" class="hidden"></div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+                <button id="btn-reset-ownership" type="button" class="hidden touch-target px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold transition">Clear</button>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button id="btn-cancel-ownership" type="button" class="touch-target px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition">Close</button>
+                    <button id="btn-verify-key-submit" type="button" class="touch-target px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition">Verify</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </body>
-</html>
+    </html>
