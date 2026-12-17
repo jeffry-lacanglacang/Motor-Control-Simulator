@@ -5463,6 +5463,8 @@ function setupCanvasInteractions() {
     let middleLongPressTimer = null;
     let pendingLeftPan = null;
     let pendingMiddleMarquee = null;
+    let pressStartTime = 0;
+    let contextMenuOpenedForPress = false;
 
     function clearLongPressTimers() {
         if (leftLongPressTimer) {
@@ -5519,11 +5521,14 @@ function setupCanvasInteractions() {
                 render();
             }
         }
+        contextMenuOpenedForPress = true;
         openCanvasContextMenu(e.clientX, e.clientY);
     });
 
     canvas.addEventListener('pointerdown', (e) => {
         closeCanvasContextMenu();
+        pressStartTime = Date.now();
+        contextMenuOpenedForPress = false;
         state.lastPointerType = e.pointerType || 'mouse';
         if (e.button === 2) {
             if (state.drawingWire) {
@@ -6157,7 +6162,18 @@ function setupCanvasInteractions() {
             state.draggingComp = null;
             render();
 
-            if (!wasMoved && !state.isSimulating && (e.pointerType === 'touch' || isTouchDevice())) {
+            const isLongPress = (Date.now() - pressStartTime) >= 350;
+            const ctxMenuEl = document.getElementById('canvas-context-menu');
+            const isCtxMenuOpen = !!(ctxMenuEl && !ctxMenuEl.classList.contains('hidden'));
+            if (
+                e.type === 'pointerup' &&
+                !wasMoved &&
+                !isLongPress &&
+                !contextMenuOpenedForPress &&
+                !isCtxMenuOpen &&
+                !state.isSimulating &&
+                (e.pointerType === 'touch' || isTouchDevice())
+            ) {
                 const def = releasedComp ? CATALOG[releasedComp.type] : null;
                 if (def && def.isLabel) {
                     openAnnotationEditor(releasedComp);
@@ -6182,6 +6198,7 @@ function setupCanvasInteractions() {
             state.hoveredWirePoint = null;
             render();
         }
+        contextMenuOpenedForPress = false;
         state.panning = null;
     }
 
