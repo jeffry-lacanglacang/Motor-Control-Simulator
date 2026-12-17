@@ -5672,7 +5672,8 @@ function setupCanvasInteractions() {
         }
         const hitWireTap = !hitTerm ? wireTapCandidate : null;
 
-        if (state.tool === 'wire' || state.drawingWire || hitTerm) {
+        const canStartWire = !!(hitTerm || (state.tool === 'wire' && hitWireTap));
+        if (state.drawingWire || canStartWire) {
             const startPt = hitTerm
                 ? { x: hitTerm.x, y: hitTerm.y }
                 : hitWireTap
@@ -5739,6 +5740,14 @@ function setupCanvasInteractions() {
                 }
                 updateFloatingActions();
             }
+            render();
+            return;
+        }
+
+        // In Wire tool mode, clicking empty canvas or a component body pans instead of starting a floating wire
+        if (state.tool === 'wire') {
+            state.panning = { startX: e.clientX - state.view.x, startY: e.clientY - state.view.y };
+            canvas.style.cursor = 'grabbing';
             render();
             return;
         }
