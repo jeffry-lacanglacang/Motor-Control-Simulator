@@ -44,6 +44,13 @@
             -webkit-user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
+        :root {
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-left: env(safe-area-inset-left, 0px);
+            --safe-right: env(safe-area-inset-right, 0px);
+            --header-bottom: calc(var(--safe-top) + 44px);
+        }
         html, body {
             margin: 0;
             padding: 0;
@@ -55,6 +62,11 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: #0b0f19;
             color: #f1f5f9;
+        }
+        body {
+            padding-top: var(--safe-top);
+            padding-left: var(--safe-left);
+            padding-right: var(--safe-right);
         }
         .hidden { display: none !important; }
         .flex { display: flex; }
@@ -91,15 +103,39 @@
                 font-size: 16px !important;
             }
         }
-        header {
-            padding-top: env(safe-area-inset-top, 0px);
-            padding-left: env(safe-area-inset-left, 0px);
-            padding-right: env(safe-area-inset-right, 0px);
-        }
         footer {
-            padding-bottom: env(safe-area-inset-bottom, 0px);
-            padding-left: max(8px, env(safe-area-inset-left, 8px));
-            padding-right: max(8px, env(safe-area-inset-right, 8px));
+            padding-bottom: var(--safe-bottom);
+            padding-left: 8px;
+            padding-right: 8px;
+        }
+        @media (max-width: 767px) {
+            #menu-file {
+                top: var(--header-bottom) !important;
+                max-height: calc(100dvh - var(--header-bottom) - var(--safe-bottom) - 12px) !important;
+            }
+        }
+        #properties-panel {
+            top: calc(var(--header-bottom) + 6px);
+            max-height: calc(100dvh - var(--header-bottom) - var(--safe-bottom) - 16px);
+        }
+        #launch-screen {
+            padding-top: max(1.5rem, var(--safe-top));
+            padding-bottom: max(1.5rem, var(--safe-bottom));
+            padding-left: max(1.5rem, var(--safe-left));
+            padding-right: max(1.5rem, var(--safe-right));
+        }
+        #text-annotation-modal,
+        #ownership-verify-modal {
+            padding-top: max(3.5rem, calc(var(--safe-top) + 1.5rem));
+            padding-bottom: max(1rem, var(--safe-bottom));
+            padding-left: max(1rem, var(--safe-left));
+            padding-right: max(1rem, var(--safe-right));
+        }
+        @media (min-width: 640px) {
+            #text-annotation-modal,
+            #ownership-verify-modal {
+                padding-top: max(1rem, var(--safe-top));
+            }
         }
         .touch-target {
             min-height: 44px;
@@ -110,13 +146,9 @@
             min-width: 0;
         }
         @media (min-width: 768px) {
-            header {
-                padding-left: max(12px, env(safe-area-inset-left, 12px));
-                padding-right: max(12px, env(safe-area-inset-right, 12px));
-            }
             footer {
-                padding-left: max(12px, env(safe-area-inset-left, 12px));
-                padding-right: max(12px, env(safe-area-inset-right, 12px));
+                padding-left: 12px;
+                padding-right: 12px;
             }
             .touch-target {
                 min-height: 36px;
@@ -397,6 +429,16 @@
                 <span class="truncate">SIMULATION LIVE — Operate switches or hover wires to probe</span>
             </div>
 
+            <div id="wire-drawing-actions" class="hidden absolute bottom-14 left-1/2 -translate-x-1/2 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-2 border-blue-500/70 dark:border-blue-400/70 rounded-2xl shadow-2xl px-2.5 py-1.5 flex items-center gap-1.5">
+                <span class="px-2 text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400 whitespace-nowrap">Wiring…</span>
+                <button id="btn-wire-finish" type="button" class="touch-target px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold tracking-wide flex items-center gap-1 shadow-xs transition active:scale-95" title="Finish current wire">
+                    <span>Done</span>
+                </button>
+                <button id="btn-wire-cancel" type="button" class="touch-target px-3 rounded-xl bg-red-50 dark:bg-red-950/70 hover:bg-red-100 dark:hover:bg-red-900/80 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800 text-xs font-bold tracking-wide flex items-center gap-1 shadow-xs transition active:scale-95" title="Cancel current wire">
+                    <span>Cancel</span>
+                </button>
+            </div>
+
             <div id="floating-quick-actions" class="hidden absolute bottom-14 left-1/2 -translate-x-1/2 z-20 bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-600 rounded-2xl shadow-2xl px-2.5 py-1.5 flex items-center gap-1.5">
                 <button id="mob-rotate" type="button" class="touch-target px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-600 text-xs font-bold tracking-wide flex items-center gap-1.5 shadow-xs transition active:scale-95" title="Rotate 90° (R)">
                     <svg class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
@@ -595,7 +637,7 @@
                 </div>
             </div>
 
-            <div id="prop-footer-actions" class="hidden p-3.5 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/90 space-y-2 pb-[max(14px,env(safe-area-inset-bottom,14px))]">
+            <div id="prop-footer-actions" class="hidden p-3.5 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/90 space-y-2 pb-[max(14px,var(--safe-bottom))]">
                 <div class="flex gap-2">
                     <button type="button" id="prop-btn-apply" class="touch-target flex-[2] py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-md transition active:scale-95 flex items-center justify-center gap-1.5">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
@@ -1126,6 +1168,7 @@ const state = {
     hoveredWirePoint: null,
     hoveredWire: null,
     lastPointerType: null,
+    lastWireActionTime: 0,
     inspectorDraft: null,
     inspectorDirty: false,
     needsSimRender: true,
@@ -1891,16 +1934,20 @@ function getComponentTerminalsWorld(comp) {
 }
 
 function findTerminalAt(wx, wy, tolerance = getHitTolerance(13, 20)) {
+    let bestTerm = null;
+    let bestDist = tolerance;
     for (let i = state.components.length - 1; i >= 0; i--) {
         const comp = state.components[i];
         const terms = getComponentTerminalsWorld(comp);
         for (const t of terms) {
-            if (Math.hypot(t.x - wx, t.y - wy) <= tolerance) {
-                return t;
+            const d = Math.hypot(t.x - wx, t.y - wy);
+            if (d <= bestDist) {
+                bestDist = d;
+                bestTerm = t;
             }
         }
     }
-    return null;
+    return bestTerm;
 }
 
 function projectPointToSegment(px, py, x1, y1, x2, y2) {
@@ -1971,14 +2018,14 @@ function getLabelBubbleSize(comp) {
     return { width: estWidth, height: def.height };
 }
 
-function findComponentAt(wx, wy) {
+function findComponentAt(wx, wy, extraPad = null) {
     for (let i = state.components.length - 1; i >= 0; i--) {
         const comp = state.components[i];
         const def = CATALOG[comp.type];
         if (!def) continue;
         const size = def.isLabel ? getLabelBubbleSize(comp) : def;
         const rot = ((comp.rotation || 0) % 180 + 180) % 180;
-        const pad = isTouchDevice() ? 14 : 8;
+        const pad = extraPad !== null ? extraPad : (isTouchDevice() ? 4 : 4);
         const hw = (rot === 0 ? size.width : size.height) / 2 + pad;
         const hh = (rot === 0 ? size.height : size.width) / 2 + pad;
         if (Math.abs(wx - comp.x) <= hw && Math.abs(wy - comp.y) <= hh) {
@@ -1986,6 +2033,16 @@ function findComponentAt(wx, wy) {
         }
     }
     return null;
+}
+
+function isPointInsideComponentBody(comp, wx, wy) {
+    const def = CATALOG[comp.type];
+    if (!def) return false;
+    const size = def.isLabel ? getLabelBubbleSize(comp) : def;
+    const rot = ((comp.rotation || 0) % 180 + 180) % 180;
+    const hw = Math.max(12, (rot === 0 ? size.width : size.height) / 2 - 4);
+    const hh = Math.max(12, (rot === 0 ? size.height : size.width) / 2 - 12);
+    return Math.abs(wx - comp.x) <= hw && Math.abs(wy - comp.y) <= hh;
 }
 
 function distToSegment(px, py, x1, y1, x2, y2) {
@@ -1997,21 +2054,34 @@ function distToSegment(px, py, x1, y1, x2, y2) {
 }
 
 function findWireHitDetails(wx, wy, tolerance = getHitTolerance(10, 17)) {
+    let bestVertexHit = null;
+    let bestVertexDist = tolerance;
+    let bestSegHit = null;
+    let bestSegDist = tolerance;
+
     for (let i = state.wires.length - 1; i >= 0; i--) {
         const w = state.wires[i];
         const pts = w.points || [];
         for (let j = 0; j < pts.length; j++) {
-            if (Math.hypot(wx - pts[j].x, wy - pts[j].y) <= tolerance) {
-                return { wire: w, hitType: 'vertex', vertexIndex: j, segIndex: -1 };
+            const d = Math.hypot(wx - pts[j].x, wy - pts[j].y);
+            if (d <= bestVertexDist) {
+                bestVertexDist = d;
+                bestVertexHit = { wire: w, hitType: 'vertex', vertexIndex: j, segIndex: -1, dist: d };
             }
         }
         for (let j = 0; j < pts.length - 1; j++) {
-            if (distToSegment(wx, wy, pts[j].x, pts[j].y, pts[j + 1].x, pts[j + 1].y) <= tolerance) {
-                return { wire: w, hitType: 'segment', vertexIndex: -1, segIndex: j };
+            const d = distToSegment(wx, wy, pts[j].x, pts[j].y, pts[j + 1].x, pts[j + 1].y);
+            if (d <= bestSegDist) {
+                bestSegDist = d;
+                bestSegHit = { wire: w, hitType: 'segment', vertexIndex: -1, segIndex: j, dist: d };
             }
         }
     }
-    return null;
+
+    if (bestVertexHit && (!bestSegHit || bestVertexHit.dist <= bestSegHit.dist + 2)) {
+        return bestVertexHit;
+    }
+    return bestSegHit;
 }
 
 function simplifyWirePoints(pts) {
@@ -4708,14 +4778,67 @@ function isDesktopMode() {
     return state.lastPointerType === 'mouse';
 }
 
+function updateWireDrawingActions() {
+    const wireBar = document.getElementById('wire-drawing-actions');
+    if (!wireBar) return;
+    const finishBtn = document.getElementById('btn-wire-finish');
+    const showWireBar = !state.isSimulating && !!state.drawingWire;
+    if (showWireBar) {
+        wireBar.classList.remove('hidden');
+        if (finishBtn) {
+            const canFinish = state.drawingWire.points && state.drawingWire.points.length >= 2;
+            finishBtn.disabled = !canFinish;
+            finishBtn.classList.toggle('opacity-40', !canFinish);
+        }
+    } else {
+        wireBar.classList.add('hidden');
+    }
+}
+
+function finishActiveWire() {
+    if (!state.drawingWire) return;
+    const cleanPts = simplifyWirePoints(state.drawingWire.points);
+    if (cleanPts.length >= 2) {
+        const newWire = {
+            id: genId('wire'),
+            potential: state.activeWirePotential,
+            points: cleanPts,
+            tag: '',
+            comment: ''
+        };
+        state.wires.push(newWire);
+        state.selectedIds.clear();
+        state.selectedIds.add(newWire.id);
+        pushHistory();
+        refreshInspectorIfOpen();
+    }
+    state.drawingWire = null;
+    state.hoveredTerminal = null;
+    state.hoveredWirePoint = null;
+    state.lastWireActionTime = Date.now();
+    updateFloatingActions();
+    render();
+}
+
+function cancelActiveWire() {
+    if (!state.drawingWire) return;
+    state.drawingWire = null;
+    state.hoveredTerminal = null;
+    state.hoveredWirePoint = null;
+    state.lastWireActionTime = Date.now();
+    updateFloatingActions();
+    render();
+}
+
 function updateFloatingActions() {
+    updateWireDrawingActions();
     const bar = document.getElementById('floating-quick-actions');
     if (!bar) return;
     const panel = document.getElementById('properties-panel');
     const isInspectorOpen = panel && !panel.classList.contains('hidden');
     const sidebar = document.getElementById('left-sidebar');
     const isComponentsOpen = sidebar && !sidebar.classList.contains('hidden');
-    if (!state.isSimulating && !isInspectorOpen && !isComponentsOpen && state.selectedIds.size > 0 && !isDesktopMode()) {
+    if (!state.isSimulating && !isInspectorOpen && !isComponentsOpen && !state.drawingWire && state.tool !== 'wire' && state.selectedIds.size > 0 && !isDesktopMode()) {
         bar.classList.remove('hidden');
     } else {
         bar.classList.add('hidden');
@@ -5148,6 +5271,8 @@ let activeMomentaryComp = null;
 function setTool(toolName) {
     state.tool = toolName;
     state.drawingWire = null;
+    state.hoveredTerminal = null;
+    state.hoveredWirePoint = null;
     const btnSel = document.getElementById('tool-select');
     const btnWire = document.getElementById('tool-wire');
     if (toolName === 'select') {
@@ -5157,6 +5282,7 @@ function setTool(toolName) {
         btnWire.className = 'hdr-btn flex-1 sm:flex-none px-0 sm:px-2 rounded-none sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 bg-white dark:bg-slate-700 shadow-sm text-blue-600 dark:text-blue-400';
         btnSel.className = 'hdr-btn flex-1 sm:flex-none px-0 sm:px-2 rounded-none sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white';
     }
+    updateFloatingActions();
     render();
 }
 
@@ -5358,8 +5484,7 @@ function setupCanvasInteractions() {
     canvas.addEventListener('contextmenu', (e) => {
         e.preventDefault();
         if (state.drawingWire) {
-            state.drawingWire = null;
-            render();
+            cancelActiveWire();
             return;
         }
         if (state.isSimulating) {
@@ -5413,7 +5538,13 @@ function setupCanvasInteractions() {
         if (state.activePointers.size === 2) {
             state.draggingComp = null;
             state.draggingWire = null;
-            state.drawingWire = null;
+            if (state.drawingWire) {
+                state.drawingWire = null;
+                state.lastWireActionTime = Date.now();
+                updateFloatingActions();
+            }
+            state.hoveredTerminal = null;
+            state.hoveredWirePoint = null;
             state.marqueeSelection = null;
             state.panning = null;
             const pts = Array.from(state.activePointers.values());
@@ -5522,33 +5653,60 @@ function setupCanvasInteractions() {
         }
 
         const isTouchEvt = e.pointerType === 'touch';
-        const hitTerm = findTerminalAt(world.x, world.y, getHitTolerance(14, 22, isTouchEvt));
-        const hitWireTap = !hitTerm && (state.tool === 'wire' || state.drawingWire)
-            ? findWireTapTargetAt(world.x, world.y, getHitTolerance(12, 19, isTouchEvt))
+        let hitTerm = findTerminalAt(world.x, world.y, getHitTolerance(13, 18, isTouchEvt));
+        const wireTapCandidate = (state.tool === 'wire' || state.drawingWire)
+            ? findWireTapTargetAt(world.x, world.y, getHitTolerance(12, 20, isTouchEvt))
             : null;
+        // If tapping directly on a short wire segment between two terminals, prefer the wire tap over the terminal
+        if (hitTerm && wireTapCandidate) {
+            const termDist = Math.hypot(hitTerm.x - world.x, hitTerm.y - world.y);
+            const wireDist = Math.hypot(wireTapCandidate.x - world.x, wireTapCandidate.y - world.y);
+            if (wireDist + 4 < termDist) {
+                hitTerm = null;
+            }
+        }
+        const hitWireTap = !hitTerm ? wireTapCandidate : null;
 
-        if (state.tool === 'wire' || hitTerm) {
+        if (state.tool === 'wire' || state.drawingWire || hitTerm) {
             const startPt = hitTerm
                 ? { x: hitTerm.x, y: hitTerm.y }
                 : hitWireTap
                     ? { x: hitWireTap.x, y: hitWireTap.y }
                     : { x: snapVal(world.x), y: snapVal(world.y) };
 
+            state.lastWireActionTime = Date.now();
+            state.mouseWorld = { x: startPt.x, y: startPt.y };
+
             if (!state.drawingWire) {
-                state.drawingWire = { points: [startPt] };
+                state.drawingWire = { points: [startPt], startedAt: Date.now() };
+                if (isTouchEvt) {
+                    state.hoveredTerminal = null;
+                    state.hoveredWirePoint = null;
+                }
+                updateFloatingActions();
             } else {
                 const pts = state.drawingWire.points;
                 const last = pts[pts.length - 1];
-                if (last.x !== startPt.x && last.y !== startPt.y) {
-                    pts.push({ x: startPt.x, y: last.y });
-                }
-                const prev = pts[pts.length - 1];
-                if (prev.x !== startPt.x || prev.y !== startPt.y) {
-                    pts.push(startPt);
+                const isSameAsLast = (last.x === startPt.x && last.y === startPt.y);
+
+                // Ignore accidental double-tap / jitter on the starting terminal on touch devices
+                if (pts.length === 1 && isSameAsLast && (Date.now() - (state.drawingWire.startedAt || 0) < 400)) {
+                    render();
+                    return;
                 }
 
-                if (hitTerm || hitWireTap || (last.x === startPt.x && last.y === startPt.y)) {
-                    const cleanPts = simplifyWirePoints(pts);
+                if (!isSameAsLast) {
+                    if (last.x !== startPt.x && last.y !== startPt.y) {
+                        pts.push({ x: startPt.x, y: last.y });
+                    }
+                    const prev = pts[pts.length - 1];
+                    if (prev.x !== startPt.x || prev.y !== startPt.y) {
+                        pts.push(startPt);
+                    }
+                }
+
+                const cleanPts = simplifyWirePoints(pts);
+                if (hitTerm || hitWireTap || (isSameAsLast && cleanPts.length >= 2)) {
                     if (cleanPts.length >= 2) {
                         const newWire = {
                             id: genId('wire'),
@@ -5561,19 +5719,28 @@ function setupCanvasInteractions() {
                         state.selectedIds.clear();
                         state.selectedIds.add(newWire.id);
                         pushHistory();
-                        updateFloatingActions();
                         refreshInspectorIfOpen();
                     }
                     state.drawingWire = null;
+                    state.hoveredTerminal = null;
+                    state.hoveredWirePoint = null;
+                } else if (pts.length === 1 && isSameAsLast) {
+                    state.drawingWire = null;
+                    state.hoveredTerminal = null;
+                    state.hoveredWirePoint = null;
+                } else if (isTouchEvt) {
+                    state.hoveredTerminal = null;
                     state.hoveredWirePoint = null;
                 }
+                updateFloatingActions();
             }
             render();
             return;
         }
 
+        const preWireHit = findWireHitDetails(world.x, world.y, getHitTolerance(10, 18, isTouchEvt));
         const hitComp = findComponentAt(world.x, world.y);
-        if (hitComp) {
+        if (hitComp && (!preWireHit || isPointInsideComponentBody(hitComp, world.x, world.y))) {
             if (e.shiftKey) {
                 if (state.selectedIds.has(hitComp.id)) {
                     state.selectedIds.delete(hitComp.id);
@@ -5739,10 +5906,20 @@ function setupCanvasInteractions() {
         state.mouseWorld = world;
         document.getElementById('status-coords').textContent = `X: ${Math.round(world.x)}, Y: ${Math.round(world.y)}`;
 
-        state.hoveredTerminal = findTerminalAt(world.x, world.y, getHitTolerance(13, 20));
-        state.hoveredWirePoint = (!state.hoveredTerminal && (state.tool === 'wire' || state.drawingWire) && !state.isSimulating)
-            ? findWireTapTargetAt(world.x, world.y, getHitTolerance(11, 18))
+        const isTouchMove = e.pointerType === 'touch';
+        let nextHoverTerm = findTerminalAt(world.x, world.y, getHitTolerance(13, 18, isTouchMove));
+        const nextHoverWire = ((state.tool === 'wire' || state.drawingWire) && !state.isSimulating)
+            ? findWireTapTargetAt(world.x, world.y, getHitTolerance(12, 20, isTouchMove))
             : null;
+        if (nextHoverTerm && nextHoverWire) {
+            const termDist = Math.hypot(nextHoverTerm.x - world.x, nextHoverTerm.y - world.y);
+            const wireDist = Math.hypot(nextHoverWire.x - world.x, nextHoverWire.y - world.y);
+            if (wireDist + 4 < termDist) {
+                nextHoverTerm = null;
+            }
+        }
+        state.hoveredTerminal = nextHoverTerm;
+        state.hoveredWirePoint = !nextHoverTerm ? nextHoverWire : null;
 
         if (state.isSimulating) {
             const wHit = !state.hoveredTerminal ? findWireHitDetails(world.x, world.y, getHitTolerance(10, 17)) : null;
@@ -6000,6 +6177,11 @@ function setupCanvasInteractions() {
             render();
         }
 
+        if ((e.pointerType === 'touch' || isTouchDevice()) && !state.isSimulating) {
+            state.hoveredTerminal = null;
+            state.hoveredWirePoint = null;
+            render();
+        }
         state.panning = null;
     }
 
@@ -6008,29 +6190,22 @@ function setupCanvasInteractions() {
 
     canvas.addEventListener('dblclick', (e) => {
         if (e.button !== 0) return;
-        if (state.drawingWire && state.drawingWire.points.length >= 2) {
-            const cleanPts = simplifyWirePoints(state.drawingWire.points);
-            if (cleanPts.length >= 2) {
-                const newWire = {
-                    id: genId('wire'),
-                    potential: state.activeWirePotential,
-                    points: cleanPts,
-                    tag: '',
-                    comment: ''
-                };
-                state.wires.push(newWire);
-                state.selectedIds.clear();
-                state.selectedIds.add(newWire.id);
-                pushHistory();
-                updateFloatingActions();
-                refreshInspectorIfOpen();
+        // Ignore synthetic dblclick fired by rapid taps while wiring on touch/Android
+        const recentWireAction = (Date.now() - (state.lastWireActionTime || 0)) < 700;
+        if (state.drawingWire) {
+            // Only let mouse double-click finish an open wire; on touch, rapid corner taps should not terminate wiring
+            if (state.lastPointerType !== 'touch' && state.drawingWire.points.length >= 2) {
+                finishActiveWire();
             }
-            state.drawingWire = null;
-            render();
+            return;
+        }
+        if (state.tool === 'wire' || recentWireAction) {
             return;
         }
         if (!state.isSimulating) {
             const world = screenToWorld(e.clientX, e.clientY);
+            const hitTerm = findTerminalAt(world.x, world.y, getHitTolerance(14, 22, state.lastPointerType === 'touch'));
+            if (hitTerm) return;
             const hitComp = findComponentAt(world.x, world.y);
             if (hitComp) {
                 const def = CATALOG[hitComp.type];
@@ -6226,7 +6401,55 @@ function toggleInspectorPanel() {
     }
 }
 
+function syncSafeAreaInsets() {
+    const root = document.documentElement;
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);';
+    document.body.appendChild(probe);
+    const cs = getComputedStyle(probe);
+    const envTop = parseFloat(cs.paddingTop) || 0;
+    const envBottom = parseFloat(cs.paddingBottom) || 0;
+    probe.remove();
+
+    const ua = navigator.userAgent || '';
+    const isAndroid = /Android/i.test(ua);
+    const isWebView = /;\s*wv\)/i.test(ua)
+        || /\bVersion\/\d+\.\d+\b/i.test(ua)
+        || location.protocol === 'file:'
+        || (typeof document.referrer === 'string' && document.referrer.startsWith('android-app://'));
+    const maxScreenDim = Math.max(window.screen.availHeight || 0, window.screen.height || 0);
+    const isPortrait = window.innerHeight >= window.innerWidth;
+    const isEdgeToEdge = (isPortrait && maxScreenDim > 0 && window.innerHeight >= maxScreenDim - 24)
+        || (!isPortrait && Math.min(window.screen.availHeight || 0, window.screen.height || 0) > 0 && window.innerHeight >= Math.min(window.screen.availHeight || 0, window.screen.height || 0) - 24)
+        || /Android\s+(1[5-9]|[2-9]\d)/i.test(ua);
+
+    if (envTop > 0) {
+        root.style.setProperty('--safe-top', `${Math.round(envTop)}px`);
+    } else if (isAndroid && isWebView && isEdgeToEdge) {
+        root.style.setProperty('--safe-top', isPortrait ? '36px' : '24px');
+    } else {
+        root.style.setProperty('--safe-top', '0px');
+    }
+
+    if (envBottom > 0) {
+        root.style.setProperty('--safe-bottom', `${Math.round(envBottom)}px`);
+    } else if (isAndroid && isWebView && isEdgeToEdge && isPortrait) {
+        root.style.setProperty('--safe-bottom', '18px');
+    } else {
+        root.style.setProperty('--safe-bottom', '0px');
+    }
+
+    const headerEl = document.querySelector('header');
+    if (headerEl) {
+        const rect = headerEl.getBoundingClientRect();
+        if (rect.bottom > 0) {
+            root.style.setProperty('--header-bottom', `${Math.ceil(rect.bottom)}px`);
+        }
+    }
+}
+
 function resizeCanvas() {
+    syncSafeAreaInsets();
     const wrapper = document.getElementById('canvas-wrapper');
     const canvas = document.getElementById('cad-canvas');
     if (!wrapper || !canvas) return;
@@ -6247,6 +6470,7 @@ window.addEventListener('load', () => {
 
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
     if (window.visualViewport) {
         window.visualViewport.addEventListener('resize', resizeCanvas);
     }
@@ -6348,6 +6572,15 @@ window.addEventListener('load', () => {
     document.getElementById('btn-rotate').addEventListener('click', rotateSelected);
     document.getElementById('btn-duplicate').addEventListener('click', duplicateSelected);
     document.getElementById('btn-delete').addEventListener('click', deleteSelected);
+
+    document.getElementById('btn-wire-finish').addEventListener('click', (e) => {
+        e.stopPropagation();
+        finishActiveWire();
+    });
+    document.getElementById('btn-wire-cancel').addEventListener('click', (e) => {
+        e.stopPropagation();
+        cancelActiveWire();
+    });
 
     document.getElementById('mob-rotate').addEventListener('click', rotateSelected);
     document.getElementById('mob-duplicate').addEventListener('click', duplicateSelected);
@@ -6968,4 +7201,4 @@ window.addEventListener('load', () => {
     </div>
 
 </body>
-    </html>
+            </html>
