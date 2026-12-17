@@ -4778,6 +4778,11 @@ function isDesktopMode() {
     return state.lastPointerType === 'mouse';
 }
 
+function isValidWireAnchor(pt) {
+    if (!pt) return false;
+    return !!(findTerminalAt(pt.x, pt.y, 4) || findWireTapTargetAt(pt.x, pt.y, 4));
+}
+
 function updateWireDrawingActions() {
     const wireBar = document.getElementById('wire-drawing-actions');
     if (!wireBar) return;
@@ -4786,7 +4791,8 @@ function updateWireDrawingActions() {
     if (showWireBar) {
         wireBar.classList.remove('hidden');
         if (finishBtn) {
-            const canFinish = state.drawingWire.points && state.drawingWire.points.length >= 2;
+            const pts = state.drawingWire.points || [];
+            const canFinish = pts.length >= 2 && isValidWireAnchor(pts[pts.length - 1]);
             finishBtn.disabled = !canFinish;
             finishBtn.classList.toggle('opacity-40', !canFinish);
         }
@@ -4798,20 +4804,24 @@ function updateWireDrawingActions() {
 function finishActiveWire() {
     if (!state.drawingWire) return;
     const cleanPts = simplifyWirePoints(state.drawingWire.points);
-    if (cleanPts.length >= 2) {
-        const newWire = {
-            id: genId('wire'),
-            potential: state.activeWirePotential,
-            points: cleanPts,
-            tag: '',
-            comment: ''
-        };
-        state.wires.push(newWire);
-        state.selectedIds.clear();
-        state.selectedIds.add(newWire.id);
-        pushHistory();
-        refreshInspectorIfOpen();
+    if (cleanPts.length < 2 || !isValidWireAnchor(cleanPts[0]) || !isValidWireAnchor(cleanPts[cleanPts.length - 1])) {
+        showToast('Connect wire end to a component terminal or existing wire', true);
+        updateFloatingActions();
+        render();
+        return;
     }
+    const newWire = {
+        id: genId('wire'),
+        potential: state.activeWirePotential,
+        points: cleanPts,
+        tag: '',
+        comment: ''
+    };
+    state.wires.push(newWire);
+    state.selectedIds.clear();
+    state.selectedIds.add(newWire.id);
+    pushHistory();
+    refreshInspectorIfOpen();
     state.drawingWire = null;
     state.hoveredTerminal = null;
     state.hoveredWirePoint = null;
@@ -5672,7 +5682,7 @@ function setupCanvasInteractions() {
         }
         const hitWireTap = !hitTerm ? wireTapCandidate : null;
 
-        const canStartWire = !!(hitTerm || (state.tool === 'wire' && hitWireTap));
+        const canStartWire = state.tool === 'wire' && !!(hitTerm || hitWireTap);
         if (state.drawingWire || canStartWire) {
             const startPt = hitTerm
                 ? { x: hitTerm.x, y: hitTerm.y }
@@ -5712,7 +5722,7 @@ function setupCanvasInteractions() {
                 }
 
                 const cleanPts = simplifyWirePoints(pts);
-                if (hitTerm || hitWireTap || (isSameAsLast && cleanPts.length >= 2)) {
+                if (hitTerm || hitWireTap) {
                     if (cleanPts.length >= 2) {
                         const newWire = {
                             id: genId('wire'),
