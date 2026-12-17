@@ -5504,10 +5504,6 @@ function setupCanvasInteractions() {
             cancelActiveWire();
             return;
         }
-        if (state.tool === 'wire') {
-            setTool('select');
-            return;
-        }
         if (state.isSimulating) {
             closeCanvasContextMenu();
             return;
@@ -5552,9 +5548,6 @@ function setupCanvasInteractions() {
         if (e.button === 2) {
             if (state.drawingWire) {
                 cancelActiveWire();
-                suppressNextContextMenu = true;
-            } else if (state.tool === 'wire') {
-                setTool('select');
                 suppressNextContextMenu = true;
             }
             return;
@@ -5760,8 +5753,13 @@ function setupCanvasInteractions() {
             return;
         }
 
-        // In Wire tool mode, clicking empty canvas or a component body pans instead of starting a floating wire
+        // In Wire tool mode, clicking empty canvas or a component body deselects and pans instead of starting a floating wire
         if (state.tool === 'wire') {
+            if (state.selectedIds.size > 0) {
+                state.selectedIds.clear();
+                updateFloatingActions();
+                refreshInspectorIfOpen();
+            }
             state.panning = { startX: e.clientX - state.view.x, startY: e.clientY - state.view.y };
             canvas.style.cursor = 'grabbing';
             render();
