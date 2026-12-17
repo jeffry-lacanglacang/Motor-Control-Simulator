@@ -5475,6 +5475,7 @@ function setupCanvasInteractions() {
     let pendingMiddleMarquee = null;
     let pressStartTime = 0;
     let contextMenuOpenedForPress = false;
+    let suppressNextContextMenu = false;
 
     function clearLongPressTimers() {
         if (leftLongPressTimer) {
@@ -5495,8 +5496,16 @@ function setupCanvasInteractions() {
 
     canvas.addEventListener('contextmenu', (e) => {
         e.preventDefault();
+        if (suppressNextContextMenu) {
+            suppressNextContextMenu = false;
+            return;
+        }
         if (state.drawingWire) {
             cancelActiveWire();
+            return;
+        }
+        if (state.tool === 'wire') {
+            setTool('select');
             return;
         }
         if (state.isSimulating) {
@@ -5542,8 +5551,11 @@ function setupCanvasInteractions() {
         state.lastPointerType = e.pointerType || 'mouse';
         if (e.button === 2) {
             if (state.drawingWire) {
-                state.drawingWire = null;
-                render();
+                cancelActiveWire();
+                suppressNextContextMenu = true;
+            } else if (state.tool === 'wire') {
+                setTool('select');
+                suppressNextContextMenu = true;
             }
             return;
         }
@@ -5577,12 +5589,6 @@ function setupCanvasInteractions() {
         }
 
         if (state.activePointers.size > 2) return;
-
-        if (e.button === 2 && state.drawingWire) {
-            state.drawingWire = null;
-            render();
-            return;
-        }
 
         const world = screenToWorld(e.clientX, e.clientY);
         state.mouseWorld = world;
