@@ -8,6 +8,18 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0b0f19">
     <meta name="author" content="Jeffry Lacanglacang">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('mcs_theme_pref');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var useDark = saved === 'dark' ? true : (saved === 'light' ? false : prefersDark);
+                document.documentElement.classList.toggle('dark', !!useDark);
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.setAttribute('content', useDark ? '#0b0f19' : '#f8fafc');
+            } catch (e) {}
+        })();
+    </script>
     <title>Motor Control Simulator by Jeffry Lacanglacang</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
@@ -202,9 +214,6 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-cad-bgDark dark:text-slate-100 flex flex-col overflow-hidden transition-colors duration-150">
 
-    <!-- HIDDEN NATIVE FILE INPUT FOR JSON IMPORT -->
-    <input type="file" id="json-file-input" accept=".json,application/json,text/plain,*/*" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;">
-
     <!-- LAUNCH SCREEN -->
     <div id="launch-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-50 dark:bg-cad-bgDark text-slate-900 dark:text-slate-100 p-6 transition-opacity duration-300">
         <div class="max-w-md w-full rounded-2xl bg-white dark:bg-cad-panelDark border border-slate-200 dark:border-cad-borderDark shadow-2xl p-8 text-center space-y-6">
@@ -244,19 +253,14 @@
         </div>
 
         <div class="flex flex-[3.4] sm:flex-none flex-nowrap items-stretch sm:items-center gap-0 sm:gap-1 shrink-0">
-            <div class="flex flex-[2] sm:flex-none bg-slate-100 dark:bg-slate-800 p-0 sm:p-0.5 rounded-none sm:rounded-xl border-0 sm:border border-slate-200 dark:border-slate-700 shrink-0">
-                <button id="tool-select" type="button" title="Select &amp; Move (V)" class="hdr-btn flex-1 sm:flex-none px-0 sm:px-2 rounded-none sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 bg-white dark:bg-slate-700 shadow-sm text-blue-600 dark:text-blue-400">
-                    <svg class="w-4 h-4 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
-                    <span class="hidden lg:inline">Select<span class="hidden xl:inline"> &amp; Move</span></span>
-                </button>
-                <button id="tool-wire" type="button" title="Draw Wire (W)" class="hdr-btn flex-1 sm:flex-none px-0 sm:px-2 rounded-none sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white">
-                    <svg class="w-4 h-4 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                    <span class="hidden lg:inline"><span class="hidden xl:inline">Draw </span>Wire</span>
-                </button>
+            <div id="tool-mode-display" role="status" aria-live="polite" title="Current mode: select (V)" class="hdr-btn flex flex-[2] sm:flex-none items-center justify-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-2 sm:px-3 rounded-none sm:rounded-xl border-0 border-l sm:border border-slate-200 dark:border-slate-700 text-[11px] sm:text-xs font-mono font-semibold text-blue-600 dark:text-blue-400 sm:min-w-[84px] shrink-0 select-none">
+                <span id="tool-mode-dot" class="w-2 h-2 rounded-full bg-blue-500 shrink-0"></span>
+                <span id="tool-mode-label">select</span>
             </div>
 
-            <div class="relative flex flex-[1.4] sm:flex-none items-stretch sm:items-center shrink-0" title="Active Wire Potential / Color">
-                <select id="wire-color-select" class="hdr-btn w-full sm:w-auto text-[11px] sm:text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border-0 border-x sm:border border-slate-200 dark:border-slate-700 rounded-none sm:rounded-xl px-1 sm:px-2 pr-0.5 sm:pr-4 text-center sm:text-left focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <div id="wire-color-wrapper" class="relative flex flex-[1.4] sm:flex-none items-center justify-center bg-slate-100 dark:bg-slate-800 border-0 border-x sm:border border-slate-200 dark:border-slate-700 rounded-none sm:rounded-xl px-2 sm:px-2.5 hdr-btn sm:min-w-[44px] shrink-0" title="Active Wire Color: C1 (Red Ctrl)">
+                <span id="wire-color-swatch" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full border-2 border-white dark:border-slate-900 ring-1 ring-slate-400/60 dark:ring-slate-500/70 shadow-sm pointer-events-none shrink-0" style="background: #dc2626;"></span>
+                <select id="wire-color-select" aria-label="Active Wire Color" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
                     <option value="L1">L1 (Brown)</option>
                     <option value="L2">L2 (Black)</option>
                     <option value="L3">L3 (Grey)</option>
@@ -319,23 +323,20 @@
                     </button>
 
                     <div class="border-t border-slate-200 dark:border-slate-800 my-1"></div>
-                    <div class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Project &amp; Export</div>
+                    <div class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Import &amp; Export</div>
                     <button id="btn-restore-autosave" type="button" class="touch-target w-full flex items-center gap-2 text-left px-3 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700">
                         <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         <span>Restore Auto-Saved Session</span>
                     </button>
                     <button id="btn-export-json" type="button" class="touch-target w-full flex items-center gap-2 text-left px-3 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700">
                         <svg class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                        <span>Export JSON (.json)</span>
+                        <span>Export Project (.json)</span>
                     </button>
                     <button id="btn-import-json" type="button" class="touch-target w-full flex items-center gap-2 text-left px-3 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700">
                         <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                        <span>Import JSON (.json)</span>
+                        <span>Import Project (.json)</span>
                     </button>
-                    <button id="btn-json-text-modal" type="button" class="touch-target w-full flex items-center gap-2 text-left px-3 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700">
-                        <svg class="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
-                        <span>Copy / Paste JSON</span>
-                    </button>
+                    <input id="input-import-json" type="file" accept=".json,application/json" class="hidden">
                     <button id="btn-export-png" type="button" class="touch-target w-full flex items-center gap-2 text-left px-3 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700">
                         <svg class="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                         <span>Export Schematic PNG (.png)</span>
@@ -407,15 +408,6 @@
                     <span id="probe-voltage" class="font-bold text-amber-300">0 V</span>
                 </div>
                 <div id="probe-potentials" class="text-[11px] text-slate-200 break-words">Potential: Open / Floating</div>
-            </div>
-
-            <!-- DRAG & DROP FILE OVERLAY -->
-            <div id="drop-file-overlay" class="hidden absolute inset-4 z-40 rounded-2xl border-2 border-dashed border-blue-500 bg-blue-600/15 dark:bg-blue-500/20 backdrop-blur-xs flex flex-col items-center justify-center pointer-events-none">
-                <div class="bg-white dark:bg-slate-900 px-6 py-4 rounded-2xl shadow-2xl border border-blue-400/50 flex flex-col items-center gap-2 text-center">
-                    <svg class="w-8 h-8 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                    <div class="text-sm font-bold text-slate-900 dark:text-white">Drop .JSON Schematic File</div>
-                    <div class="text-xs text-slate-600 dark:text-slate-300">Release to load onto the CAD canvas</div>
-                </div>
             </div>
 
             <div id="toast-banner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-40 bg-slate-900/95 dark:bg-blue-600 text-white px-4 py-2 rounded-full shadow-xl border border-white/20 flex items-center gap-2 text-xs font-bold pointer-events-none transition-opacity duration-200 max-w-[92vw]">
@@ -707,10 +699,15 @@ const INDUSTRY_SUPPLY_PRESETS = {
     ]
 };
 
+function getWireStrokeColor(ws, isDark = state.darkMode) {
+    if (!ws) return '#dc2626';
+    return (!isDark && ws.lightColor) ? ws.lightColor : ws.color;
+}
+
 const WIRE_STYLES = {
     'L1':    { name: 'L1 (Brown)',   color: '#92400e', activeColor: '#f59e0b', dash: [] },
-    'L2':    { name: 'L2 (Black)',   color: '#475569', activeColor: '#ef4444', dash: [] },
-    'L3':    { name: 'L3 (Grey)',    color: '#64748b', activeColor: '#a855f7', dash: [] },
+    'L2':    { name: 'L2 (Black)',   color: '#475569', lightColor: '#18181b', activeColor: '#ef4444', dash: [] },
+    'L3':    { name: 'L3 (Grey)',    color: '#cbd5e1', lightColor: '#94a3b8', activeColor: '#a855f7', dash: [] },
     'N':     { name: 'N (Blue)',     color: '#2563eb', activeColor: '#38bdf8', dash: [] },
     'PE':    { name: 'PE (Grn/Yel)', color: '#16a34a', activeColor: '#4ade80', dash: [6, 4] },
     'C1':    { name: 'C1 (Control)', color: '#dc2626', activeColor: '#ff3b30', dash: [] },
@@ -1606,182 +1603,77 @@ function getDefaultSchematicFilename(ext = 'json') {
     return `motor-control-schematic-${yyyy}-${mm}-${dd}.${ext}`;
 }
 
-function isAndroidWebView() {
-    const ua = navigator.userAgent || '';
-    return /Android/i.test(ua) && (
-        /;\s*wv\)/i.test(ua)
-        || /\bVersion\/\d+\.\d+\b/i.test(ua)
-        || location.protocol === 'file:'
-        || (typeof document.referrer === 'string' && document.referrer.startsWith('android-app://'))
-        || typeof window.Android !== 'undefined'
-        || typeof window.AndroidBridge !== 'undefined'
-    );
-}
-
-function getSchematicJsonString() {
-    const payload = {
-        app: 'Motor Control Simulator',
-        version: '3.0',
-        exportedAt: new Date().toISOString(),
-        ...deepCloneScene()
-    };
-    return JSON.stringify(payload, null, 2);
-}
-
-function openJsonTextModal(mode = 'export', prefill = '') {
-    const modal = document.getElementById('json-text-modal');
-    const title = document.getElementById('json-text-modal-title');
-    const ta = document.getElementById('json-text-area');
-    const btnLoad = document.getElementById('btn-json-text-load');
-    const btnCopy = document.getElementById('btn-json-text-copy');
-    if (!modal || !ta) return;
-
-    if (mode === 'export') {
-        if (title) title.textContent = 'Export Schematic JSON';
-        ta.value = prefill || getSchematicJsonString();
-        if (btnCopy) btnCopy.classList.remove('hidden');
-        if (btnLoad) btnLoad.classList.add('hidden');
-    } else {
-        if (title) title.textContent = 'Import / Paste Schematic JSON';
-        ta.value = prefill || '';
-        if (btnCopy) btnCopy.classList.remove('hidden');
-        if (btnLoad) btnLoad.classList.remove('hidden');
-    }
-
-    modal.classList.remove('hidden');
-    setTimeout(() => {
-        ta.focus();
-        if (mode === 'export') ta.select();
-    }, 30);
-}
-
-function closeJsonTextModal() {
-    const modal = document.getElementById('json-text-modal');
-    if (modal) modal.classList.add('hidden');
-}
-
-async function copyJsonTextToClipboard(text) {
+async function exportSchematicToJson() {
     try {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            await navigator.clipboard.writeText(text);
-            showToast('JSON copied to clipboard');
-            return true;
-        }
-    } catch (err) {}
-    try {
-        const ta = document.getElementById('json-text-area');
-        if (ta) {
-            ta.focus();
-            ta.select();
-            ta.setSelectionRange(0, ta.value.length);
-            const ok = document.execCommand('copy');
-            if (ok) {
-                showToast('JSON copied to clipboard');
-                return true;
-            }
-        }
-    } catch (err) {}
-    showToast('Select all and copy manually', true);
-    return false;
-}
+        const scene = deepCloneScene();
+        const payload = {
+            app: 'Motor Control Simulator',
+            version: 3,
+            exportedAt: new Date().toISOString(),
+            components: scene.components,
+            wires: scene.wires
+        };
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const suggestedName = getDefaultSchematicFilename('json');
 
-async function exportSchematicToFile() {
-    const jsonString = getSchematicJsonString();
-    const filename = getDefaultSchematicFilename('json');
-    const isApk = isAndroidWebView();
-
-    // 1. Optional native Android bridge (if provided by APK wrapper)
-    try {
-        if (window.Android && typeof window.Android.saveFile === 'function') {
-            window.Android.saveFile(filename, jsonString, 'application/json');
-            showToast(`Exported: ${filename}`);
-            return;
-        }
-        if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === 'function') {
-            window.AndroidBridge.saveFile(filename, jsonString, 'application/json');
-            showToast(`Exported: ${filename}`);
-            return;
-        }
-    } catch (err) {}
-
-    // 2. Desktop Chromium Save File Picker (skip on Android WebView to preserve user gesture)
-    if (!isApk && typeof window.showSaveFilePicker === 'function') {
-        try {
-            const handle = await window.showSaveFilePicker({
-                suggestedName: filename,
-                types: [{
-                    description: 'Motor Control Schematic JSON',
-                    accept: { 'application/json': ['.json'] }
-                }]
-            });
-            const writable = await handle.createWritable();
-            await writable.write(jsonString);
-            await writable.close();
-            showToast(`Exported: ${handle.name || filename}`);
-            return;
-        } catch (err) {
-            if (err && err.name === 'AbortError') return;
-        }
-    }
-
-    // 3. Web Share API with File (opens native Android Save-to-Files / Share sheet when supported)
-    if (isApk && typeof navigator.share === 'function' && typeof File === 'function') {
-        try {
-            const file = new File([jsonString], filename, { type: 'application/json' });
-            if (!navigator.canShare || navigator.canShare({ files: [file] })) {
-                await navigator.share({ files: [file], title: filename });
-                showToast('Schematic shared / exported');
+        if (typeof window.showSaveFilePicker === 'function') {
+            try {
+                const handle = await window.showSaveFilePicker({
+                    suggestedName,
+                    types: [{
+                        description: 'Motor Control Simulator Project (.json)',
+                        accept: { 'application/json': ['.json'] }
+                    }]
+                });
+                const writable = await handle.createWritable();
+                await writable.write(blob);
+                await writable.close();
+                showToast(`Saved "${handle.name || suggestedName}"`);
                 return;
+            } catch (pickerErr) {
+                if (pickerErr && pickerErr.name === 'AbortError') return;
+                // Fall back to standard download if picker is blocked (e.g. iframe / unsupported WebView)
             }
-        } catch (err) {
-            if (err && err.name === 'AbortError') return;
         }
-    }
 
-    // 4. Data URI download (works much more reliably with Android WebView DownloadListener than blob: URIs)
-    let downloadTriggered = false;
-    try {
-        const dataUrl = 'data:application/json;charset=utf-8,' + encodeURIComponent(jsonString);
+        const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
-        link.href = dataUrl;
-        link.download = filename;
+        link.href = url;
+        link.download = suggestedName;
         link.style.display = 'none';
         document.body.appendChild(link);
         link.click();
         setTimeout(() => {
-            if (link.parentNode) link.parentNode.removeChild(link);
-        }, 1000);
-        downloadTriggered = true;
-    } catch (err) {}
-
-    // 5. Fallback Blob download for desktop browsers where data URI is very large
-    if (!downloadTriggered) {
-        try {
-            const blob = new Blob([jsonString], { type: 'application/json;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = filename;
-            link.style.display = 'none';
-            document.body.appendChild(link);
-            link.click();
-            setTimeout(() => {
-                if (link.parentNode) link.parentNode.removeChild(link);
-                URL.revokeObjectURL(url);
-            }, 10000);
-            downloadTriggered = true;
-        } catch (err) {}
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }, 200);
+        showToast('Project exported (.json)');
+    } catch (err) {
+        showToast('Failed to export project file', true);
     }
+}
 
-    if (isApk) {
-        // In Android WebView wrappers without a DownloadListener, <a download> fails silently — show Copy/Share JSON modal as guaranteed fallback
-        openJsonTextModal('export', jsonString);
-        showToast('Download sent (or copy JSON below)');
-    } else if (downloadTriggered) {
-        showToast('Schematic exported (.json)');
+function importSchematicFromJsonFile(file) {
+    if (!file) return;
+    const displayName = (file.name || '').replace(/\.json$/i, '') || 'Project';
+    const handleText = (rawText) => {
+        try {
+            const parsed = JSON.parse(rawText);
+            loadSchematicObject(parsed, displayName);
+        } catch (err) {
+            showToast('Invalid project file', true);
+        }
+    };
+    if (typeof file.text === 'function') {
+        file.text().then(handleText).catch(() => {
+            showToast('Failed to read project file', true);
+        });
     } else {
-        openJsonTextModal('export', jsonString);
-        showToast('Download blocked — copy JSON below', true);
+        const reader = new FileReader();
+        reader.onload = () => handleText(String(reader.result || ''));
+        reader.onerror = () => showToast('Failed to read project file', true);
+        reader.readAsText(file);
     }
 }
 
@@ -1806,7 +1698,7 @@ function exportSchematicToPng() {
 
 function loadSchematicObject(parsed, sourceName = '') {
     if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.components) || !Array.isArray(parsed.wires)) {
-        throw new Error('Invalid schematic JSON format');
+        throw new Error('Invalid project data');
     }
 
     const validComponents = parsed.components
@@ -1859,88 +1751,8 @@ function loadSchematicObject(parsed, sourceName = '') {
     refreshInspectorIfOpen();
     fitSchematicToScreen();
 
-    const label = sourceName ? `Imported "${sourceName}"` : 'Schematic imported (.json)';
+    const label = sourceName ? `Imported "${sourceName}"` : 'Project imported';
     showToast(label);
-}
-
-function parseAndLoadJsonText(rawText, sourceName = '') {
-    const cleaned = String(rawText || '').replace(/^\uFEFF/, '').trim();
-    if (!cleaned) {
-        showToast('JSON text is empty', true);
-        return false;
-    }
-    try {
-        const parsed = JSON.parse(cleaned);
-        loadSchematicObject(parsed, sourceName);
-        return true;
-    } catch (err) {
-        showToast('Invalid JSON schematic format', true);
-        return false;
-    }
-}
-
-function readAndLoadJsonFile(file) {
-    if (!file) return;
-    if (typeof file.text === 'function') {
-        file.text()
-            .then((rawText) => {
-                parseAndLoadJsonText(rawText, file.name || '');
-            })
-            .catch(() => {
-                readFileWithReader(file);
-            });
-        return;
-    }
-    readFileWithReader(file);
-}
-
-function readFileWithReader(file) {
-    const reader = new FileReader();
-    reader.onload = (event) => {
-        parseAndLoadJsonText(String(event.target?.result || ''), file.name || '');
-    };
-    reader.onerror = () => {
-        showToast('Unable to read selected file', true);
-    };
-    reader.readAsText(file);
-}
-
-function triggerImportFromFileExplorer() {
-    // On Android WebView, skip async showOpenFilePicker and click file input synchronously to keep user gesture active
-    if (!isAndroidWebView() && typeof window.showOpenFilePicker === 'function') {
-        window.showOpenFilePicker({
-            multiple: false,
-            types: [{
-                description: 'Motor Control Schematic JSON',
-                accept: { 'application/json': ['.json'] }
-            }]
-        }).then(async ([fileHandle]) => {
-            if (fileHandle) {
-                const file = await fileHandle.getFile();
-                readAndLoadJsonFile(file);
-            }
-        }).catch((err) => {
-            if (err && err.name === 'AbortError') return;
-            const fileInput = document.getElementById('json-file-input');
-            if (fileInput) {
-                fileInput.value = '';
-                fileInput.click();
-            }
-        });
-        return;
-    }
-
-    const fileInput = document.getElementById('json-file-input');
-    if (fileInput) {
-        fileInput.value = '';
-        try {
-            fileInput.click();
-        } catch (err) {
-            openJsonTextModal('import');
-        }
-    } else {
-        openJsonTextModal('import');
-    }
 }
 
 let buzzerSynth = null;
@@ -5022,7 +4834,7 @@ function render() {
             ctx.strokeStyle = ws.activeColor;
             ctx.lineWidth = 3;
         } else {
-            ctx.strokeStyle = ws.color;
+            ctx.strokeStyle = getWireStrokeColor(ws, isDark);
             ctx.lineWidth = 2.2;
         }
 
@@ -5828,14 +5640,21 @@ function setTool(toolName) {
     state.drawingWire = null;
     state.hoveredTerminal = null;
     state.hoveredWirePoint = null;
-    const btnSel = document.getElementById('tool-select');
-    const btnWire = document.getElementById('tool-wire');
-    if (toolName === 'select') {
-        btnSel.className = 'hdr-btn flex-1 sm:flex-none px-0 sm:px-2 rounded-none sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 bg-white dark:bg-slate-700 shadow-sm text-blue-600 dark:text-blue-400';
-        btnWire.className = 'hdr-btn flex-1 sm:flex-none px-0 sm:px-2 rounded-none sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white';
-    } else {
-        btnWire.className = 'hdr-btn flex-1 sm:flex-none px-0 sm:px-2 rounded-none sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 bg-white dark:bg-slate-700 shadow-sm text-blue-600 dark:text-blue-400';
-        btnSel.className = 'hdr-btn flex-1 sm:flex-none px-0 sm:px-2 rounded-none sm:rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white';
+    const modeDisplay = document.getElementById('tool-mode-display');
+    const modeDot = document.getElementById('tool-mode-dot');
+    const modeLabel = document.getElementById('tool-mode-label');
+    if (modeDisplay && modeDot && modeLabel) {
+        if (toolName === 'select') {
+            modeLabel.textContent = 'select';
+            modeDisplay.title = 'Current mode: select (V)';
+            modeDisplay.className = 'hdr-btn flex flex-[2] sm:flex-none items-center justify-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-2 sm:px-3 rounded-none sm:rounded-xl border-0 border-l sm:border border-slate-200 dark:border-slate-700 text-[11px] sm:text-xs font-mono font-semibold text-blue-600 dark:text-blue-400 sm:min-w-[84px] shrink-0 select-none';
+            modeDot.className = 'w-2 h-2 rounded-full bg-blue-500 shrink-0';
+        } else {
+            modeLabel.textContent = 'wiring';
+            modeDisplay.title = 'Current mode: wiring (W)';
+            modeDisplay.className = 'hdr-btn flex flex-[2] sm:flex-none items-center justify-center gap-1.5 bg-amber-50 dark:bg-amber-950/50 px-2 sm:px-3 rounded-none sm:rounded-xl border-0 border-l sm:border border-amber-300 dark:border-amber-700/70 text-[11px] sm:text-xs font-mono font-semibold text-amber-700 dark:text-amber-400 sm:min-w-[84px] shrink-0 select-none';
+            modeDot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+        }
     }
     updateFloatingActions();
     render();
@@ -5935,20 +5754,11 @@ function saveAnnotationEditor() {
 function setupCanvasInteractions() {
     const canvas = document.getElementById('cad-canvas');
     const wrapper = document.getElementById('canvas-wrapper');
-    const dropOverlay = document.getElementById('drop-file-overlay');
-    let dragFileCounter = 0;
-
     wrapper.addEventListener('dragenter', (e) => {
         if (!e.dataTransfer) return;
         const types = Array.from(e.dataTransfer.types || []);
         if (types.includes('application/x-mcs-component') || state.draggingPaletteItem) {
             e.preventDefault();
-            return;
-        }
-        if (types.includes('Files')) {
-            e.preventDefault();
-            dragFileCounter++;
-            if (dropOverlay) dropOverlay.classList.remove('hidden');
         }
     });
 
@@ -5964,11 +5774,6 @@ function setupCanvasInteractions() {
                 state.draggingPaletteItem = { type: compType, x: world.x, y: world.y };
                 render();
             }
-            return;
-        }
-        if (types.includes('Files')) {
-            e.preventDefault();
-            e.dataTransfer.dropEffect = 'copy';
         }
     });
 
@@ -5979,13 +5784,6 @@ function setupCanvasInteractions() {
             if (!wrapper.contains(e.relatedTarget)) {
                 state.draggingPaletteItem = null;
                 render();
-            }
-            return;
-        }
-        if (types.includes('Files')) {
-            dragFileCounter = Math.max(0, dragFileCounter - 1);
-            if (dragFileCounter === 0 && dropOverlay) {
-                dropOverlay.classList.add('hidden');
             }
         }
     });
@@ -6003,14 +5801,6 @@ function setupCanvasInteractions() {
                 return;
             }
             addComponentAt(compType, world.x, world.y);
-            return;
-        }
-        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-            e.preventDefault();
-            dragFileCounter = 0;
-            if (dropOverlay) dropOverlay.classList.add('hidden');
-            const file = e.dataTransfer.files[0];
-            readAndLoadJsonFile(file);
         }
     });
 
@@ -6021,6 +5811,7 @@ function setupCanvasInteractions() {
     let pressStartTime = 0;
     let contextMenuOpenedForPress = false;
     let suppressNextContextMenu = false;
+    let lastWireTap = null;
 
     function clearLongPressTimers() {
         if (leftLongPressTimer) {
@@ -6212,10 +6003,9 @@ function setupCanvasInteractions() {
         }
 
         const isTouchEvt = e.pointerType === 'touch';
+        const nowTs = Date.now();
         let hitTerm = findTerminalAt(world.x, world.y, getHitTolerance(13, 18, isTouchEvt));
-        const wireTapCandidate = (state.tool === 'wire' || state.drawingWire)
-            ? findWireTapTargetAt(world.x, world.y, getHitTolerance(12, 20, isTouchEvt))
-            : null;
+        const wireTapCandidate = findWireTapTargetAt(world.x, world.y, getHitTolerance(12, 20, isTouchEvt));
         // If tapping directly on a short wire segment between two terminals, prefer the wire tap over the terminal
         if (hitTerm && wireTapCandidate) {
             const termDist = Math.hypot(hitTerm.x - world.x, hitTerm.y - world.y);
@@ -6225,8 +6015,50 @@ function setupCanvasInteractions() {
             }
         }
         const hitWireTap = !hitTerm ? wireTapCandidate : null;
+        const preCompHit = (!state.drawingWire && !hitTerm) ? findComponentAt(world.x, world.y) : null;
+        const pressedCompBody = !!(preCompHit && (!hitWireTap || isPointInsideComponentBody(preCompHit, world.x, world.y)));
 
-        const canStartWire = state.tool === 'wire' && !!(hitTerm || hitWireTap);
+        // Double-tap on a wire selects it and switches to Select mode
+        if (
+            hitWireTap &&
+            !pressedCompBody &&
+            lastWireTap &&
+            lastWireTap.wireId === hitWireTap.wireId &&
+            (nowTs - lastWireTap.time) < 380 &&
+            Math.hypot(e.clientX - lastWireTap.clientX, e.clientY - lastWireTap.clientY) <= 28 &&
+            state.drawingWire &&
+            state.drawingWire.points.length === 1 &&
+            state.drawingWire.startedFromWireId === hitWireTap.wireId
+        ) {
+            lastWireTap = null;
+            state.lastWireActionTime = nowTs;
+            state.drawingWire = null;
+            state.hoveredTerminal = null;
+            state.hoveredWirePoint = null;
+            if (state.tool !== 'select') {
+                setTool('select');
+            }
+            state.selectedIds.clear();
+            state.selectedIds.add(hitWireTap.wireId);
+            const toastEl = document.getElementById('toast-banner');
+            if (toastEl) toastEl.classList.add('hidden');
+            updateFloatingActions();
+            refreshInspectorIfOpen();
+            render();
+            return;
+        }
+
+        // Pressing an already-selected wire in Select mode lets you drag its vertices/segments
+        const isAlreadySelectedWireInSelect = (
+            !state.drawingWire &&
+            !hitTerm &&
+            !pressedCompBody &&
+            hitWireTap &&
+            state.tool === 'select' &&
+            state.selectedIds.has(hitWireTap.wireId)
+        );
+
+        const canStartWire = !pressedCompBody && !isAlreadySelectedWireInSelect && !!(hitTerm || hitWireTap);
         if (state.drawingWire || canStartWire) {
             const startPt = hitTerm
                 ? { x: hitTerm.x, y: hitTerm.y }
@@ -6234,11 +6066,29 @@ function setupCanvasInteractions() {
                     ? { x: hitWireTap.x, y: hitWireTap.y }
                     : { x: snapVal(world.x), y: snapVal(world.y) };
 
-            state.lastWireActionTime = Date.now();
+            state.lastWireActionTime = nowTs;
             state.mouseWorld = { x: startPt.x, y: startPt.y };
 
             if (!state.drawingWire) {
-                state.drawingWire = { points: [startPt], startedAt: Date.now() };
+                if (state.tool !== 'wire') {
+                    setTool('wire');
+                }
+                if (hitWireTap && !hitTerm) {
+                    lastWireTap = {
+                        wireId: hitWireTap.wireId,
+                        time: nowTs,
+                        clientX: e.clientX,
+                        clientY: e.clientY
+                    };
+                    showToast('Double-click to select');
+                } else {
+                    lastWireTap = null;
+                }
+                state.drawingWire = {
+                    points: [startPt],
+                    startedAt: nowTs,
+                    startedFromWireId: (hitWireTap && !hitTerm) ? hitWireTap.wireId : null
+                };
                 if (isTouchEvt) {
                     state.hoveredTerminal = null;
                     state.hoveredWirePoint = null;
@@ -6250,11 +6100,12 @@ function setupCanvasInteractions() {
                 const isSameAsLast = (last.x === startPt.x && last.y === startPt.y);
 
                 // Ignore accidental double-tap / jitter on the starting terminal on touch devices
-                if (pts.length === 1 && isSameAsLast && (Date.now() - (state.drawingWire.startedAt || 0) < 400)) {
+                if (pts.length === 1 && isSameAsLast && (nowTs - (state.drawingWire.startedAt || 0) < 400)) {
                     render();
                     return;
                 }
 
+                lastWireTap = null;
                 if (!isSameAsLast) {
                     if (last.x !== startPt.x && last.y !== startPt.y) {
                         pts.push({ x: startPt.x, y: last.y });
@@ -6298,8 +6149,17 @@ function setupCanvasInteractions() {
             return;
         }
 
-        // In Wire tool mode, clicking empty canvas or a component body deselects and pans instead of starting a floating wire
+        // Pressing a component body or annotation automatically switches to Select mode
+        if (pressedCompBody) {
+            lastWireTap = null;
+            if (state.tool !== 'select') {
+                setTool('select');
+            }
+        }
+
+        // In Wire tool mode, clicking empty canvas deselects and pans instead of starting a floating wire
         if (state.tool === 'wire') {
+            lastWireTap = null;
             if (state.selectedIds.size > 0) {
                 state.selectedIds.clear();
                 updateFloatingActions();
@@ -7134,11 +6994,24 @@ window.addEventListener('load', () => {
         document.getElementById('alert-banner').classList.add('hidden');
     });
 
-    document.getElementById('tool-select').addEventListener('click', () => setTool('select'));
-    document.getElementById('tool-wire').addEventListener('click', () => setTool('wire'));
+    function updateWireColorSwatch(potential) {
+        const swatch = document.getElementById('wire-color-swatch');
+        const wrapper = document.getElementById('wire-color-wrapper');
+        const ws = WIRE_STYLES[potential] || WIRE_STYLES['C1'];
+        if (swatch) {
+            swatch.style.background = potential === 'PE'
+                ? 'linear-gradient(135deg, #16a34a 50%, #facc15 50%)'
+                : getWireStrokeColor(ws, state.darkMode);
+        }
+        if (wrapper) {
+            wrapper.title = `Active Wire Color: ${ws.name}`;
+        }
+    }
+    updateWireColorSwatch(state.activeWirePotential);
 
     document.getElementById('wire-color-select').addEventListener('change', (e) => {
         state.activeWirePotential = e.target.value;
+        updateWireColorSwatch(e.target.value);
         if (state.selectedIds.size === 1 && !state.isSimulating) {
             const selId = Array.from(state.selectedIds)[0];
             const wire = state.wires.find(w => w.id === selId);
@@ -7196,14 +7069,56 @@ window.addEventListener('load', () => {
         if (!state.soundEnabled) setBuzzerSound(false);
     });
 
-    document.getElementById('btn-theme-toggle').addEventListener('click', () => {
-        state.darkMode = !state.darkMode;
+    const THEME_PREF_KEY = 'mcs_theme_pref';
+    const systemDarkMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function getSavedThemePref() {
+        try {
+            const v = localStorage.getItem(THEME_PREF_KEY);
+            return (v === 'dark' || v === 'light') ? v : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function applyTheme(isDark, rerender = true) {
+        state.darkMode = !!isDark;
         document.documentElement.classList.toggle('dark', state.darkMode);
-        document.getElementById('icon-sun').classList.toggle('hidden', !state.darkMode);
-        document.getElementById('icon-moon').classList.toggle('hidden', state.darkMode);
+        const sun = document.getElementById('icon-sun');
+        const moon = document.getElementById('icon-moon');
+        if (sun) sun.classList.toggle('hidden', !state.darkMode);
+        if (moon) moon.classList.toggle('hidden', state.darkMode);
         const themeMeta = document.querySelector('meta[name="theme-color"]');
         if (themeMeta) themeMeta.setAttribute('content', state.darkMode ? '#0b0f19' : '#f8fafc');
-        render();
+        updateWireColorSwatch(state.activeWirePotential);
+        if (rerender) render();
+    }
+
+    const initialSavedTheme = getSavedThemePref();
+    const initialIsDark = initialSavedTheme
+        ? initialSavedTheme === 'dark'
+        : (systemDarkMedia ? systemDarkMedia.matches : true);
+    applyTheme(initialIsDark, true);
+
+    if (systemDarkMedia) {
+        const handleSystemThemeChange = (e) => {
+            if (!getSavedThemePref()) {
+                applyTheme(e.matches, true);
+            }
+        };
+        if (typeof systemDarkMedia.addEventListener === 'function') {
+            systemDarkMedia.addEventListener('change', handleSystemThemeChange);
+        } else if (typeof systemDarkMedia.addListener === 'function') {
+            systemDarkMedia.addListener(handleSystemThemeChange);
+        }
+    }
+
+    document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        const nextDark = !state.darkMode;
+        try {
+            localStorage.setItem(THEME_PREF_KEY, nextDark ? 'dark' : 'light');
+        } catch (e) {}
+        applyTheme(nextDark, true);
     });
 
     let menuHighlightIndex = -1;
@@ -7285,49 +7200,28 @@ window.addEventListener('load', () => {
 
     document.getElementById('btn-export-json').addEventListener('click', () => {
         document.getElementById('menu-file').classList.add('hidden');
-        exportSchematicToFile();
+        exportSchematicToJson();
     });
 
+    const importJsonInput = document.getElementById('input-import-json');
     document.getElementById('btn-import-json').addEventListener('click', () => {
         document.getElementById('menu-file').classList.add('hidden');
-        triggerImportFromFileExplorer();
+        if (importJsonInput) {
+            importJsonInput.value = '';
+            importJsonInput.click();
+        }
     });
-
-    document.getElementById('btn-json-text-modal').addEventListener('click', () => {
-        document.getElementById('menu-file').classList.add('hidden');
-        openJsonTextModal('import', '');
-    });
-
-    const jsonTextModal = document.getElementById('json-text-modal');
-    if (jsonTextModal) {
-        document.getElementById('btn-close-json-modal').addEventListener('click', closeJsonTextModal);
-        document.getElementById('btn-json-text-close').addEventListener('click', closeJsonTextModal);
-        document.getElementById('btn-json-text-copy').addEventListener('click', () => {
-            const ta = document.getElementById('json-text-area');
-            copyJsonTextToClipboard((ta && ta.value) ? ta.value : getSchematicJsonString());
-        });
-        document.getElementById('btn-json-text-load').addEventListener('click', () => {
-            const ta = document.getElementById('json-text-area');
-            if (parseAndLoadJsonText(ta ? ta.value : '', 'Pasted JSON')) {
-                closeJsonTextModal();
-            }
-        });
-        jsonTextModal.addEventListener('click', (e) => {
-            if (e.target === jsonTextModal) closeJsonTextModal();
+    if (importJsonInput) {
+        importJsonInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (file) importSchematicFromJsonFile(file);
+            importJsonInput.value = '';
         });
     }
 
     document.getElementById('btn-export-png').addEventListener('click', () => {
         document.getElementById('menu-file').classList.add('hidden');
         exportSchematicToPng();
-    });
-
-    document.getElementById('json-file-input').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (file) {
-            readAndLoadJsonFile(file);
-        }
-        e.target.value = '';
     });
 
     document.getElementById('prop-supply-preset').addEventListener('change', (e) => {
@@ -7743,10 +7637,14 @@ window.addEventListener('load', () => {
             duplicateSelected();
         } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
             e.preventDefault();
-            exportSchematicToFile();
+            exportSchematicToJson();
         } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'o') {
             e.preventDefault();
-            triggerImportFromFileExplorer();
+            const inp = document.getElementById('input-import-json');
+            if (inp) {
+                inp.value = '';
+                inp.click();
+            }
         } else if (e.key === 'Delete' || e.key === 'Backspace') {
             deleteSelected();
         } else if (e.key.toLowerCase() === 'r') {
@@ -7803,22 +7701,6 @@ window.addEventListener('load', () => {
             <div class="flex items-center justify-end gap-2 pt-1">
                 <button id="btn-cancel-annotation" type="button" class="touch-target px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition">Cancel</button>
                 <button id="btn-save-annotation" type="button" class="touch-target px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition">Save</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- COPY / PASTE JSON MODAL (APK / WEBVIEW FALLBACK) -->
-    <div id="json-text-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-start sm:items-center justify-center pt-16 sm:pt-0 p-4">
-        <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-                <h3 id="json-text-modal-title" class="text-sm font-bold text-slate-900 dark:text-white">Copy / Paste Schematic JSON</h3>
-                <button id="btn-close-json-modal" type="button" class="touch-target flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold">✕</button>
-            </div>
-            <textarea id="json-text-area" rows="8" spellcheck="false" placeholder="Paste schematic JSON here..." class="w-full px-3 py-2 text-xs font-mono bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"></textarea>
-            <div class="flex items-center justify-end gap-2 pt-1">
-                <button id="btn-json-text-close" type="button" class="touch-target px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition">Close</button>
-                <button id="btn-json-text-copy" type="button" class="touch-target px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-900 dark:text-white text-xs font-bold transition">Copy JSON</button>
-                <button id="btn-json-text-load" type="button" class="touch-target px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition">Load JSON</button>
             </div>
         </div>
     </div>
