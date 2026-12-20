@@ -6683,38 +6683,292 @@ function setupCanvasInteractions() {
 }
 
 function getSymbolMiniIcon(type) {
-    const stroke = 'currentColor';
-    if (type === 'transformer_ac') {
-        return `<svg class="w-6 h-6 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2"><circle cx="9" cy="9" r="3.5"/><circle cx="15" cy="9" r="3.5"/><path d="M5 12h14"/><circle cx="9" cy="15" r="3.5"/><circle cx="15" cy="15" r="3.5"/></svg>`;
+    const svgWrap = (colorClass, body, vb = '0 0 44 36') =>
+        `<svg class="w-11 h-8 shrink-0 ${colorClass}" viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+
+    const poleNO = (x) =>
+        `<path d="M${x} 2v9M${x} 34v-9l-5-13"/>`;
+
+    const poleNC = (x) =>
+        `<path d="M${x} 2v9h4M${x} 34v-9l2.5-15"/>`;
+
+    const poleBreaker = (x) =>
+        `<path d="M${x} 2v9M${x - 2.5} 8.5l5 5M${x + 2.5} 8.5l-5 5M${x} 34v-9l-5-13"/>`;
+
+    switch (type) {
+        // --- SOURCES ---
+        case 'supply_3p_n_pe':
+            return svgWrap('text-slate-600 dark:text-slate-300',
+                `<rect x="3" y="6" width="38" height="14" rx="2.5" fill="currentColor" fill-opacity="0.1"/>` +
+                `<path d="M8 20v12" stroke="#f59e0b"/><path d="M15 20v12" stroke="#ef4444"/>` +
+                `<path d="M22 20v12" stroke="#a855f7"/><path d="M29 20v12" stroke="#38bdf8"/>` +
+                `<path d="M36 20v12" stroke="#4ade80" stroke-dasharray="2.5 2"/>` +
+                `<text x="22" y="16" font-size="7" text-anchor="middle" fill="#f59e0b" stroke="none" font-weight="bold" font-family="JetBrains Mono, monospace">3~ N PE</text>`);
+
+        case 'supply_1p_n':
+            return svgWrap('text-slate-600 dark:text-slate-300',
+                `<rect x="9" y="6" width="26" height="14" rx="2.5" fill="currentColor" fill-opacity="0.1"/>` +
+                `<path d="M16 20v12" stroke="#f59e0b"/><path d="M28 20v12" stroke="#38bdf8"/>` +
+                `<text x="16" y="16" font-size="7.5" text-anchor="middle" fill="#f59e0b" stroke="none" font-weight="bold" font-family="JetBrains Mono, monospace">L1</text>` +
+                `<text x="28" y="16" font-size="7.5" text-anchor="middle" fill="#38bdf8" stroke="none" font-weight="bold" font-family="JetBrains Mono, monospace">N</text>`);
+
+        case 'transformer_ac':
+            return svgWrap('text-amber-500',
+                `<path d="M14 2v8M30 2v8" stroke="currentColor"/>` +
+                `<path d="M14 14a4 4 0 0 1 8 0a4 4 0 0 1 8 0"/>` +
+                `<path d="M10 17h24M10 20h24" stroke="#f59e0b" stroke-width="1.6"/>` +
+                `<path d="M14 23a4 4 0 0 0 8 0a4 4 0 0 0 8 0"/>` +
+                `<path d="M14 27v7M30 27v7"/>`);
+
+        case 'supply_dc':
+            return svgWrap('text-slate-600 dark:text-slate-300',
+                `<rect x="9" y="6" width="26" height="14" rx="2.5" fill="currentColor" fill-opacity="0.1"/>` +
+                `<path d="M16 20v12" stroke="#fb7185"/><path d="M28 20v12" stroke="#38bdf8"/>` +
+                `<text x="16" y="16" font-size="9" text-anchor="middle" fill="#fb7185" stroke="none" font-weight="bold" font-family="JetBrains Mono, monospace">+</text>` +
+                `<text x="28" y="16" font-size="10" text-anchor="middle" fill="#38bdf8" stroke="none" font-weight="bold" font-family="JetBrains Mono, monospace">−</text>`);
+
+        case 'terminal_pe':
+            return svgWrap('text-emerald-500',
+                `<path d="M22 3v15M12 18h20M15.5 23h13M19 28h6"/>`);
+
+        // --- PROTECTIONS ---
+        case 'mcb_1p':
+            return svgWrap('text-blue-500 dark:text-blue-400', poleBreaker(22));
+
+        case 'mcb_2p':
+            return svgWrap('text-blue-500 dark:text-blue-400',
+                poleBreaker(15) + poleBreaker(29) +
+                `<path d="M12.5 18h14" stroke-dasharray="2.5 2" opacity="0.7"/>`);
+
+        case 'mcb_3p':
+            return svgWrap('text-blue-500 dark:text-blue-400',
+                poleBreaker(11) + poleBreaker(22) + poleBreaker(33) +
+                `<path d="M8.5 18h22" stroke-dasharray="2.5 2" opacity="0.7"/>`);
+
+        case 'fuse_1p':
+            return svgWrap('text-blue-500 dark:text-blue-400',
+                `<path d="M22 2v32"/><rect x="17" y="10" width="10" height="16" fill="none"/>`);
+
+        case 'overload_3p':
+            return svgWrap('text-rose-500 dark:text-rose-400',
+                `<path d="M12 2v11H8v10h4v11M22 2v11h-4v10h4v11M32 2v11h-4v10h4v11"/>` +
+                `<path d="M4 18h24" stroke-dasharray="2.5 2" opacity="0.75"/>` +
+                `<path d="M4 13H2v10h2"/>`);
+
+        case 'overload_relay':
+            return svgWrap('text-rose-500 dark:text-rose-400',
+                poleNC(16) + poleNO(30) +
+                `<path d="M6 13h4v10H6"/>` +
+                `<text x="16" y="34" font-size="4.8" text-anchor="middle" fill="currentColor" stroke="none" opacity="0.8" font-family="JetBrains Mono, monospace">95-96</text>` +
+                `<text x="30" y="34" font-size="4.8" text-anchor="middle" fill="currentColor" stroke="none" opacity="0.8" font-family="JetBrains Mono, monospace">97-98</text>`);
+
+        // --- SWITCHES & BUTTONS ---
+        case 'pb_no':
+            return svgWrap('text-emerald-500 dark:text-emerald-400',
+                poleNO(25) +
+                `<path d="M11 18h11" stroke-dasharray="2.2 2" opacity="0.75"/>` +
+                `<path d="M11 13H8v10h3"/>`);
+
+        case 'pb_nc':
+            return svgWrap('text-emerald-500 dark:text-emerald-400',
+                poleNC(25) +
+                `<path d="M11 18h15" stroke-dasharray="2.2 2" opacity="0.75"/>` +
+                `<path d="M11 13H8v10h3"/>`);
+
+        case 'pb_nonc':
+            return svgWrap('text-emerald-500 dark:text-emerald-400',
+                poleNC(18) + poleNO(31) +
+                `<path d="M7 18h21" stroke-dasharray="2.2 2" opacity="0.75"/>` +
+                `<path d="M7 13H4v10h3"/>`);
+
+        case 'pb_2step_nonc':
+            return svgWrap('text-emerald-500 dark:text-emerald-400',
+                poleNC(14) + poleNO(25) + poleNO(35) +
+                `<path d="M6 18h26" stroke-dasharray="2 2" opacity="0.75"/>` +
+                `<path d="M6 13H3v10h3"/>`);
+
+        case 'estop_nc':
+            return svgWrap('text-red-500 dark:text-red-400',
+                `<path d="M26 2v9h4M26 34v-9l2.5-15" stroke="currentColor"/>` +
+                `<path d="M12 18h15" stroke-dasharray="2.2 2" stroke="#ef4444"/>` +
+                `<path d="M12 12a6 6 0 0 0 0 12Z" fill="#ef4444" stroke="#ef4444"/>`);
+
+        case 'switch_toggle':
+            return svgWrap('text-emerald-500 dark:text-emerald-400',
+                poleNO(25) +
+                `<path d="M12 18h10" stroke-dasharray="2.2 2" opacity="0.75"/>` +
+                `<path d="M9 13l4 3v4l-4 3"/>`);
+
+        case 'limit_switch':
+            return svgWrap('text-emerald-500 dark:text-emerald-400',
+                poleNO(25) +
+                `<path d="M14 18h8" stroke-dasharray="2.2 2" opacity="0.75"/>` +
+                `<circle cx="10.5" cy="18" r="3.5"/>`);
+
+        // --- CONTACTORS ---
+        case 'contactor_3p':
+            return svgWrap('text-indigo-500 dark:text-indigo-400',
+                poleNO(11) + poleNO(22) + poleNO(33) +
+                `<path d="M7 18h23" stroke-dasharray="2.5 2" opacity="0.75"/>`);
+
+        case 'contactor_3p_no':
+            return svgWrap('text-indigo-500 dark:text-indigo-400',
+                poleNO(8) + poleNO(17) + poleNO(26) + poleNO(36) +
+                `<path d="M4.5 18h29" stroke-dasharray="2.2 2" opacity="0.75"/>`);
+
+        case 'contactor_3p_nc':
+            return svgWrap('text-indigo-500 dark:text-indigo-400',
+                poleNO(8) + poleNO(17) + poleNO(26) + poleNC(36) +
+                `<path d="M4.5 18h33" stroke-dasharray="2.2 2" opacity="0.75"/>`);
+
+        case 'contactor_3p_no_nc':
+            return svgWrap('text-indigo-500 dark:text-indigo-400',
+                poleNO(6) + poleNO(14) + poleNO(22) + poleNO(30) + poleNC(38) +
+                `<path d="M3 18h36" stroke-dasharray="2 2" opacity="0.75"/>`);
+
+        case 'contactor_4p':
+            return svgWrap('text-indigo-500 dark:text-indigo-400',
+                poleNO(8) + poleNO(17) + poleNO(26) + poleNO(35) +
+                `<path d="M4.5 18h28" stroke-dasharray="2.2 2" opacity="0.75"/>`);
+
+        case 'contactor_4p_2no2nc':
+            return svgWrap('text-indigo-500 dark:text-indigo-400',
+                poleNO(8) + poleNC(17) + poleNC(26) + poleNO(35) +
+                `<path d="M4.5 18h28" stroke-dasharray="2.2 2" opacity="0.75"/>`);
+
+        case 'coil':
+            return svgWrap('text-indigo-500 dark:text-indigo-400',
+                `<path d="M22 2v8M22 34v-8"/>` +
+                `<rect x="11" y="10" width="22" height="16"/>`);
+
+        case 'aux_no':
+            return svgWrap('text-indigo-500 dark:text-indigo-400', poleNO(22));
+
+        case 'aux_nc':
+            return svgWrap('text-indigo-500 dark:text-indigo-400', poleNC(22));
+
+        case 'aux_co':
+            return svgWrap('text-indigo-500 dark:text-indigo-400',
+                `<path d="M22 2v9M14 34v-9h4M30 34v-9h-4M22 11l-6 15"/>`);
+
+        // --- COILS & TIMERS ---
+        case 'coil_ton':
+            return svgWrap('text-indigo-500 dark:text-indigo-400',
+                `<path d="M22 2v8M22 34v-8"/>` +
+                `<rect x="10" y="10" width="24" height="16"/>` +
+                `<path d="M10 10l6 16M16 10l-6 16M16 10v16"/>`);
+
+        case 'coil_tof':
+            return svgWrap('text-indigo-500 dark:text-indigo-400',
+                `<path d="M22 2v8M22 34v-8"/>` +
+                `<rect x="10" y="10" width="24" height="16"/>` +
+                `<rect x="10" y="10" width="6" height="16" fill="currentColor"/>`);
+
+        case 'coil_flasher':
+            return svgWrap('text-indigo-500 dark:text-indigo-400',
+                `<path d="M22 2v8M22 34v-8"/>` +
+                `<rect x="10" y="10" width="24" height="16"/>` +
+                `<path d="M13 21v-6h4v6h4v-6"/>`);
+
+        case 'coil_latch':
+            return svgWrap('text-indigo-500 dark:text-indigo-400',
+                `<path d="M22 2v8M22 34v-8"/>` +
+                `<rect x="10" y="10" width="24" height="16"/>` +
+                `<path d="M10 13l5 5-5 5"/>`);
+
+        // --- AUXILIARY & TIMER CONTACTS ---
+        case 'contact_no':
+            return svgWrap('text-sky-500 dark:text-sky-400', poleNO(22));
+
+        case 'contact_nc':
+            return svgWrap('text-sky-500 dark:text-sky-400', poleNC(22));
+
+        case 'contact_co':
+            return svgWrap('text-sky-500 dark:text-sky-400',
+                `<path d="M22 2v9M14 34v-9h4M30 34v-9h-4M22 11l-6 15"/>`);
+
+        case 'contact_ton_no':
+            return svgWrap('text-sky-500 dark:text-sky-400',
+                poleNO(24) +
+                `<path d="M12 19h7" stroke-dasharray="2 1.8" opacity="0.75"/>` +
+                `<path d="M12 13a6 6 0 0 0 0 12"/>`);
+
+        case 'contact_ton_nc':
+            return svgWrap('text-sky-500 dark:text-sky-400',
+                poleNC(24) +
+                `<path d="M12 19h12" stroke-dasharray="2 1.8" opacity="0.75"/>` +
+                `<path d="M12 13a6 6 0 0 0 0 12"/>`);
+
+        // --- MOTORS, DIODES & SIGNALING ---
+        case 'motor_3p':
+            return svgWrap('text-cyan-500 dark:text-cyan-400',
+                `<path d="M16 2v8M22 2v6M28 2v8M33 19h8"/>` +
+                `<circle cx="22" cy="19" r="11"/>` +
+                `<text x="22" y="19" font-size="9" text-anchor="middle" fill="currentColor" stroke="none" font-weight="bold">M</text>` +
+                `<text x="22" y="26.5" font-size="5.8" text-anchor="middle" fill="currentColor" stroke="none" font-weight="bold" font-family="JetBrains Mono, monospace">3~</text>`);
+
+        case 'motor_3p_2spd':
+            return svgWrap('text-cyan-500 dark:text-cyan-400',
+                `<path d="M16 1v7M22 1v6M28 1v7M16 28v7M22 29v6M28 28v7M33 18h8"/>` +
+                `<circle cx="22" cy="18" r="10.5"/>` +
+                `<text x="22" y="17.5" font-size="8" text-anchor="middle" fill="currentColor" stroke="none" font-weight="bold">M</text>` +
+                `<text x="22" y="24.5" font-size="5" text-anchor="middle" fill="currentColor" stroke="none" font-weight="bold" font-family="JetBrains Mono, monospace">3~ 2S</text>`);
+
+        case 'motor_3p_sd':
+            return svgWrap('text-cyan-500 dark:text-cyan-400',
+                `<path d="M16 1v7M22 1v6M28 1v7M16 28v7M22 29v6M28 28v7"/>` +
+                `<circle cx="22" cy="18" r="10.5"/>` +
+                `<text x="22" y="17.5" font-size="8" text-anchor="middle" fill="currentColor" stroke="none" font-weight="bold">M</text>` +
+                `<text x="22" y="24.5" font-size="5" text-anchor="middle" fill="currentColor" stroke="none" font-weight="bold" font-family="JetBrains Mono, monospace">Y/Δ</text>`);
+
+        case 'motor_1p':
+            return svgWrap('text-cyan-500 dark:text-cyan-400',
+                `<path d="M16 2v8M28 2v8"/>` +
+                `<circle cx="22" cy="19" r="11"/>` +
+                `<text x="22" y="19" font-size="9" text-anchor="middle" fill="currentColor" stroke="none" font-weight="bold">M</text>` +
+                `<text x="22" y="26.5" font-size="5.8" text-anchor="middle" fill="currentColor" stroke="none" font-weight="bold" font-family="JetBrains Mono, monospace">1~</text>`);
+
+        case 'motor_dc':
+            return svgWrap('text-cyan-500 dark:text-cyan-400',
+                `<path d="M16 2v8M28 2v8"/>` +
+                `<circle cx="22" cy="19" r="11"/>` +
+                `<text x="22" y="19" font-size="8.5" text-anchor="middle" fill="currentColor" stroke="none" font-weight="bold">M=</text>` +
+                `<text x="22" y="26.5" font-size="5.6" text-anchor="middle" fill="currentColor" stroke="none" font-weight="bold" font-family="JetBrains Mono, monospace">DC</text>`);
+
+        case 'diode':
+            return svgWrap('text-rose-500 dark:text-rose-400',
+                `<path d="M22 2v10M22 24v10M15 24h14"/>` +
+                `<path d="M15 12h14l-7 12-7-12Z" fill="currentColor"/>`);
+
+        case 'bridge_rectifier':
+            return svgWrap('text-rose-500 dark:text-rose-400',
+                `<path d="M15 2v6M29 2v6M15 28v6M29 28v6"/>` +
+                `<rect x="9" y="8" width="26" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>` +
+                `<text x="15" y="16" font-size="7.5" text-anchor="middle" fill="#f59e0b" stroke="none" font-weight="bold">~</text>` +
+                `<text x="29" y="16" font-size="7.5" text-anchor="middle" fill="#f59e0b" stroke="none" font-weight="bold">~</text>` +
+                `<text x="15" y="25" font-size="7.5" text-anchor="middle" fill="#fb7185" stroke="none" font-weight="bold">+</text>` +
+                `<text x="29" y="25" font-size="8.5" text-anchor="middle" fill="#38bdf8" stroke="none" font-weight="bold">−</text>`);
+
+        case 'pilot_lamp':
+            return svgWrap('text-amber-500 dark:text-amber-400',
+                `<path d="M22 2v7M22 34v-7"/>` +
+                `<circle cx="22" cy="18" r="9"/>` +
+                `<path d="M15.6 11.6l12.8 12.8M28.4 11.6L15.6 24.4"/>`);
+
+        case 'buzzer':
+            return svgWrap('text-amber-500 dark:text-amber-400',
+                `<path d="M22 2v7M22 34v-7"/>` +
+                `<rect x="13" y="9" width="18" height="18" fill="currentColor" fill-opacity="0.1"/>` +
+                `<path d="M34 14a6 6 0 0 1 0 8M37 11.5a9.5 9.5 0 0 1 0 13" opacity="0.7"/>`);
+
+        case 'text_label':
+            return svgWrap('text-blue-500 dark:text-blue-400',
+                `<rect x="4" y="9" width="36" height="18" rx="5" fill="currentColor" fill-opacity="0.12"/>` +
+                `<text x="22" y="21.5" font-size="10.5" text-anchor="middle" fill="currentColor" stroke="none" font-weight="bold" font-family="Inter, sans-serif">ABC</text>`);
+
+        default:
+            return svgWrap('text-slate-400', poleNO(22));
     }
-    if (type === 'diode' || type === 'bridge_rectifier') {
-        return `<svg class="w-6 h-6 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2"><path d="M12 3v6m0 6v6M7 15h10M7 9h10l-5 6-5-6z"/></svg>`;
-    }
-    if (type.startsWith('supply') || type === 'terminal_pe') {
-        return `<svg class="w-6 h-6 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`;
-    }
-    if (type === 'overload_3p') {
-        return `<svg class="w-6 h-6 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="1.8"><path d="M6 2v5H4v6h2v9M12 2v5h-2v6h2v9M18 2v5h-2v6h2v9"/><path d="M2 10h16" stroke-dasharray="2 2"/></svg>`;
-    }
-    if (type.startsWith('mcb') || type.startsWith('fuse') || type === 'overload_relay') {
-        return `<svg class="w-6 h-6 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2"><path d="M12 2v6m0 14v-6m0 0l-5-7"/></svg>`;
-    }
-    if (type.startsWith('pb_') || type === 'estop_nc' || type === 'switch_toggle' || type === 'limit_switch') {
-        return `<svg class="w-6 h-6 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2"><path d="M12 2v6m0 14v-6m0 0l-4-7M4 12h4"/></svg>`;
-    }
-    if (type.startsWith('contactor_') || type.startsWith('aux_')) {
-        return `<svg class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2"><path d="M5 3v6m0 12v-6l-2.5-5M12 3v6m0 12v-6l-2.5-5M19 3v6m0 12v-6l-2.5-5"/><path d="M3 12h18" stroke-dasharray="2 2"/></svg>`;
-    }
-    if (type.startsWith('coil')) {
-        return `<svg class="w-6 h-6 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2"><rect x="5" y="7" width="14" height="10" rx="1"/><path d="M12 2v5m0 10v5"/></svg>`;
-    }
-    if (type.startsWith('motor_')) {
-        return `<svg class="w-6 h-6 text-cyan-500" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2"><circle cx="12" cy="12" r="8"/><text x="12" y="15" font-size="9" text-anchor="middle" fill="${stroke}" stroke="none" font-weight="bold">M</text></svg>`;
-    }
-    if (type === 'pilot_lamp' || type === 'buzzer') {
-        return `<svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M7 7l10 10M17 7L7 17"/></svg>`;
-    }
-    return `<svg class="w-6 h-6 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2"><path d="M12 2v6m0 14v-6m0 0l-5-7"/></svg>`;
 }
 
 function renderPalette(filterText = '') {
