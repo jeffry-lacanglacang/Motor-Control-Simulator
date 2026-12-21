@@ -15,6 +15,7 @@
                 var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
                 var useDark = saved === 'dark' ? true : (saved === 'light' ? false : prefersDark);
                 document.documentElement.classList.toggle('dark', !!useDark);
+                document.documentElement.style.colorScheme = useDark ? 'dark' : 'light';
                 var meta = document.querySelector('meta[name="theme-color"]');
                 if (meta) meta.setAttribute('content', useDark ? '#0b0f19' : '#f8fafc');
             } catch (e) {}
@@ -63,6 +64,16 @@
             --safe-right: env(safe-area-inset-right, 0px);
             --header-bottom: calc(var(--safe-top) + 44px);
         }
+        html {
+            color-scheme: light;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        html.dark {
+            color-scheme: dark;
+            background-color: #0b0f19;
+            color: #f1f5f9;
+        }
         html, body {
             margin: 0;
             padding: 0;
@@ -72,8 +83,6 @@
             overflow: hidden;
             overscroll-behavior: none;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #0b0f19;
-            color: #f1f5f9;
         }
         body {
             padding-top: var(--safe-top);
@@ -96,6 +105,7 @@
         .overflow-hidden { overflow: hidden; }
         .overflow-y-auto { overflow-y: auto; }
         .shrink-0 { flex-shrink: 0; }
+        .z-10 { z-index: 10; }
         .z-20 { z-index: 20; }
         .z-30 { z-index: 30; }
         .z-40 { z-index: 40; }
@@ -200,9 +210,64 @@
             color: #cbd5e1;
             opacity: 0.85;
         }
+        select {
+            color-scheme: light;
+        }
+        select option {
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+        .dark select {
+            color-scheme: dark;
+        }
+        .dark select option {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
         .dark #properties-panel select option {
             background-color: #0f172a;
             color: #ffffff;
+        }
+        #wire-color-menu {
+            background-color: #ffffff;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+        .dark #wire-color-menu {
+            background-color: #0f172a;
+            color: #f8fafc;
+            border-color: #475569;
+        }
+        #wire-color-menu .wire-opt-btn {
+            color: #0f172a;
+        }
+        #wire-color-menu .wire-opt-btn:hover,
+        #wire-color-menu .wire-opt-btn:focus-visible {
+            background-color: #e2e8f0;
+            color: #020617;
+        }
+        #wire-color-menu .wire-opt-btn[aria-selected="true"] {
+            background-color: #dbeafe;
+            color: #1e3a8a;
+        }
+        .dark #wire-color-menu .wire-opt-btn {
+            color: #f1f5f9;
+        }
+        .dark #wire-color-menu .wire-opt-btn:hover,
+        .dark #wire-color-menu .wire-opt-btn:focus-visible {
+            background-color: #1e293b;
+            color: #ffffff;
+        }
+        .dark #wire-color-menu .wire-opt-btn[aria-selected="true"] {
+            background-color: rgba(30, 58, 138, 0.7);
+            color: #bfdbfe;
+        }
+        @media (max-width: 639px) {
+            #wire-color-menu {
+                top: calc(var(--header-bottom) + 4px) !important;
+                left: 50% !important;
+                transform: translateX(-50%);
+            }
         }
 
         .menu-item-active {
@@ -243,7 +308,7 @@
     <header class="min-h-[38px] sm:min-h-[44px] bg-white dark:bg-cad-panelDark border-b border-slate-200 dark:border-cad-borderDark flex flex-nowrap items-stretch sm:items-center justify-between gap-0 sm:gap-1 py-0 sm:py-1 z-30 shadow-sm shrink-0 overflow-hidden sm:overflow-visible no-scrollbar">
         <div class="flex flex-[2] sm:flex-none items-stretch sm:items-center gap-0 sm:gap-1 shrink-0">
             <button id="btn-toggle-sidebar" type="button" title="Toggle Resources Palette" class="hdr-btn flex-1 sm:flex-none px-0 sm:px-1.5 flex items-center justify-center rounded-none sm:rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 transition active:scale-95">
-                <svg class="w-5 h-5 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
             <button id="btn-sim-toggle" type="button" title="Run / Stop Simulation" class="hdr-btn flex-1 sm:flex-none flex items-center justify-center gap-1 px-0 sm:px-3 rounded-none sm:rounded-xl font-bold text-[11px] sm:text-xs bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-all active:scale-95 shrink-0">
                 <svg id="icon-play" class="w-5 h-5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
@@ -258,17 +323,21 @@
                 <span id="tool-mode-label">select</span>
             </div>
 
-            <div id="wire-color-wrapper" class="relative flex flex-[1.4] sm:flex-none items-center justify-center bg-slate-100 dark:bg-slate-800 border-0 border-x sm:border border-slate-200 dark:border-slate-700 rounded-none sm:rounded-xl px-2 sm:px-2.5 hdr-btn sm:min-w-[44px] shrink-0" title="Active Wire Color: C1 (Red Ctrl)">
-                <span id="wire-color-swatch" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full border-2 border-white dark:border-slate-900 ring-1 ring-slate-400/60 dark:ring-slate-500/70 shadow-sm pointer-events-none shrink-0" style="background: #dc2626;"></span>
-                <select id="wire-color-select" aria-label="Active Wire Color" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+            <div id="wire-color-wrapper" class="relative flex flex-[1.4] sm:flex-none items-center justify-center bg-slate-100 dark:bg-slate-800 border-0 border-x sm:border border-slate-300 dark:border-slate-600 rounded-none sm:rounded-xl hdr-btn sm:min-w-[48px] shrink-0" title="Active Wire Color: C1 (Red Ctrl)">
+                <button id="wire-color-btn" type="button" aria-label="Active Wire Color" aria-haspopup="listbox" aria-expanded="false" aria-controls="wire-color-menu" class="w-full h-full px-2 sm:px-2.5 flex items-center justify-center gap-1 rounded-none sm:rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition active:scale-95">
+                    <span id="wire-color-swatch" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full border-2 border-white dark:border-slate-900 ring-1 ring-slate-500/80 dark:ring-slate-400/75 shadow-sm pointer-events-none shrink-0" style="background: #dc2626;"></span>
+                    <svg class="w-3 h-3 opacity-80 shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div id="wire-color-menu" role="listbox" aria-label="Select Active Wire Color" class="hidden fixed sm:absolute sm:left-1/2 sm:-translate-x-1/2 sm:top-full sm:mt-1.5 w-48 max-h-[70dvh] overflow-y-auto rounded-2xl shadow-2xl border p-1.5 z-50 space-y-0.5"></div>
+                <select id="wire-color-select" aria-hidden="true" tabindex="-1" class="hidden">
                     <option value="L1">L1 (Brown)</option>
                     <option value="L2">L2 (Black)</option>
                     <option value="L3">L3 (Grey)</option>
                     <option value="N">N (Blue)</option>
                     <option value="PE">PE (Grn/Yel)</option>
                     <option value="C1" selected>C1 (Red Ctrl)</option>
-                    <option value="DC+">DC+ (+DC)</option>
-                    <option value="DC-">DC- (-DC)</option>
+                    <option value="DC+">DC+ (Red/Rose)</option>
+                    <option value="DC-">DC- (Cyan/Blue)</option>
                 </select>
             </div>
 
@@ -453,7 +522,7 @@
             <!-- DESKTOP RIGHT-CLICK CONTEXT MENU -->
             <div id="canvas-context-menu" class="hidden fixed z-50 min-w-[205px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl p-1.5 text-xs text-slate-800 dark:text-slate-100 select-none"></div>
 
-            <div class="flex absolute bottom-3 right-3 z-20 items-center bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-slate-200 dark:border-slate-700 rounded-xl shadow-md overflow-hidden">
+            <div id="undo-redo-bar" class="hidden flex absolute bottom-3 right-3 z-10 items-center bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-slate-200 dark:border-slate-700 rounded-xl shadow-md overflow-hidden">
                 <button id="btn-mob-undo" type="button" title="Undo last action (Ctrl+Z)" aria-label="Undo last action" class="touch-target flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 disabled:opacity-40">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
                 </button>
@@ -653,7 +722,7 @@
     <!-- BOTTOM STATUS BAR -->
     <footer class="min-h-[22px] sm:min-h-[28px] bg-white dark:bg-cad-panelDark border-t border-slate-200 dark:border-cad-borderDark flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-slate-500 dark:text-slate-400 z-30 shrink-0">
         <div class="flex items-center gap-3">
-            <span id="status-mode" class="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200">
+            <span class="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200">
                 <span class="w-2 h-2 rounded-full bg-slate-400" id="status-dot"></span>
                 <span id="status-text">EDIT MODE</span>
             </span>
@@ -711,8 +780,8 @@ const WIRE_STYLES = {
     'N':     { name: 'N (Blue)',     color: '#2563eb', activeColor: '#38bdf8', dash: [] },
     'PE':    { name: 'PE (Grn/Yel)', color: '#16a34a', activeColor: '#4ade80', dash: [6, 4] },
     'C1':    { name: 'C1 (Control)', color: '#dc2626', activeColor: '#ff3b30', dash: [] },
-    'DC+':   { name: 'DC+ (+DC)',    color: '#be123c', activeColor: '#fb7185', dash: [] },
-    'DC-':   { name: 'DC- (-DC)',    color: '#0369a1', activeColor: '#38bdf8', dash: [] }
+    'DC+':   { name: 'DC+ (Red/Rose)', color: '#be123c', activeColor: '#fb7185', dash: [] },
+    'DC-':   { name: 'DC- (Cyan/Blue)', color: '#0369a1', activeColor: '#38bdf8', dash: [] }
 };
 
 const COMPONENT_CATEGORIES = [
@@ -1171,7 +1240,6 @@ const state = {
     lastPointerType: null,
     lastWireActionTime: 0,
     inspectorDraft: null,
-    inspectorDirty: false,
     needsSimRender: true,
     simRuntime: {
         coilTimers: {},
@@ -1265,16 +1333,16 @@ function redo() {
 }
 
 function updateHistoryButtons() {
-    const disabledUndo = state.isSimulating || state.historyIndex <= 0;
-    const disabledRedo = state.isSimulating || state.historyIndex >= state.history.length - 1;
-    ['btn-mob-undo'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.disabled = disabledUndo;
-    });
-    ['btn-mob-redo'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.disabled = disabledRedo;
-    });
+    const bar = document.getElementById('undo-redo-bar');
+    const undoBtn = document.getElementById('btn-mob-undo');
+    const redoBtn = document.getElementById('btn-mob-redo');
+    const canUndo = !state.isSimulating && state.historyIndex > 0;
+    const canRedo = !state.isSimulating && state.historyIndex < state.history.length - 1;
+    if (undoBtn) undoBtn.disabled = !canUndo;
+    if (redoBtn) redoBtn.disabled = !canRedo;
+    if (bar) {
+        bar.classList.toggle('hidden', !canUndo && !canRedo);
+    }
 }
 
 let toastTimer = null;
@@ -1348,46 +1416,48 @@ function buildStarterTemplate(key) {
         return {
             name: 'Direct-On-Line (DOL) Starter',
             components: [
-                makeComp('text_label', 'TITLE', 340, 20, { comment: 'IEC 60617 DIRECT-ON-LINE (DOL) MOTOR STARTER' }),
+                makeComp('text_label', 'TITLE', 380, 20, { comment: 'IEC 60617 DIRECT-ON-LINE (DOL) MOTOR STARTER' }),
                 makeComp('supply_3p_n_pe', 'X1', 180, 60),
-                makeComp('mcb_3p', 'Q1', 160, 160),
-                makeComp('contactor_3p', 'KM1', 160, 280),
-                makeComp('motor_3p', 'M1', 160, 400),
+                makeComp('mcb_3p', 'Q1', 160, 180),
+                makeComp('contactor_3p', 'KM1', 160, 300),
+                makeComp('motor_3p', 'M1', 160, 420),
 
-                makeComp('mcb_1p', 'F1', 360, 140),
-                makeComp('overload_relay', 'F3', 380, 240, { linkedMotor: 'M1', tripDelay: 2.0 }),
-                makeComp('pb_nc', 'S1', 360, 340, { comment: 'STOP' }),
-                makeComp('pb_no', 'S2', 360, 440, { comment: 'START' }),
-                makeComp('aux_no', 'KM1', 440, 440, { comment: 'SEAL-IN' }),
-                makeComp('coil', 'KM1', 360, 540),
-                makeComp('pilot_lamp', 'H1', 480, 540, { color: '#22c55e', comment: 'RUN' }),
-                makeComp('pilot_lamp', 'H2', 560, 340, { color: '#ef4444', comment: 'TRIP' })
+                makeComp('mcb_1p', 'F1', 400, 180),
+                makeComp('overload_relay', 'F3', 420, 300, { linkedMotor: 'M1', tripDelay: 2.0 }),
+                makeComp('pb_nc', 'S1', 400, 420, { comment: 'STOP' }),
+                makeComp('pb_no', 'S2', 400, 540, { comment: 'START' }),
+                makeComp('aux_no', 'KM1', 480, 540, { comment: 'SEAL-IN' }),
+                makeComp('coil', 'KM1', 400, 660),
+                makeComp('pilot_lamp', 'H1', 520, 660, { color: '#22c55e', comment: 'RUN' }),
+                makeComp('pilot_lamp', 'H2', 600, 420, { color: '#ef4444', comment: 'TRIP' })
             ],
             wires: [
-                makeWire('L1', [[140, 80], [140, 120]]),
-                makeWire('L2', [[160, 80], [160, 120]]),
-                makeWire('L3', [[180, 80], [180, 120]]),
-                makeWire('L1', [[140, 200], [140, 240]]),
-                makeWire('L2', [[160, 200], [160, 240]]),
-                makeWire('L3', [[180, 200], [180, 240]]),
-                makeWire('L1', [[140, 320], [140, 360]]),
-                makeWire('L2', [[160, 320], [160, 360]]),
-                makeWire('L3', [[180, 320], [180, 360]]),
-                makeWire('PE', [[220, 80], [220, 400], [200, 400]]),
+                // 3-phase power circuit
+                makeWire('L1', [[140, 80], [140, 140]]),
+                makeWire('L2', [[160, 80], [160, 140]]),
+                makeWire('L3', [[180, 80], [180, 140]]),
+                makeWire('L1', [[140, 220], [140, 260]]),
+                makeWire('L2', [[160, 220], [160, 260]]),
+                makeWire('L3', [[180, 220], [180, 260]]),
+                makeWire('L1', [[140, 340], [140, 380]]),
+                makeWire('L2', [[160, 340], [160, 380]]),
+                makeWire('L3', [[180, 340], [180, 380]]),
+                makeWire('PE', [[220, 80], [220, 420], [200, 420]]),
 
-                makeWire('L1', [[140, 100], [360, 100]]),
-                makeWire('C1', [[360, 180], [360, 200]]),
-                makeWire('C1', [[360, 280], [360, 300]]),
-                makeWire('C1', [[360, 380], [360, 400]]),
-                makeWire('C1', [[360, 390], [440, 390], [440, 400]]),
-                makeWire('C1', [[360, 480], [360, 500]]),
-                makeWire('C1', [[440, 480], [440, 490], [360, 490]]),
-                makeWire('C1', [[360, 490], [480, 490], [480, 500]]),
-                makeWire('C1', [[360, 190], [400, 190], [400, 200]]),
-                makeWire('C1', [[400, 280], [560, 280], [560, 300]]),
-                makeWire('N', [[200, 80], [200, 620], [360, 620], [360, 580]]),
-                makeWire('N', [[360, 620], [480, 620], [480, 580]]),
-                makeWire('N', [[480, 620], [560, 620], [560, 380]])
+                // Control feed (L1) & return bus (N, routed clear of M1 and PE)
+                makeWire('L1', [[140, 120], [400, 120], [400, 140]]),
+                makeWire('C1', [[400, 220], [400, 260]]),
+                makeWire('C1', [[400, 240], [440, 240], [440, 260]]),
+                makeWire('C1', [[400, 340], [400, 380]]),
+                makeWire('C1', [[440, 340], [600, 340], [600, 380]]),
+                makeWire('C1', [[400, 460], [400, 500]]),
+                makeWire('C1', [[400, 480], [480, 480], [480, 500]]),
+                makeWire('C1', [[400, 580], [400, 620]]),
+                makeWire('C1', [[480, 580], [480, 600], [400, 600]]),
+                makeWire('C1', [[480, 600], [520, 600], [520, 620]]),
+                makeWire('N', [[200, 80], [200, 100], [260, 100], [260, 740], [400, 740], [400, 700]]),
+                makeWire('N', [[400, 740], [520, 740], [520, 700]]),
+                makeWire('N', [[520, 740], [600, 740], [600, 460]])
             ]
         };
     }
@@ -1396,57 +1466,65 @@ function buildStarterTemplate(key) {
         return {
             name: 'Forward / Reverse Interlocked Starter',
             components: [
-                makeComp('text_label', 'TITLE', 360, 20, { comment: 'FORWARD / REVERSE REVERSING STARTER WITH INTERLOCK' }),
+                makeComp('text_label', 'TITLE', 420, 20, { comment: 'FORWARD / REVERSE REVERSING STARTER WITH INTERLOCK' }),
                 makeComp('supply_3p_n_pe', 'X1', 180, 60),
-                makeComp('mcb_3p', 'Q1', 160, 160),
-                makeComp('contactor_3p', 'KM1', 160, 280, { comment: 'FWD' }),
-                makeComp('contactor_3p', 'KM2', 260, 280, { comment: 'REV' }),
-                makeComp('motor_3p', 'M1', 160, 420),
+                makeComp('mcb_3p', 'Q1', 160, 180),
+                makeComp('contactor_3p', 'KM1', 160, 340, { comment: 'FWD' }),
+                makeComp('contactor_3p', 'KM2', 280, 340, { comment: 'REV' }),
+                makeComp('motor_3p', 'M1', 160, 540),
 
-                makeComp('mcb_1p', 'F1', 420, 120),
-                makeComp('pb_nc', 'S1', 420, 220, { comment: 'STOP' }),
-                makeComp('pb_no', 'S2', 420, 320, { comment: 'FWD' }),
-                makeComp('aux_no', 'KM1', 480, 320),
-                makeComp('aux_nc', 'KM2', 420, 420),
-                makeComp('coil', 'KM1', 420, 520, { comment: 'FWD' }),
+                makeComp('mcb_1p', 'F1', 460, 180),
+                makeComp('pb_nc', 'S1', 460, 300, { comment: 'STOP' }),
+                makeComp('pb_no', 'S2', 460, 420, { comment: 'FWD' }),
+                makeComp('aux_no', 'KM1', 540, 420),
+                makeComp('aux_nc', 'KM2', 460, 540),
+                makeComp('coil', 'KM1', 460, 660, { comment: 'FWD' }),
 
-                makeComp('pb_no', 'S3', 560, 320, { comment: 'REV' }),
-                makeComp('aux_no', 'KM2', 620, 320),
-                makeComp('aux_nc', 'KM1', 560, 420),
-                makeComp('coil', 'KM2', 560, 520, { comment: 'REV' })
+                makeComp('pb_no', 'S3', 620, 420, { comment: 'REV' }),
+                makeComp('aux_no', 'KM2', 700, 420),
+                makeComp('aux_nc', 'KM1', 620, 540),
+                makeComp('coil', 'KM2', 620, 660, { comment: 'REV' })
             ],
             wires: [
-                makeWire('L1', [[140, 80], [140, 120]]),
-                makeWire('L2', [[160, 80], [160, 120]]),
-                makeWire('L3', [[180, 80], [180, 120]]),
-                makeWire('L1', [[140, 200], [140, 240]]),
-                makeWire('L2', [[160, 200], [160, 240]]),
-                makeWire('L3', [[180, 200], [180, 240]]),
-                makeWire('L1', [[140, 210], [240, 210], [240, 240]]),
-                makeWire('L2', [[160, 220], [260, 220], [260, 240]]),
-                makeWire('L3', [[180, 230], [280, 230], [280, 240]]),
-                makeWire('L1', [[140, 320], [140, 380]]),
-                makeWire('L2', [[160, 320], [160, 380]]),
-                makeWire('L3', [[180, 320], [180, 380]]),
-                makeWire('L3', [[280, 320], [280, 340], [140, 340]]),
-                makeWire('L2', [[260, 320], [260, 350], [160, 350]]),
-                makeWire('L1', [[240, 320], [240, 360], [180, 360]]),
-                makeWire('PE', [[220, 80], [220, 420], [200, 420]]),
+                // 3-phase supply to Q1 and KM1
+                makeWire('L1', [[140, 80], [140, 140]]),
+                makeWire('L2', [[160, 80], [160, 140]]),
+                makeWire('L3', [[180, 80], [180, 140]]),
+                makeWire('L1', [[140, 220], [140, 300]]),
+                makeWire('L2', [[160, 220], [160, 300]]),
+                makeWire('L3', [[180, 220], [180, 300]]),
 
-                makeWire('L1', [[140, 100], [420, 100], [420, 80]]),
-                makeWire('C1', [[420, 160], [420, 180]]),
-                makeWire('C1', [[420, 260], [420, 280]]),
-                makeWire('C1', [[420, 270], [480, 270], [480, 280]]),
-                makeWire('C1', [[480, 270], [560, 270], [560, 280]]),
-                makeWire('C1', [[560, 270], [620, 270], [620, 280]]),
-                makeWire('C1', [[420, 360], [420, 380]]),
-                makeWire('C1', [[480, 360], [480, 370], [420, 370]]),
-                makeWire('C1', [[420, 460], [420, 480]]),
-                makeWire('C1', [[560, 360], [560, 380]]),
-                makeWire('C1', [[620, 360], [620, 370], [560, 370]]),
-                makeWire('C1', [[560, 460], [560, 480]]),
-                makeWire('N', [[200, 80], [200, 600], [420, 600], [420, 560]]),
-                makeWire('N', [[420, 600], [560, 600], [560, 560]])
+                // Parallel feed to KM2 (on 20px grid lanes)
+                makeWire('L1', [[140, 240], [260, 240], [260, 300]]),
+                makeWire('L2', [[160, 260], [280, 260], [280, 300]]),
+                makeWire('L3', [[180, 280], [300, 280], [300, 300]]),
+
+                // Forward output to motor
+                makeWire('L1', [[140, 380], [140, 500]]),
+                makeWire('L2', [[160, 380], [160, 500]]),
+                makeWire('L3', [[180, 380], [180, 500]]),
+
+                // Reverse output swaps L1 and L3 (clean 20px lanes)
+                makeWire('L3', [[300, 380], [300, 420], [140, 420]]),
+                makeWire('L2', [[280, 380], [280, 440], [160, 440]]),
+                makeWire('L1', [[260, 380], [260, 460], [180, 460]]),
+                makeWire('PE', [[220, 80], [220, 540], [200, 540]]),
+
+                // Control circuit (L1 tap routed above F1, N bus routed clear at x=360)
+                makeWire('L1', [[140, 120], [460, 120], [460, 140]]),
+                makeWire('C1', [[460, 220], [460, 260]]),
+                makeWire('C1', [[460, 340], [460, 380]]),
+                makeWire('C1', [[460, 360], [540, 360], [540, 380]]),
+                makeWire('C1', [[540, 360], [620, 360], [620, 380]]),
+                makeWire('C1', [[620, 360], [700, 360], [700, 380]]),
+                makeWire('C1', [[460, 460], [460, 500]]),
+                makeWire('C1', [[540, 460], [540, 480], [460, 480]]),
+                makeWire('C1', [[460, 580], [460, 620]]),
+                makeWire('C1', [[620, 460], [620, 500]]),
+                makeWire('C1', [[700, 460], [700, 480], [620, 480]]),
+                makeWire('C1', [[620, 580], [620, 620]]),
+                makeWire('N', [[200, 80], [200, 100], [360, 100], [360, 740], [460, 740], [460, 700]]),
+                makeWire('N', [[460, 740], [620, 740], [620, 700]])
             ]
         };
     }
@@ -1455,70 +1533,76 @@ function buildStarterTemplate(key) {
         return {
             name: 'Automatic Star-Delta (Y-Δ) Starter',
             components: [
-                makeComp('text_label', 'TITLE', 440, 20, { comment: 'AUTOMATIC STAR-DELTA (Y-Δ) REDUCED VOLTAGE STARTER' }),
+                makeComp('text_label', 'TITLE', 480, 20, { comment: 'AUTOMATIC STAR-DELTA (Y-Δ) REDUCED VOLTAGE STARTER' }),
                 makeComp('supply_3p_n_pe', 'X1', 180, 60),
-                makeComp('mcb_3p', 'Q1', 160, 160),
-                makeComp('contactor_3p', 'KM1', 160, 280, { comment: 'MAIN' }),
-                makeComp('motor_3p_sd', 'M1', 160, 420),
-                makeComp('contactor_3p', 'KM3', 300, 340, { comment: 'DELTA' }),
-                makeComp('contactor_3p', 'KM2', 400, 340, { comment: 'STAR' }),
+                makeComp('mcb_3p', 'Q1', 160, 180),
+                makeComp('contactor_3p', 'KM1', 160, 340, { comment: 'MAIN' }),
+                makeComp('motor_3p_sd', 'M1', 160, 480),
+                makeComp('contactor_3p', 'KM3', 300, 380, { comment: 'DELTA' }),
+                makeComp('contactor_3p', 'KM2', 420, 380, { comment: 'STAR' }),
 
-                makeComp('mcb_1p', 'F1', 520, 120),
-                makeComp('pb_nc', 'S1', 520, 220, { comment: 'STOP' }),
-                makeComp('pb_no', 'S2', 520, 320, { comment: 'START' }),
-                makeComp('aux_no', 'KM1', 580, 320),
-                makeComp('coil', 'KM1', 520, 540, { comment: 'MAIN' }),
-                makeComp('coil_ton', 'KT1', 600, 540, { delay: 3.0, comment: 'Y→Δ' }),
-                makeComp('contact_ton_nc', 'KT1', 680, 360),
-                makeComp('aux_nc', 'KM3', 680, 450),
-                makeComp('coil', 'KM2', 680, 540, { comment: 'STAR' }),
-                makeComp('contact_ton_no', 'KT1', 780, 360),
-                makeComp('aux_nc', 'KM2', 780, 450),
-                makeComp('coil', 'KM3', 780, 540, { comment: 'DELTA' })
+                makeComp('mcb_1p', 'F1', 560, 180),
+                makeComp('pb_nc', 'S1', 560, 300, { comment: 'STOP' }),
+                makeComp('pb_no', 'S2', 560, 420, { comment: 'START' }),
+                makeComp('aux_no', 'KM1', 640, 420),
+                makeComp('coil', 'KM1', 560, 720, { comment: 'MAIN' }),
+                makeComp('coil_ton', 'KT1', 640, 720, { delay: 3.0, comment: 'Y→Δ' }),
+                makeComp('contact_ton_nc', 'KT1', 740, 480),
+                makeComp('aux_nc', 'KM3', 740, 600),
+                makeComp('coil', 'KM2', 740, 720, { comment: 'STAR' }),
+                makeComp('contact_ton_no', 'KT1', 840, 480),
+                makeComp('aux_nc', 'KM2', 840, 600),
+                makeComp('coil', 'KM3', 840, 720, { comment: 'DELTA' })
             ],
             wires: [
-                makeWire('L1', [[140, 80], [140, 120]]),
-                makeWire('L2', [[160, 80], [160, 120]]),
-                makeWire('L3', [[180, 80], [180, 120]]),
-                makeWire('L1', [[140, 200], [140, 240]]),
-                makeWire('L2', [[160, 200], [160, 240]]),
-                makeWire('L3', [[180, 200], [180, 240]]),
-                makeWire('L1', [[140, 320], [140, 380]]),
-                makeWire('L2', [[160, 320], [160, 380]]),
-                makeWire('L3', [[180, 320], [180, 380]]),
+                // 3-phase supply to Q1, KM1, and M1 top windings
+                makeWire('L1', [[140, 80], [140, 140]]),
+                makeWire('L2', [[160, 80], [160, 140]]),
+                makeWire('L3', [[180, 80], [180, 140]]),
+                makeWire('L1', [[140, 220], [140, 300]]),
+                makeWire('L2', [[160, 220], [160, 300]]),
+                makeWire('L3', [[180, 220], [180, 300]]),
+                makeWire('L1', [[140, 380], [140, 440]]),
+                makeWire('L2', [[160, 380], [160, 440]]),
+                makeWire('L3', [[180, 380], [180, 440]]),
 
-                makeWire('L1', [[140, 210], [280, 210], [280, 300]]),
-                makeWire('L2', [[160, 220], [300, 220], [300, 300]]),
-                makeWire('L3', [[180, 230], [320, 230], [320, 300]]),
+                // Feed to Delta contactor KM3 (clean 20px grid lanes)
+                makeWire('L1', [[140, 240], [280, 240], [280, 340]]),
+                makeWire('L2', [[160, 260], [300, 260], [300, 340]]),
+                makeWire('L3', [[180, 280], [320, 280], [320, 340]]),
 
-                makeWire('L1', [[140, 460], [140, 480], [280, 480], [280, 380]]),
-                makeWire('L2', [[160, 460], [160, 490], [300, 490], [300, 380]]),
-                makeWire('L3', [[180, 460], [180, 500], [320, 500], [320, 380]]),
+                // Motor bottom windings to KM3 and Star bridge KM2 (20px grid lanes)
+                makeWire('L1', [[140, 520], [140, 560], [280, 560], [280, 420]]),
+                makeWire('L2', [[160, 520], [160, 580], [300, 580], [300, 420]]),
+                makeWire('L3', [[180, 520], [180, 600], [320, 600], [320, 420]]),
 
-                makeWire('C1', [[380, 300], [400, 300]]),
-                makeWire('C1', [[400, 300], [420, 300]]),
+                // Star point shorting bar at top of KM2
+                makeWire('C1', [[400, 340], [420, 340]]),
+                makeWire('C1', [[420, 340], [440, 340]]),
 
-                makeWire('L1', [[380, 380], [380, 480], [280, 480]]),
-                makeWire('L2', [[400, 380], [400, 490], [300, 490]]),
-                makeWire('L3', [[420, 380], [420, 500], [320, 500]]),
+                // Star contactor KM2 to motor bottom bus
+                makeWire('L1', [[400, 420], [400, 560], [280, 560]]),
+                makeWire('L2', [[420, 420], [420, 580], [300, 580]]),
+                makeWire('L3', [[440, 420], [440, 600], [320, 600]]),
 
-                makeWire('L1', [[140, 100], [520, 100], [520, 80]]),
-                makeWire('C1', [[520, 160], [520, 180]]),
-                makeWire('C1', [[520, 260], [520, 280]]),
-                makeWire('C1', [[520, 270], [580, 270], [580, 280]]),
-                makeWire('C1', [[520, 360], [520, 500]]),
-                makeWire('C1', [[580, 360], [580, 380], [520, 380]]),
-                makeWire('C1', [[520, 380], [600, 380], [600, 500]]),
-                makeWire('C1', [[600, 380], [680, 380], [680, 320]]),
-                makeWire('C1', [[680, 320], [780, 320]]),
-                makeWire('C1', [[680, 400], [680, 410]]),
-                makeWire('C1', [[680, 490], [680, 500]]),
-                makeWire('C1', [[780, 400], [780, 410]]),
-                makeWire('C1', [[780, 490], [780, 500]]),
-                makeWire('N', [[200, 80], [200, 620], [520, 620], [520, 580]]),
-                makeWire('N', [[520, 620], [600, 620], [600, 580]]),
-                makeWire('N', [[600, 620], [680, 620], [680, 580]]),
-                makeWire('N', [[680, 620], [780, 620], [780, 580]])
+                // Control circuit (clean 20px grid, zero body crossings, N routed safely at x=500)
+                makeWire('L1', [[140, 120], [560, 120], [560, 140]]),
+                makeWire('C1', [[560, 220], [560, 260]]),
+                makeWire('C1', [[560, 340], [560, 380]]),
+                makeWire('C1', [[560, 360], [640, 360], [640, 380]]),
+                makeWire('C1', [[560, 460], [560, 680]]),
+                makeWire('C1', [[640, 460], [640, 480], [560, 480]]),
+                makeWire('C1', [[560, 500], [640, 500], [640, 680]]),
+                makeWire('C1', [[640, 500], [680, 500], [680, 420], [740, 420], [740, 440]]),
+                makeWire('C1', [[740, 420], [840, 420], [840, 440]]),
+                makeWire('C1', [[740, 520], [740, 560]]),
+                makeWire('C1', [[740, 640], [740, 680]]),
+                makeWire('C1', [[840, 520], [840, 560]]),
+                makeWire('C1', [[840, 640], [840, 680]]),
+                makeWire('N', [[200, 80], [200, 100], [500, 100], [500, 800], [560, 800], [560, 760]]),
+                makeWire('N', [[560, 800], [640, 800], [640, 760]]),
+                makeWire('N', [[640, 800], [740, 800], [740, 760]]),
+                makeWire('N', [[740, 800], [840, 800], [840, 760]])
             ]
         };
     }
@@ -1526,57 +1610,65 @@ function buildStarterTemplate(key) {
     return {
         name: '2-Speed Motor Control (LOW / HIGH)',
         components: [
-            makeComp('text_label', 'TITLE', 380, 20, { comment: '2-SPEED SEPARATE WINDING MOTOR CONTROL (LOW / HIGH)' }),
+            makeComp('text_label', 'TITLE', 440, 20, { comment: '2-SPEED SEPARATE WINDING MOTOR CONTROL (LOW / HIGH)' }),
             makeComp('supply_3p_n_pe', 'X1', 180, 60),
-            makeComp('mcb_3p', 'Q1', 160, 160),
-            makeComp('contactor_3p', 'KM1', 160, 280, { comment: 'LOW' }),
-            makeComp('contactor_3p', 'KM2', 280, 280, { comment: 'HIGH' }),
-            makeComp('motor_3p_2spd', 'M1', 160, 420),
+            makeComp('mcb_3p', 'Q1', 160, 180),
+            makeComp('contactor_3p', 'KM1', 160, 340, { comment: 'LOW' }),
+            makeComp('contactor_3p', 'KM2', 280, 340, { comment: 'HIGH' }),
+            makeComp('motor_3p_2spd', 'M1', 160, 480),
 
-            makeComp('mcb_1p', 'F1', 440, 120),
-            makeComp('pb_nc', 'S1', 440, 220, { comment: 'STOP' }),
-            makeComp('pb_no', 'S2', 440, 320, { comment: 'LOW' }),
-            makeComp('aux_no', 'KM1', 500, 320),
-            makeComp('aux_nc', 'KM2', 440, 420),
-            makeComp('coil', 'KM1', 440, 520, { comment: 'LOW' }),
+            makeComp('mcb_1p', 'F1', 480, 180),
+            makeComp('pb_nc', 'S1', 480, 300, { comment: 'STOP' }),
+            makeComp('pb_no', 'S2', 480, 420, { comment: 'LOW' }),
+            makeComp('aux_no', 'KM1', 560, 420),
+            makeComp('aux_nc', 'KM2', 480, 540),
+            makeComp('coil', 'KM1', 480, 660, { comment: 'LOW' }),
 
-            makeComp('pb_no', 'S3', 580, 320, { comment: 'HIGH' }),
-            makeComp('aux_no', 'KM2', 640, 320),
-            makeComp('aux_nc', 'KM1', 580, 420),
-            makeComp('coil', 'KM2', 580, 520, { comment: 'HIGH' })
+            makeComp('pb_no', 'S3', 640, 420, { comment: 'HIGH' }),
+            makeComp('aux_no', 'KM2', 720, 420),
+            makeComp('aux_nc', 'KM1', 640, 540),
+            makeComp('coil', 'KM2', 640, 660, { comment: 'HIGH' })
         ],
         wires: [
-            makeWire('L1', [[140, 80], [140, 120]]),
-            makeWire('L2', [[160, 80], [160, 120]]),
-            makeWire('L3', [[180, 80], [180, 120]]),
-            makeWire('L1', [[140, 200], [140, 240]]),
-            makeWire('L2', [[160, 200], [160, 240]]),
-            makeWire('L3', [[180, 200], [180, 240]]),
-            makeWire('L1', [[140, 210], [260, 210], [260, 240]]),
-            makeWire('L2', [[160, 220], [280, 220], [280, 240]]),
-            makeWire('L3', [[180, 230], [300, 230], [300, 240]]),
-            makeWire('L1', [[140, 320], [140, 380]]),
-            makeWire('L2', [[160, 320], [160, 380]]),
-            makeWire('L3', [[180, 320], [180, 380]]),
-            makeWire('L1', [[260, 320], [260, 490], [140, 490], [140, 460]]),
-            makeWire('L2', [[280, 320], [280, 500], [160, 500], [160, 460]]),
-            makeWire('L3', [[300, 320], [300, 510], [180, 510], [180, 460]]),
-            makeWire('PE', [[220, 80], [220, 420], [200, 420]]),
+            // 3-phase supply to Q1 and KM1
+            makeWire('L1', [[140, 80], [140, 140]]),
+            makeWire('L2', [[160, 80], [160, 140]]),
+            makeWire('L3', [[180, 80], [180, 140]]),
+            makeWire('L1', [[140, 220], [140, 300]]),
+            makeWire('L2', [[160, 220], [160, 300]]),
+            makeWire('L3', [[180, 220], [180, 300]]),
 
-            makeWire('L1', [[140, 100], [440, 100], [440, 80]]),
-            makeWire('C1', [[440, 160], [440, 180]]),
-            makeWire('C1', [[440, 260], [440, 280]]),
-            makeWire('C1', [[440, 270], [500, 270], [500, 280]]),
-            makeWire('C1', [[500, 270], [580, 270], [580, 280]]),
-            makeWire('C1', [[580, 270], [640, 270], [640, 280]]),
-            makeWire('C1', [[440, 360], [440, 380]]),
-            makeWire('C1', [[500, 360], [500, 370], [440, 370]]),
-            makeWire('C1', [[440, 460], [440, 480]]),
-            makeWire('C1', [[580, 360], [580, 380]]),
-            makeWire('C1', [[640, 360], [640, 370], [580, 370]]),
-            makeWire('C1', [[580, 460], [580, 480]]),
-            makeWire('N', [[200, 80], [200, 600], [440, 600], [440, 560]]),
-            makeWire('N', [[440, 600], [580, 600], [580, 560]])
+            // Parallel feed to HIGH contactor KM2 (clean 20px grid lanes)
+            makeWire('L1', [[140, 240], [260, 240], [260, 300]]),
+            makeWire('L2', [[160, 260], [280, 260], [280, 300]]),
+            makeWire('L3', [[180, 280], [300, 280], [300, 300]]),
+
+            // LOW winding feed (1U/1V/1W)
+            makeWire('L1', [[140, 380], [140, 440]]),
+            makeWire('L2', [[160, 380], [160, 440]]),
+            makeWire('L3', [[180, 380], [180, 440]]),
+
+            // HIGH winding feed (2U/2V/2W on clean 20px grid lanes)
+            makeWire('L1', [[260, 380], [260, 560], [140, 560], [140, 520]]),
+            makeWire('L2', [[280, 380], [280, 580], [160, 580], [160, 520]]),
+            makeWire('L3', [[300, 380], [300, 600], [180, 600], [180, 520]]),
+            makeWire('PE', [[220, 80], [220, 480], [200, 480]]),
+
+            // Control circuit (L1 tap routed above F1, N bus routed clear at x=380)
+            makeWire('L1', [[140, 120], [480, 120], [480, 140]]),
+            makeWire('C1', [[480, 220], [480, 260]]),
+            makeWire('C1', [[480, 340], [480, 380]]),
+            makeWire('C1', [[480, 360], [560, 360], [560, 380]]),
+            makeWire('C1', [[560, 360], [640, 360], [640, 380]]),
+            makeWire('C1', [[640, 360], [720, 360], [720, 380]]),
+            makeWire('C1', [[480, 460], [480, 500]]),
+            makeWire('C1', [[560, 460], [560, 480], [480, 480]]),
+            makeWire('C1', [[480, 580], [480, 620]]),
+            makeWire('C1', [[640, 460], [640, 500]]),
+            makeWire('C1', [[720, 460], [720, 480], [640, 480]]),
+            makeWire('C1', [[640, 580], [640, 620]]),
+            makeWire('N', [[200, 80], [200, 100], [380, 100], [380, 740], [480, 740], [480, 700]]),
+            makeWire('N', [[480, 740], [640, 740], [640, 700]])
         ]
     };
 }
@@ -2007,7 +2099,7 @@ function findComponentAt(wx, wy, extraPad = null) {
         if (!def) continue;
         const size = def.isLabel ? getLabelBubbleSize(comp) : def;
         const rot = ((comp.rotation || 0) % 180 + 180) % 180;
-        const pad = extraPad !== null ? extraPad : (isTouchDevice() ? 4 : 4);
+        const pad = extraPad !== null ? extraPad : 4;
         const hw = (rot === 0 ? size.width : size.height) / 2 + pad;
         const hh = (rot === 0 ? size.height : size.width) / 2 + pad;
         if (Math.abs(wx - comp.x) <= hw && Math.abs(wy - comp.y) <= hh) {
@@ -2374,7 +2466,8 @@ function scoreWireRoute(pts, ownTermKeys, allTerms, foreignVertices, foreignSegm
         const dx = Math.sign(pts[1].x - pts[0].x);
         const dy = Math.sign(pts[1].y - pts[0].y);
         if (dx === -startDir.dx && dy === -startDir.dy) {
-            score += 600;
+            // Penalize exiting straight back across an adjacent terminal along the component's face
+            score += 2600;
         } else if (dx !== startDir.dx || dy !== startDir.dy) {
             score += 120;
         }
@@ -2385,12 +2478,6 @@ function scoreWireRoute(pts, ownTermKeys, allTerms, foreignVertices, foreignSegm
         const p2 = pts[i + 1];
         if (p1.x !== p2.x && p1.y !== p2.y) score += 100000;
         totalLen += Math.abs(p2.x - p1.x) + Math.abs(p2.y - p1.y);
-
-        // 0. Never exit straight across an adjacent terminal along the component's face
-        if (i === 0 && startDir && (p2.x !== p1.x || p2.y !== p1.y)) {
-            const dx = Math.sign(p2.x - p1.x), dy = Math.sign(p2.y - p1.y);
-            if (dx === -startDir.dx && dy === -startDir.dy) score += 2000;
-        }
         // 1. Never pass through ANY other component terminal
         for (const t of allTerms) {
             const tk = `${t.x},${t.y}`;
@@ -2961,8 +3048,8 @@ function buildElectricalGraph() {
             const def = CATALOG[comp.type];
             if (!def || !def.isTransformer) continue;
             const tMap = compTermKeys.get(comp.id);
-            const rH1 = graphCheckRoot(find, tMap['H1']);
-            const rH2 = graphCheckRoot(find, tMap['H2']);
+            const rH1 = tMap['H1'] ? find(tMap['H1']) : null;
+            const rH2 = tMap['H2'] ? find(tMap['H2']) : null;
             const priInfo = evaluatePotentialPair(
                 nodePotentials[rH1], nodePotentials[rH2],
                 nodeVoltages[rH1], nodeVoltages[rH2],
@@ -3053,10 +3140,6 @@ function buildElectricalGraph() {
         nodeLineVoltages,
         energizedRoots
     };
-}
-
-function graphCheckRoot(findFn, k) {
-    return k ? findFn(k) : null;
 }
 
 function evaluatePotentialPair(potsA, potsB, vA = 0, vB = 0, llA = 0, llB = 0) {
@@ -5303,7 +5386,6 @@ function openCanvasContextMenu(clientX, clientY) {
 }
 
 function setInspectorDirty(dirty) {
-    state.inspectorDirty = dirty;
     const badge = document.getElementById('prop-dirty-badge');
     const applyBtn = document.getElementById('prop-btn-apply');
     if (badge) badge.classList.toggle('hidden', !dirty);
@@ -5804,9 +5886,7 @@ function setupCanvasInteractions() {
         }
     });
 
-    let leftLongPressTimer = null;
     let middleLongPressTimer = null;
-    let pendingLeftPan = null;
     let pendingMiddleMarquee = null;
     let pressStartTime = 0;
     let contextMenuOpenedForPress = false;
@@ -5814,15 +5894,10 @@ function setupCanvasInteractions() {
     let lastWireTap = null;
 
     function clearLongPressTimers() {
-        if (leftLongPressTimer) {
-            clearTimeout(leftLongPressTimer);
-            leftLongPressTimer = null;
-        }
         if (middleLongPressTimer) {
             clearTimeout(middleLongPressTimer);
             middleLongPressTimer = null;
         }
-        pendingLeftPan = null;
         pendingMiddleMarquee = null;
     }
 
@@ -6378,13 +6453,6 @@ function setupCanvasInteractions() {
                     additive: pendingMiddleMarquee.additive
                 };
                 canvas.style.cursor = 'crosshair';
-                clearLongPressTimers();
-            }
-        }
-
-        if (pendingLeftPan) {
-            const movedPx = Math.hypot(e.clientX - pendingLeftPan.clientX, e.clientY - pendingLeftPan.clientY);
-            if (movedPx > 8) {
                 clearLongPressTimers();
             }
         }
@@ -7222,7 +7290,14 @@ window.addEventListener('load', () => {
         const fileBtn = document.getElementById('btn-file-menu');
         if (fileMenu && !fileMenu.classList.contains('hidden')) {
             if (!fileMenu.contains(e.target) && (!fileBtn || !fileBtn.contains(e.target))) {
-                fileMenu.classList.add('hidden');
+                closeFileMenu();
+            }
+        }
+        const wireMenu = document.getElementById('wire-color-menu');
+        const wireWrapper = document.getElementById('wire-color-wrapper');
+        if (wireMenu && !wireMenu.classList.contains('hidden')) {
+            if (!wireWrapper || !wireWrapper.contains(e.target)) {
+                closeWireColorMenu();
             }
         }
         const inspPanel = document.getElementById('properties-panel');
@@ -7248,34 +7323,143 @@ window.addEventListener('load', () => {
         document.getElementById('alert-banner').classList.add('hidden');
     });
 
+    const WIRE_COLOR_OPTIONS = [
+        { value: 'L1', label: 'L1 (Brown)' },
+        { value: 'L2', label: 'L2 (Black)' },
+        { value: 'L3', label: 'L3 (Grey)' },
+        { value: 'N',  label: 'N (Blue)' },
+        { value: 'PE', label: 'PE (Grn/Yel)' },
+        { value: 'C1', label: 'C1 (Red Ctrl)' },
+        { value: 'DC+', label: 'DC+ (Red/Rose)' },
+        { value: 'DC-', label: 'DC- (Cyan/Blue)' }
+    ];
+
+    function getWireSwatchBg(potential) {
+        const ws = WIRE_STYLES[potential] || WIRE_STYLES['C1'];
+        return potential === 'PE'
+            ? 'linear-gradient(135deg, #16a34a 50%, #facc15 50%)'
+            : getWireStrokeColor(ws, state.darkMode);
+    }
+
+    function renderWireColorMenu() {
+        const menu = document.getElementById('wire-color-menu');
+        if (!menu) return;
+        menu.innerHTML = '';
+        for (const opt of WIRE_COLOR_OPTIONS) {
+            const isSelected = state.activeWirePotential === opt.value;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.role = 'option';
+            btn.dataset.value = opt.value;
+            btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            btn.className = 'wire-opt-btn touch-target w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-left transition focus:outline-none';
+            btn.innerHTML = `
+                <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-4 h-4 rounded-full border border-slate-500/70 dark:border-slate-400/70 shadow-xs shrink-0" style="background: ${getWireSwatchBg(opt.value)};"></span>
+                    <span class="truncate">${opt.label}</span>
+                </span>
+                ${isSelected ? '<svg class="w-4 h-4 shrink-0 text-blue-700 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>' : ''}
+            `;
+            btn.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                applyWireColorSelection(opt.value);
+                closeWireColorMenu();
+            });
+            menu.appendChild(btn);
+        }
+    }
+
+    function closeWireColorMenu() {
+        const menu = document.getElementById('wire-color-menu');
+        const btn = document.getElementById('wire-color-btn');
+        if (menu) menu.classList.add('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function openWireColorMenu() {
+        closeFileMenu();
+        const menu = document.getElementById('wire-color-menu');
+        const btn = document.getElementById('wire-color-btn');
+        if (!menu || !btn) return;
+        renderWireColorMenu();
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        const activeBtn = menu.querySelector('[aria-selected="true"]') || menu.querySelector('.wire-opt-btn');
+        if (activeBtn) {
+            activeBtn.focus();
+            activeBtn.scrollIntoView({ block: 'nearest' });
+        }
+    }
+
     function updateWireColorSwatch(potential) {
         const swatch = document.getElementById('wire-color-swatch');
         const wrapper = document.getElementById('wire-color-wrapper');
+        const select = document.getElementById('wire-color-select');
         const ws = WIRE_STYLES[potential] || WIRE_STYLES['C1'];
         if (swatch) {
-            swatch.style.background = potential === 'PE'
-                ? 'linear-gradient(135deg, #16a34a 50%, #facc15 50%)'
-                : getWireStrokeColor(ws, state.darkMode);
+            swatch.style.background = getWireSwatchBg(potential);
         }
         if (wrapper) {
             wrapper.title = `Active Wire Color: ${ws.name}`;
         }
+        if (select && select.value !== potential) {
+            select.value = potential;
+        }
+        renderWireColorMenu();
     }
-    updateWireColorSwatch(state.activeWirePotential);
 
-    document.getElementById('wire-color-select').addEventListener('change', (e) => {
-        state.activeWirePotential = e.target.value;
-        updateWireColorSwatch(e.target.value);
+    function applyWireColorSelection(potential) {
+        state.activeWirePotential = potential;
+        updateWireColorSwatch(potential);
         if (state.selectedIds.size === 1 && !state.isSimulating) {
             const selId = Array.from(state.selectedIds)[0];
             const wire = state.wires.find(w => w.id === selId);
             if (wire) {
-                wire.potential = e.target.value;
+                wire.potential = potential;
                 pushHistory();
                 refreshInspectorIfOpen();
             }
         }
         render();
+    }
+
+    updateWireColorSwatch(state.activeWirePotential);
+
+    const wireColorBtn = document.getElementById('wire-color-btn');
+    if (wireColorBtn) {
+        wireColorBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const menu = document.getElementById('wire-color-menu');
+            if (menu && menu.classList.contains('hidden')) openWireColorMenu();
+            else closeWireColorMenu();
+        });
+    }
+
+    const wireColorMenu = document.getElementById('wire-color-menu');
+    if (wireColorMenu) {
+        wireColorMenu.addEventListener('keydown', (e) => {
+            const items = Array.from(wireColorMenu.querySelectorAll('.wire-opt-btn'));
+            if (items.length === 0) return;
+            const curIdx = items.indexOf(document.activeElement);
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                e.stopPropagation();
+                items[(curIdx + 1) % items.length].focus();
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                e.stopPropagation();
+                items[(curIdx - 1 + items.length) % items.length].focus();
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                e.stopPropagation();
+                closeWireColorMenu();
+                if (wireColorBtn) wireColorBtn.focus();
+            }
+        });
+    }
+
+    document.getElementById('wire-color-select').addEventListener('change', (e) => {
+        applyWireColorSelection(e.target.value);
     });
 
     document.getElementById('btn-mob-undo').addEventListener('click', undo);
@@ -7338,6 +7522,7 @@ window.addEventListener('load', () => {
     function applyTheme(isDark, rerender = true) {
         state.darkMode = !!isDark;
         document.documentElement.classList.toggle('dark', state.darkMode);
+        document.documentElement.style.colorScheme = state.darkMode ? 'dark' : 'light';
         const sun = document.getElementById('icon-sun');
         const moon = document.getElementById('icon-moon');
         if (sun) sun.classList.toggle('hidden', !state.darkMode);
@@ -7411,6 +7596,7 @@ window.addEventListener('load', () => {
         const menu = document.getElementById('menu-file');
         const willOpen = menu.classList.contains('hidden');
         if (willOpen) {
+            closeWireColorMenu();
             menu.classList.remove('hidden');
             updateFileMenuHighlight(0);
         } else {
@@ -7420,13 +7606,13 @@ window.addEventListener('load', () => {
 
     document.querySelectorAll('.tpl-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            document.getElementById('menu-file').classList.add('hidden');
+            closeFileMenu();
             loadTemplate(btn.dataset.template);
         });
     });
 
     document.getElementById('btn-restore-autosave').addEventListener('click', () => {
-        document.getElementById('menu-file').classList.add('hidden');
+        closeFileMenu();
         try {
             const raw = localStorage.getItem(AUTOSAVE_KEY);
             if (!raw) {
@@ -7448,18 +7634,18 @@ window.addEventListener('load', () => {
         updateFloatingActions();
         refreshInspectorIfOpen();
         render();
-        document.getElementById('menu-file').classList.add('hidden');
+        closeFileMenu();
         showToast('Canvas cleared');
     });
 
     document.getElementById('btn-export-json').addEventListener('click', () => {
-        document.getElementById('menu-file').classList.add('hidden');
+        closeFileMenu();
         exportSchematicToJson();
     });
 
     const importJsonInput = document.getElementById('input-import-json');
     document.getElementById('btn-import-json').addEventListener('click', () => {
-        document.getElementById('menu-file').classList.add('hidden');
+        closeFileMenu();
         if (importJsonInput) {
             importJsonInput.value = '';
             importJsonInput.click();
@@ -7474,7 +7660,7 @@ window.addEventListener('load', () => {
     }
 
     document.getElementById('btn-export-png').addEventListener('click', () => {
-        document.getElementById('menu-file').classList.add('hidden');
+        closeFileMenu();
         exportSchematicToPng();
     });
 
@@ -7508,13 +7694,16 @@ window.addEventListener('load', () => {
         setInspectorDirty(true);
     });
 
+    const dedicatedDirtyIds = new Set(['prop-supply-ll', 'prop-supply-ln']);
     ['prop-tag', 'prop-comment', 'prop-pri-v', 'prop-sec-v', 'prop-delay', 'prop-linked-motor', 'prop-trip-delay', 'prop-supply-ll', 'prop-supply-ln'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
-        el.addEventListener('input', () => {
-            if (!state.inspectorDraft) return;
-            setInspectorDirty(true);
-        });
+        if (!dedicatedDirtyIds.has(id)) {
+            el.addEventListener('input', () => {
+                if (!state.inspectorDraft) return;
+                setInspectorDirty(true);
+            });
+        }
         el.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
                 e.preventDefault();
@@ -7753,25 +7942,22 @@ window.addEventListener('load', () => {
             }
             if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
                 const items = getPaletteItems();
-                if (items.length > 0) {
-                    if (isSearchFocused && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
-                    } else {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        if (isSearchFocused && searchEl) searchEl.blur();
-                        if (paletteHighlightIndex < 0) {
-                            updatePaletteHighlight(0);
-                        } else if (e.key === 'ArrowRight') {
-                            updatePaletteHighlight(paletteHighlightIndex + 1);
-                        } else if (e.key === 'ArrowLeft') {
-                            updatePaletteHighlight(paletteHighlightIndex - 1);
-                        } else if (e.key === 'ArrowDown') {
-                            updatePaletteHighlight(paletteHighlightIndex + 2 < items.length ? paletteHighlightIndex + 2 : paletteHighlightIndex + 1);
-                        } else if (e.key === 'ArrowUp') {
-                            updatePaletteHighlight(paletteHighlightIndex - 2 >= 0 ? paletteHighlightIndex - 2 : paletteHighlightIndex - 1);
-                        }
-                        return;
+                if (items.length > 0 && !(isSearchFocused && (e.key === 'ArrowLeft' || e.key === 'ArrowRight'))) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (isSearchFocused && searchEl) searchEl.blur();
+                    if (paletteHighlightIndex < 0) {
+                        updatePaletteHighlight(0);
+                    } else if (e.key === 'ArrowRight') {
+                        updatePaletteHighlight(paletteHighlightIndex + 1);
+                    } else if (e.key === 'ArrowLeft') {
+                        updatePaletteHighlight(paletteHighlightIndex - 1);
+                    } else if (e.key === 'ArrowDown') {
+                        updatePaletteHighlight(paletteHighlightIndex + 2 < items.length ? paletteHighlightIndex + 2 : paletteHighlightIndex + 1);
+                    } else if (e.key === 'ArrowUp') {
+                        updatePaletteHighlight(paletteHighlightIndex - 2 >= 0 ? paletteHighlightIndex - 2 : paletteHighlightIndex - 1);
                     }
+                    return;
                 }
             }
             if (e.key === 'Enter' && !isSearchFocused) {
@@ -7909,8 +8095,8 @@ window.addEventListener('load', () => {
             setTool('wire');
         } else if (e.key === 'Escape') {
             closeCanvasContextMenu();
-            const fileMenu = document.getElementById('menu-file');
-            if (fileMenu) fileMenu.classList.add('hidden');
+            closeFileMenu();
+            closeWireColorMenu();
             state.drawingWire = null;
             state.marqueeSelection = null;
             state.selectedIds.clear();
@@ -7946,7 +8132,7 @@ window.addEventListener('load', () => {
 </script>
     <!-- TEXT ANNOTATION EDITOR MODAL -->
     <div id="text-annotation-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-start sm:items-center justify-center pt-16 sm:pt-0 p-4">
-        <div id="text-annotation-card" class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-4 space-y-3">
+        <div class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
                 <h3 class="text-sm font-bold text-slate-900 dark:text-white">Edit Text Annotation</h3>
                 <button id="btn-close-annotation-modal" type="button" class="touch-target flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold">✕</button>
